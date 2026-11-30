@@ -267,9 +267,8 @@ export default function InstitutionSubsidyCalculator() {
               機構月費（每月實際自付住宿費，元）
             </span>
             <input
-              type="number"
-              inputMode="numeric"
-              min={0}
+              type="text"
+              inputMode="decimal"
               value={feeText}
               onChange={(e) => setFeeText(e.target.value)}
               onBlur={(e) => setFeeText(clampFeeText(e.target.value))}
@@ -284,10 +283,8 @@ export default function InstitutionSubsidyCalculator() {
               認列月數（0–12 個月）
             </span>
             <input
-              type="number"
-              inputMode="numeric"
-              min={0}
-              max={12}
+              type="text"
+              inputMode="decimal"
               value={monthsText}
               onChange={(e) => setMonthsText(e.target.value)}
               onBlur={(e) => setMonthsText(clampMonthsText(e.target.value))}
