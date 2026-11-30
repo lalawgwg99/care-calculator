@@ -33,7 +33,7 @@ function MoneyInput({
           type="number"
           min={0}
           value={Number.isNaN(value) ? "" : value}
-          onChange={(e) => onChange(e.target.value === "" ? 0 : Math.max(0, Number(e.target.value)))}
+          onChange={(e) => onChange(e.target.value === "" ? 0 : Math.max(0, Number(e.target.value) || 0))}
           className="w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
         />
         <span className="text-apple-gray-400 text-[13px] shrink-0">/月</span>
@@ -218,7 +218,7 @@ export default function HomeVsInstitutionCompare() {
                     min={0}
                     max={31}
                     value={leaveDays}
-                    onChange={(e) => setLeaveDays(Math.max(0, Math.min(31, Number(e.target.value) || 0)))}
+                    onChange={(e) => setLeaveDays(Math.max(0, Math.min(31, Math.floor(Number(e.target.value) || 0))))}
                     className="mt-1 w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
                   />
                 </label>

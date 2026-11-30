@@ -224,7 +224,7 @@ export default function CareReport() {
                 min={0}
                 max={31}
                 value={leaveDays}
-                onChange={(e) => setLeaveDays(Math.max(0, Math.min(31, Number(e.target.value) || 0)))}
+                onChange={(e) => setLeaveDays(Math.max(0, Math.min(31, Math.floor(Number(e.target.value) || 0))))}
                 className="mt-1 w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
               />
               <span className="block mt-1 text-[12px] text-apple-gray-400">陪同就醫、照顧空窗的隱形成本</span>

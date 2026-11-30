@@ -99,7 +99,9 @@ export default function Home() {
   // 儲存試算選擇
   useEffect(() => {
     if (cmsLevel && incomeStatus) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cmsLevel, incomeStatus, transportRegion, assistiveDeviceGroup }));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ cmsLevel, incomeStatus, transportRegion, assistiveDeviceGroup }));
+      } catch {}
     }
   }, [cmsLevel, incomeStatus, transportRegion, assistiveDeviceGroup]);
 

@@ -444,7 +444,7 @@ export default function FinancialReport({
             <input
               type="number"
               value={elderlyAssets}
-              onChange={(e) => setElderlyAssets(Math.max(0, Number(e.target.value)))}
+              onChange={(e) => { const n = Number(e.target.value); setElderlyAssets(Number.isFinite(n) ? Math.max(0, n) : 0); }}
               step={50000}
               min={0}
               className="flex-1 bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[17px] font-mono font-bold text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-apple-orange/30"
@@ -531,7 +531,7 @@ export default function FinancialReport({
                 <input
                   type="number"
                   value={monthlyIncome}
-                  onChange={(e) => setMonthlyIncome(Math.max(0, Number(e.target.value)))}
+                  onChange={(e) => { const n = Number(e.target.value); setMonthlyIncome(Number.isFinite(n) ? Math.max(0, n) : 0); }}
                   step={5000}
                   min={0}
                   className="flex-1 bg-white border border-apple-gray-200/60 rounded-[10px] px-3 py-2 text-[16px] font-mono font-bold text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-apple-orange/30"
