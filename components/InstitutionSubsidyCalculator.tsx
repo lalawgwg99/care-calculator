@@ -175,7 +175,8 @@ export default function InstitutionSubsidyCalculator() {
   const monthsNum = Math.min(12, Math.max(0, Math.floor(Number(monthsText) || 0)));
   const feeNum = Number.isFinite(Number(feeText)) ? Math.max(0, Math.floor(Number(feeText) || 0)) : 0;
 
-  // 輸入框即時箝制：負數／非有限值歸零，月數另箝制 0–12，避免輸入框顯示與計算值脫鉤
+  // 離開欄位時箝制：負數／非有限值歸零，月數另箝制 0–12，避免輸入框顯示與計算值脫鉤。
+  // 刻意不在打字中改寫（逐字箝制會把輸入中的「1e9」重寫成「1000000000」，反而拼出 1e11）
   const clampFeeText = (v: string) => {
     if (v === "") return "";
     const n = Number(v);
@@ -270,7 +271,8 @@ export default function InstitutionSubsidyCalculator() {
               inputMode="numeric"
               min={0}
               value={feeText}
-              onChange={(e) => setFeeText(clampFeeText(e.target.value))}
+              onChange={(e) => setFeeText(e.target.value)}
+              onBlur={(e) => setFeeText(clampFeeText(e.target.value))}
               className="mt-1.5 w-full rounded-[10px] border border-apple-gray-200/80 px-3 py-2.5 text-[15px] outline-none focus:border-teal-600"
             />
             <span className="text-[12px] text-apple-gray-400">
@@ -287,7 +289,8 @@ export default function InstitutionSubsidyCalculator() {
               min={0}
               max={12}
               value={monthsText}
-              onChange={(e) => setMonthsText(clampMonthsText(e.target.value))}
+              onChange={(e) => setMonthsText(e.target.value)}
+              onBlur={(e) => setMonthsText(clampMonthsText(e.target.value))}
               className="mt-1.5 w-full rounded-[10px] border border-apple-gray-200/80 px-3 py-2.5 text-[15px] outline-none focus:border-teal-600"
             />
             <span className="text-[12px] text-apple-gray-400">
