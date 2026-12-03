@@ -8,6 +8,7 @@ import { type CMSLevel, type IncomeStatus, type CareType, calculateCareBudget } 
 import { CONDITION_OPTIONS, type ConditionId } from "@/lib/conditionProfiles";
 import {
   ASSISTIVE_DEVICE_GROUPS,
+  CMS_CARE_QUOTAS,
   POLICY_SOURCES,
   POLICY_VERSION,
   TRANSPORT_REGIONS,
@@ -27,8 +28,8 @@ const INCOME_LABELS: Record<IncomeStatus, string> = {
   low: "低收入戶",
 };
 const StepLoader = () => (
-  <div className="flex justify-center items-center py-24">
-    <div className="w-8 h-8 border-4 border-orange-200 border-t-apple-orange rounded-full animate-spin" />
+  <div className="flex justify-center items-center py-24" role="status" aria-label="載入中">
+    <div className="w-8 h-8 border-4 border-hairline border-t-brand rounded-full animate-spin" />
   </div>
 );
 
@@ -49,6 +50,9 @@ const FLOW_STEPS: Array<{ id: WizardStep; title: string; helper: string }> = [
   { id: "cart", title: "服務配置", helper: "客製月支出" },
   { id: "report", title: "財務報表", helper: "輸出 5 年結論" },
 ];
+
+const formatMoney = (amount: number) =>
+  new Intl.NumberFormat("zh-TW", { style: "currency", currency: "TWD", maximumFractionDigits: 0 }).format(Math.round(amount));
 
 export default function Home() {
   const [currentStep, setCurrentStep] = useState<WizardStep>('landing');
@@ -200,65 +204,30 @@ export default function Home() {
     "foreign-caregiver": "外籍看護",
   };
 
-  const renderFlowFrame = (isLanding: boolean) => (
-    <section className={`${isLanding ? "max-w-5xl mx-auto px-4 mb-10" : "pt-8 sm:pt-10 px-4"}`}>
-      <div className="max-w-5xl mx-auto section-surface rounded-[14px] p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-4">
-          <div>
-            <div className="text-[12px] text-amber-700 font-semibold tracking-wide">決策流程</div>
-            <h2 className="text-[20px] sm:text-[22px] font-bold text-apple-gray-900">
-              {isLanding ? "先設定條件，再進入推薦比較" : "進度與決策摘要"}
-            </h2>
-          </div>
-          <div className="text-[13px] text-apple-gray-500">
-            目前完成 {currentStepIndex + 1}/{FLOW_STEPS.length} 步
-          </div>
-        </div>
-        <div className="w-full h-2 rounded-full bg-apple-gray-100 overflow-hidden mb-5">
-          <div
-            className="h-full bg-gradient-to-r from-apple-orange to-apple-pink transition-all duration-500"
-            style={{ width: `${progressPct}%` }}
-          />
-        </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-          {FLOW_STEPS.map((step, idx) => {
-            const state = idx < currentStepIndex ? "done" : idx === currentStepIndex ? "active" : "todo";
-            return (
-              <div
-                key={step.id}
-                className={`rounded-[16px] border px-3 py-3 ${
-                  state === "active"
-                    ? "border-apple-orange bg-orange-50"
-                    : state === "done"
-                    ? "border-emerald-200 bg-emerald-50/60"
-                    : "border-apple-gray-200 bg-apple-gray-50"
-                }`}
-              >
-                <div className="text-[12px] text-apple-gray-500">Step {idx + 1}</div>
-                <div className="text-[14px] font-semibold text-apple-gray-900">{step.title}</div>
-                <div className={`text-[12px] mt-1 ${state === "active" ? "text-apple-orange" : "text-apple-gray-500"}`}>
-                  {step.helper}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        {!isLanding && (
-          <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px] text-apple-gray-600">
-            <span className="px-3 py-1 rounded-lg bg-apple-gray-50 border border-apple-gray-200">
-              CMS {cmsLevel ?? "-"} 級
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-apple-gray-50 border border-apple-gray-200">
-              {incomeStatus ? INCOME_LABELS[incomeStatus] : "未選擇收入"}
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-apple-gray-50 border border-apple-gray-200">
-              {selectedPathway ? pathwayLabel[selectedPathway] : "尚未選擇路徑"}
-            </span>
-            <span className="px-3 py-1 rounded-lg bg-apple-gray-50 border border-apple-gray-200">
-              健康狀況已選 {selectedConditions.length} 項
-            </span>
-          </div>
-        )}
+  // 進度列（非首頁步驟）：文字＋細進度線，不用卡片
+  const renderProgressHeader = () => (
+    <section className="max-w-5xl mx-auto px-4 pt-8">
+      <div className="flex items-baseline justify-between gap-3 mb-2">
+        <p className="text-[13px] text-ink2" aria-live="polite">
+          第 {currentStepIndex + 1} 步，共 {FLOW_STEPS.length} 步 · {FLOW_STEPS[currentStepIndex].title}
+        </p>
+        <p className="text-[13px] text-ink3">
+          CMS {cmsLevel ?? "-"} 級 · {incomeStatus ? INCOME_LABELS[incomeStatus] : "未選收入"}
+          {selectedPathway ? ` · ${pathwayLabel[selectedPathway]}` : ""}
+        </p>
+      </div>
+      <div className="h-[3px] bg-hairline overflow-hidden" role="progressbar" aria-valuenow={currentStepIndex + 1} aria-valuemin={1} aria-valuemax={FLOW_STEPS.length}>
+        <div className="h-full bg-brand transition-all duration-500" style={{ width: `${progressPct}%` }} />
+      </div>
+      <div className="flex flex-wrap gap-x-5 gap-y-1 mt-3">
+        {FLOW_STEPS.map((step, idx) => (
+          <span
+            key={step.id}
+            className={`text-[13px] ${idx === currentStepIndex ? "text-brand font-semibold" : idx < currentStepIndex ? "text-ink" : "text-ink3"}`}
+          >
+            {idx + 1}. {step.title}
+          </span>
+        ))}
       </div>
     </section>
   );
@@ -266,154 +235,119 @@ export default function Home() {
   // ========== STEP 1: LANDING PAGE ========== //
   const renderLandingPage = () => (
     <div className="w-full">
-      {/* ====== HERO SECTION ====== */}
-      <section className="hero-surface relative overflow-hidden rounded-b-[40px] pt-16 pb-20 px-6 sm:px-10 mb-12">
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          {/* Warm Emoji Badge */}
-          <div className="inline-flex items-center gap-2 glass-chip rounded-full px-5 py-2.5 shadow-sm mb-8">
-            <Icon name="heart" size={18} className="text-amber-700 shrink-0" />
-            <span className="text-[14px] font-semibold text-amber-800">台灣長照 3.0 ｜ 資料核對至 {POLICY_VERSION}</span>
-          </div>
-
-          <h1 className="text-[36px] sm:text-[48px] font-bold tracking-tight text-apple-gray-900 mb-5 leading-[1.15] animation-fade-in">
-            長照一個月<br />到底要花多少錢？
-          </h1>
-          <p className="text-[17px] sm:text-[20px] text-amber-900/70 max-w-xl mx-auto leading-relaxed mb-10 animation-fade-in">
-            輸入失能等級和收入狀況，30 秒算出政府補助多少、自己要貼多少。<br className="hidden sm:block" />
-            居家、日照、機構、外看，四種方式一次比給你看。
-          </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4">
-            <button
-              onClick={scrollToCalculator}
-              className="px-8 py-3 rounded-full bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-semibold shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
-            >
-              30 秒開始試算 →
-            </button>
-          </div>
-          <div className="mb-12">
-            <Link
-              href="/tools"
-              className="text-[14px] font-medium text-amber-700 hover:text-amber-800 underline underline-offset-4 decoration-amber-300"
-            >
-              先看看有哪些工具
-            </Link>
-          </div>
+      {/* ====== HERO：左對齊宣言式，無框 ====== */}
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-12 sm:pt-16 pb-14">
+        <p className="text-[12px] tracking-[0.14em] text-ink2 mb-5">
+          台灣長照 3.0 · 資料核對至 {POLICY_VERSION}
+        </p>
+        <h1 className="text-[36px] sm:text-[48px] font-bold tracking-tight text-ink leading-[1.15] mb-5 animation-fade-in">
+          長照一個月，<br />到底要花多少錢？
+        </h1>
+        <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-9 animation-fade-in">
+          輸入失能等級和收入狀況，30 秒算出政府補助多少、自己要貼多少。居家、日照、機構、外看，四種方式一次比給你看。
+        </p>
+        <button
+          onClick={scrollToCalculator}
+          className="w-full sm:w-auto inline-flex items-center justify-center min-h-[56px] px-10 rounded-full bg-brand text-white text-[17px] font-semibold hover:bg-brandstrong transition-colors"
+        >
+          30 秒開始試算 →
+        </button>
+        <div className="mt-2">
+          <Link
+            href="/tools"
+            className="inline-flex items-center min-h-[44px] text-[15px] font-medium text-brand hover:underline underline-offset-4"
+          >
+            先看看有哪些工具
+          </Link>
         </div>
-
-        {/* Decorative geometry */}
-        <div className="absolute -top-16 -right-10 w-64 h-64 border border-sky-300/30 rounded-full" />
-        <div className="absolute -top-8 -right-2 w-44 h-44 border border-orange-300/30 rounded-full" />
-        <div className="absolute -bottom-20 -left-10 w-56 h-56 bg-orange-200/30 rounded-full blur-3xl" />
       </section>
 
-      {/* ====== RESUME BANNER ====== */}
+      {/* ====== RESUME BANNER：色塊帶，無邊框 ====== */}
       {showResumeBanner && cmsLevel && incomeStatus && (
-        <div className="max-w-2xl mx-auto px-4 mb-4 mt-[-20px]">
-          <div className="bg-amber-50 border border-orange-200/70 rounded-[14px] px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between shadow-sm gap-3">
-            <div className="flex items-center gap-3">
-              <Icon name="hand" size={20} className="text-amber-700 shrink-0" />
-              <div>
-                <span className="text-[14px] font-semibold text-amber-900">繼續上次試算</span>
-                <span className="text-[13px] text-amber-700/70 ml-2">
-                  CMS {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]}
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 sm:gap-3">
+        <section className="bg-blockwarm">
+          <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p className="text-[15px] text-ink">
+              <span className="font-semibold">繼續上次試算</span>
+              <span className="text-ink2 ml-2">CMS {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]}</span>
+            </p>
+            <div className="flex items-center gap-2">
               <button
                 onClick={handleResume}
-                className="px-4 py-2 rounded-full bg-apple-orange text-white text-[13px] font-semibold shadow-sm hover:shadow-md transition-shadow"
-                style={{ WebkitTapHighlightColor: "transparent" }}
+                className="inline-flex items-center min-h-[44px] px-5 rounded-full bg-brand text-white text-[14px] font-semibold hover:bg-brandstrong transition-colors"
               >
                 一鍵繼續
               </button>
               <button
                 onClick={handleReset}
-                className="px-3 py-2 rounded-full text-[12px] font-semibold text-amber-700 hover:bg-amber-100/60 transition-colors"
-                style={{ WebkitTapHighlightColor: "transparent" }}
+                className="inline-flex items-center min-h-[44px] px-3 text-[14px] font-medium text-ink2 hover:text-ink transition-colors"
               >
                 重新開始
               </button>
             </div>
           </div>
-        </div>
+        </section>
       )}
 
-      {renderFlowFrame(true)}
+      {/* ====== 01 設定條件 ====== */}
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-14 pb-16" id="calculator">
+        <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">01</p>
+        <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">設定條件</h2>
+        <p className="text-[15px] text-ink2 mb-8">3 個問題，約 30 秒完成。完成後直接看試算結果和四種方式比較。</p>
 
-      {/* ====== ASSESSMENT FORM ====== */}
-      <section className="max-w-2xl lg:max-w-4xl mx-auto px-4 mb-16" id="calculator">
-        <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden">
-          {/* Form Header */}
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-8 sm:px-10 py-6 border-b border-orange-100/50">
-            <h2 className="text-[22px] font-bold tracking-tight text-apple-gray-900 flex items-center gap-2">
-              <Icon name="clipboard" size={22} className="text-amber-700 shrink-0" />
-              快速試算你的長照補助
-            </h2>
-            <p className="text-[15px] text-amber-800/60 mt-1">3 個問題，約 30 秒完成</p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-[12px] text-amber-800/70">
-              <span className="px-3 py-1 rounded-lg bg-white/80 border border-orange-100">步驟 1：在哪裡照顧</span>
-              <span className="px-3 py-1 rounded-lg bg-white/80 border border-orange-100">步驟 2：自理狀況</span>
-              <span className="px-3 py-1 rounded-lg bg-white/80 border border-orange-100">步驟 3：收入身份</span>
-              <span className="px-3 py-1 rounded-lg bg-white/80 border border-orange-100">完成後：比較四種照顧路徑</span>
-            </div>
-          </div>
+        <QuickWizard
+          onComplete={handleQuickComplete}
+          onOpenEstimator={() => { setEstimatorFromWizard(true); setShowEstimatorModal(true); }}
+          estimatorResult={wizardCmsSignal}
+          onEstimatorConsumed={() => setWizardCmsSignal(null)}
+          initialProgress={wizardProgress}
+          onProgress={(prog) => { try { localStorage.setItem(WIZARD_KEY, JSON.stringify(prog)); } catch {} }}
+        />
 
-          <div className="p-8 sm:p-10">
-            <QuickWizard
-              onComplete={handleQuickComplete}
-              onOpenEstimator={() => { setEstimatorFromWizard(true); setShowEstimatorModal(true); }}
-              estimatorResult={wizardCmsSignal}
-              onEstimatorConsumed={() => setWizardCmsSignal(null)}
-              initialProgress={wizardProgress}
-              onProgress={(prog) => { try { localStorage.setItem(WIZARD_KEY, JSON.stringify(prog)); } catch {} }}
-            />
-
-            {/* 進階設定：交通分區、輔具、疾病勾選 */}
-            <details className="mt-8 rounded-[14px] border border-apple-gray-200 bg-apple-gray-50/60 px-5 py-4 group">
-              <summary className="cursor-pointer list-none flex items-center justify-between text-[14px] font-semibold text-apple-gray-600 hover:text-apple-gray-900">
-                <span>進階設定：交通分區、輔具額度、疾病勾選（可不填）</span>
-                <span className="text-apple-gray-400 group-open:rotate-180 transition-transform">▾</span>
-              </summary>
-              <div className="pt-6">
-            <div className="mb-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {/* 進階設定：交通分區、輔具、疾病勾選 */}
+        <details className="mt-10 border-t border-hairline group">
+          <summary className="cursor-pointer list-none flex items-center justify-between min-h-[56px] text-[15px] font-semibold text-ink hover:text-brand transition-colors">
+            <span>進階設定：交通分區、輔具額度、疾病勾選（可不填）</span>
+            <span className="text-ink3 group-open:rotate-180 transition-transform shrink-0 ml-3">▾</span>
+          </summary>
+          <div className="pt-4 pb-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
               <label className="block">
-                <span className="block text-[15px] font-semibold text-apple-gray-800 mb-2">4. 交通接送分區</span>
+                <span className="block text-[15px] font-semibold text-ink mb-2">交通接送分區</span>
                 <select
                   value={transportRegion}
                   onChange={(event) => setTransportRegion(event.target.value as TransportRegion)}
-                  className="w-full rounded-[14px] border border-apple-gray-200 bg-white px-4 py-3 text-[14px] text-apple-gray-800 focus:border-apple-orange focus:outline-none focus:ring-2 focus:ring-orange-100"
+                  className="w-full min-h-[52px] rounded-[12px] border border-fieldborder bg-field px-4 text-[15px] text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 >
                   {Object.entries(TRANSPORT_REGIONS).map(([value, region]) => (
                     <option key={value} value={value}>{region.label}・每月 {region.monthlyQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-apple-gray-500 mt-2">分區以照管中心依居住鄉鎮核定為準。</span>
+                <span className="block text-[12px] text-ink2 mt-2">分區以照管中心依居住鄉鎮核定為準。</span>
               </label>
               <label className="block">
-                <span className="block text-[15px] font-semibold text-apple-gray-800 mb-2">5. 輔具額度組別</span>
+                <span className="block text-[15px] font-semibold text-ink mb-2">輔具額度組別</span>
                 <select
                   value={assistiveDeviceGroup}
                   onChange={(event) => setAssistiveDeviceGroup(event.target.value as AssistiveDeviceGroup)}
-                  className="w-full rounded-[14px] border border-apple-gray-200 bg-white px-4 py-3 text-[14px] text-apple-gray-800 focus:border-apple-orange focus:outline-none focus:ring-2 focus:ring-orange-100"
+                  className="w-full min-h-[52px] rounded-[12px] border border-fieldborder bg-field px-4 text-[15px] text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                 >
                   {Object.entries(ASSISTIVE_DEVICE_GROUPS).map(([value, group]) => (
                     <option key={value} value={value}>{group.short}・3 年 {group.threeYearQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-apple-gray-500 mt-2">第二組自 2026/7/1 實施，適用資格與換組時點以核定為準。</span>
+                <span className="block text-[12px] text-ink2 mt-2">第二組自 2026/7/1 實施，適用資格與換組時點以核定為準。</span>
               </label>
             </div>
 
             {/* Condition Selection (Optional) */}
-            <div className="mb-10">
-              <label className="block text-[16px] font-semibold text-apple-gray-800 mb-2">
-                6. 長輩的主要健康狀況 <span className="text-[14px] font-normal text-apple-gray-500">(可複選，選填)</span>
-              </label>
-              <p className="text-[13px] text-apple-gray-500 mb-4">
+            <div>
+              <p className="text-[16px] font-semibold text-ink mb-1">
+                長輩的主要健康狀況 <span className="text-[14px] font-normal text-ink2">(可複選，選填)</span>
+              </p>
+              <p className="text-[13px] text-ink2 mb-3">
                 選填。選了會給你對應疾病的照顧建議和注意事項。
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div role="group" aria-label="長輩的主要健康狀況">
                 {CONDITION_OPTIONS.map((condition) => {
                   const isSelected = selectedConditions.includes(condition.id);
                   return (
@@ -427,25 +361,24 @@ export default function Home() {
                         );
                       }}
                       aria-pressed={isSelected}
-                      className={`
-                        p-3 rounded-[14px] text-center transition-all duration-200 border
-                        ${isSelected
-                          ? "bg-apple-orange/10 border-apple-orange text-apple-orange shadow-sm"
-                          : "bg-white border-apple-gray-200 text-apple-gray-700 hover:bg-orange-50 hover:border-orange-200"}
-                      `}
-                      style={{ WebkitTapHighlightColor: "transparent" }}
+                      className="w-full flex items-center gap-3 min-h-[52px] border-b border-hairline text-left"
                     >
-                      <div className="mb-1 flex justify-center"><Icon name={condition.icon} size={22} /></div>
-                      <div className="text-[13px] font-semibold">{condition.name}</div>
+                      <span className={isSelected ? "text-brand" : "text-ink3"}>
+                        <Icon name={condition.icon} size={22} />
+                      </span>
+                      <span className={`flex-1 text-[15px] ${isSelected ? "font-semibold text-brand" : "text-ink"}`}>
+                        {condition.name}
+                      </span>
+                      <span className={`text-[18px] ${isSelected ? "text-brand" : "text-ink3"}`} aria-hidden="true">
+                        {isSelected ? "✓" : ""}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
-              </div>
-            </details>
           </div>
-        </div>
+        </details>
       </section>
 
       {/* ====== APPLICATION GUIDE ====== */}
@@ -460,61 +393,61 @@ export default function Home() {
       {/* ====== CAREGIVER TIPS ====== */}
       <CaregiverTips />
 
-      {/* ====== MORE TOOLS SECTION ====== */}
-      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 mb-12">
-        <h3 className="text-[20px] font-bold text-center text-apple-gray-900 mb-6">
-          更多照顧工具
-        </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      {/* ====== 常用工具：行列 ====== */}
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-14">
+        <h2 className="text-[24px] font-bold tracking-tight text-ink mb-4">常用工具</h2>
+        <div>
           {([
-            { href: "/insurance", icon: "shield", label: "保險補充計算" },
-            { href: "/tools/conditions", icon: "hospital", label: "疾病照顧檔案" },
-            { href: "/tools/caregiverhealth", icon: "users", label: "倦怠檢測" },
-            { href: "/tools/reablement", icon: "sparkles", label: "復能任務卡" },
-          ] as { href: string; icon: IconName; label: string }[]).map((tool) => (
+            { href: "/insurance", icon: "shield", label: "保險補充計算", desc: "長照保險補不補得起缺口" },
+            { href: "/tools/conditions", icon: "hospital", label: "疾病照顧檔案", desc: "依疾病查照顧重點與注意事項" },
+            { href: "/tools/caregiverhealth", icon: "users", label: "倦怠檢測", desc: "測測照顧者的身心負荷" },
+            { href: "/tools/reablement", icon: "sparkles", label: "復能任務卡", desc: "每天的復能練習任務" },
+          ] as { href: string; icon: IconName; label: string; desc: string }[]).map((tool) => (
             <Link
               key={tool.href}
               href={tool.href}
-              className="section-surface rounded-[14px] p-4 text-center hover:shadow-apple-warm hover:border-orange-100 transition-all group"
+              className="flex items-center gap-4 min-h-[64px] border-b border-hairline group"
             >
-              <div className="mb-2 flex justify-center text-amber-600"><Icon name={tool.icon} size={30} /></div>
-              <div className="text-[13px] font-semibold text-apple-gray-700 group-hover:text-amber-700 transition-colors">
-                {tool.label}
-              </div>
+              <span className="text-brand shrink-0"><Icon name={tool.icon} size={24} /></span>
+              <span className="flex-1 min-w-0">
+                <span className="block text-[16px] font-semibold text-ink group-hover:text-brand transition-colors">{tool.label}</span>
+                <span className="block text-[13px] text-ink2">{tool.desc}</span>
+              </span>
+              <span className="text-ink3 text-[20px] shrink-0" aria-hidden="true">›</span>
             </Link>
           ))}
-        </div>
-        <div className="text-center mt-4">
-          <Link href="/tools" className="text-[13px] text-amber-600 hover:text-amber-700 font-medium">
+          <Link
+            href="/tools"
+            className="flex items-center min-h-[56px] text-[15px] font-medium text-brand hover:underline underline-offset-4"
+          >
             查看全部工具 →
           </Link>
         </div>
       </section>
 
-      {/* ====== 照顧日記 AI 亮點 ====== */}
-      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 mb-12">
-        <Link href="/diary" className="block rounded-[14px] overflow-hidden group">
-          <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-8 sm:p-10 text-center border border-orange-200/60">
-            <h3 className="text-[22px] sm:text-[26px] font-bold text-apple-gray-900 mb-3">
-              不只試算，還陪你每天記錄
-            </h3>
-            <p className="text-[15px] text-apple-gray-600 leading-relaxed max-w-lg mx-auto mb-6">
-              照顧是每天的事。每天花 1 分鐘記下長輩的食慾、精神和狀況，週末 AI 幫你整理成摘要，變化不對勁會提醒你回診時跟醫生提。
-            </p>
-            <span className="inline-flex items-center justify-center rounded-full bg-apple-orange px-6 py-3 text-[15px] font-bold text-white shadow-md group-hover:shadow-lg transition-shadow">
-              開始寫照顧日記 →
-            </span>
-          </div>
-        </Link>
+      {/* ====== 照顧日記：整段色塊 ====== */}
+      <section className="bg-blockwarm">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-12">
+          <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink mb-3">
+            不只試算，還陪你每天記錄
+          </h2>
+          <p className="text-[16px] text-ink2 leading-relaxed max-w-xl mb-6">
+            照顧是每天的事。每天花 1 分鐘記下長輩的食慾、精神和狀況，週末 AI 幫你整理成摘要，變化不對勁會提醒你回診時跟醫生提。
+          </p>
+          <Link
+            href="/diary"
+            className="inline-flex items-center min-h-[52px] px-7 rounded-full bg-brand text-white text-[16px] font-semibold hover:bg-brandstrong transition-colors"
+          >
+            開始寫照顧日記 →
+          </Link>
+        </div>
       </section>
 
       {/* ====== TRUST / FOOTER ====== */}
-      <section className="max-w-2xl mx-auto px-4 text-center pb-12">
-        <div className="border-t border-apple-gray-200 pt-6">
-          <p className="text-[13px] text-apple-gray-500 leading-relaxed">
-            政策資料最後核對：<strong className="text-apple-gray-700">{POLICY_VERSION}</strong>。依據衛福部公開資料，實際補助仍以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="font-semibold text-apple-orange hover:underline underline-offset-2">查看官方額度表</a>，或撥打 <a href="tel:1966" className="font-bold text-apple-orange hover:underline underline-offset-2">1966</a>。
-          </p>
-        </div>
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+        <p className="text-[13px] text-ink2 leading-relaxed">
+          政策資料最後核對：<strong className="text-ink">{POLICY_VERSION}</strong>。依據衛福部公開資料，實際補助仍以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">查看官方額度表</a>，或撥打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>。
+        </p>
       </section>
 
       {/* CMS Estimator Modal */}
@@ -535,35 +468,94 @@ export default function Home() {
   );
 
   // ========== STEP 2: PATHWAY COMPARISON ========== //
-  const renderPathwayStep = () => (
-    <div className="w-full max-w-5xl lg:max-w-7xl mx-auto px-4">
-      <div className="mb-6">
-        <button
-          onClick={() => { setCurrentStep('landing'); window.scrollTo(0, 0); }}
-          className="inline-flex items-center gap-2 text-[15px] text-apple-gray-500 hover:text-apple-gray-900 transition-colors"
-        >
-          ← 回到首頁
-        </button>
+  const renderPathwayStep = () => {
+    const bandPathway = selectedPathway ?? "home-care";
+    const bandResult = (cmsLevel && incomeStatus)
+      ? calculateCareBudget(cmsLevel, incomeStatus, bandPathway, { transportRegion, assistiveDeviceGroup, isExistingResident, hasModerateDisabilityCert })
+      : null;
+    return (
+    <div className="w-full max-w-5xl mx-auto px-4">
+      <button
+        onClick={() => { setCurrentStep('landing'); window.scrollTo(0, 0); }}
+        className="inline-flex items-center min-h-[44px] text-[15px] text-ink2 hover:text-ink transition-colors"
+      >
+        ← 回到首頁
+      </button>
+
+      {/* CMS 等級切換：大數字選列 */}
+      <div className="mt-2 mb-10">
+        <p className="text-[14px] text-ink2 mb-3">
+          目前以 <strong className="text-ink">CMS {cmsLevel} 級</strong>試算。已經知道照管中心核定的等級？直接改：
+        </p>
+        <div className="flex items-center justify-between" role="group" aria-label="CMS 等級">
+          {([1, 2, 3, 4, 5, 6, 7, 8] as CMSLevel[]).map((l) => (
+            <button
+              key={l}
+              onClick={() => setCmsLevel(l)}
+              aria-pressed={cmsLevel === l}
+              aria-label={`CMS 第 ${l} 級`}
+              className={`min-w-[44px] min-h-[52px] px-1 text-[26px] tabular-nums transition-colors ${
+                cmsLevel === l ? "text-brand font-bold" : "text-ink3 hover:text-ink"
+              }`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2 mb-6 bg-white border border-apple-gray-200/60 rounded-[14px] px-4 py-3">
-        <span className="text-[13px] text-apple-gray-600 mr-1">
-          目前以 <strong className="text-apple-gray-900">CMS {cmsLevel} 級</strong>試算。已經知道照管中心核定的等級？直接改：
-        </span>
-        {([1, 2, 3, 4, 5, 6, 7, 8] as CMSLevel[]).map((l) => (
-          <button
-            key={l}
-            onClick={() => setCmsLevel(l)}
-            aria-pressed={cmsLevel === l}
-            className={`w-9 h-9 rounded-full text-[14px] font-bold transition-colors ${
-              cmsLevel === l
-                ? "bg-apple-orange text-white"
-                : "bg-apple-gray-50 text-apple-gray-600 border border-apple-gray-200 hover:border-apple-orange hover:text-apple-orange"
-            }`}
-          >
-            {l}
-          </button>
-        ))}
-      </div>
+
+      {/* ====== 02 試算結果：整段色塊＋焦點數字 ====== */}
+      {bandResult && cmsLevel && incomeStatus && (
+        <section className="bg-blockcool -mx-4 px-4 py-10 mb-12">
+          <div className="max-w-3xl mx-auto">
+            <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">02</p>
+            <h2 className="text-[28px] font-bold tracking-tight text-ink mb-1">試算結果</h2>
+            <p className="text-[14px] text-ink2 mb-6">
+              CMS 第 {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]} · {pathwayLabel[bandPathway]}
+              {!selectedPathway && "（先以居家照顧試算，下面可比較其他方式）"}
+            </p>
+            <p className="text-[14px] text-ink2">政府每月補助</p>
+            <p className="text-[48px] leading-[1.1] font-bold text-brand tabular-nums mb-6">
+              {formatMoney(bandResult.totalSubsidyMonthly)}
+              <span className="text-[18px] font-medium text-ink2 ml-2">/月</span>
+            </p>
+            <div>
+              {bandPathway !== "institution" && (
+                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">照顧服務額度</span>
+                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(CMS_CARE_QUOTAS[cmsLevel])}</span>
+                </div>
+              )}
+              {bandPathway === "institution" && (
+                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">機構平均月費</span>
+                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.outOfPocketMonthly + bandResult.totalSubsidyMonthly)}</span>
+                </div>
+              )}
+              {bandResult.transportQuotaMonthly > 0 && (
+                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">交通接送額度</span>
+                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.transportQuotaMonthly)}</span>
+                </div>
+              )}
+              {bandResult.assistiveDeviceQuota > 0 && (
+                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">輔具額度（三年）</span>
+                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.assistiveDeviceQuota)}</span>
+                </div>
+              )}
+              <div className="flex items-baseline justify-between gap-4 min-h-[56px]">
+                <span className="text-[16px] font-semibold text-ink">家庭每月自付</span>
+                <span className="text-[24px] font-bold text-outOfPocket tabular-nums">{formatMoney(bandResult.outOfPocketMonthly)}</span>
+              </div>
+            </div>
+            <p className="text-[12px] text-ink2 mt-4">
+              補助合計含照顧、交通與喘息額度攤提；實際金額以照管中心核定為準。
+            </p>
+          </div>
+        </section>
+      )}
+
       <PathwayComparison
         cmsLevel={cmsLevel!}
         incomeStatus={incomeStatus!}
@@ -586,22 +578,22 @@ export default function Home() {
         }}
       />
     </div>
-  );
+    );
+  };
 
   // ========== STEP 3: SERVICE CART ========== //
   const renderCartStep = () => {
     if (!currentResult) return null;
     return (
       <div className="w-full max-w-3xl lg:max-w-5xl mx-auto px-4">
-        <div className="flex items-center gap-4 mb-6">
-          <button
-            onClick={() => setCurrentStep('pathway')}
-            className="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-apple-gray-500 hover:text-apple-gray-900 border border-apple-gray-200"
-          >
-            ←
-          </button>
-          <h2 className="text-[24px] font-bold text-apple-gray-900">客製化你的服務計畫</h2>
-        </div>
+        <button
+          onClick={() => setCurrentStep('pathway')}
+          className="inline-flex items-center min-h-[44px] text-[15px] text-ink2 hover:text-ink transition-colors"
+        >
+          ← 回到方案比較
+        </button>
+        <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mt-4 mb-2">04</p>
+        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-8">客製化你的服務計畫</h2>
         <ServiceCart
           totalSubsidyMonthly={currentResult.totalSubsidyMonthly}
           baseCopayRate={baseCopayRate}
@@ -609,10 +601,10 @@ export default function Home() {
             setCartOutOfPocket(hasSelection ? monthlyOutOfPocket : null)
           }
         />
-        <div className="mt-8 text-center">
+        <div className="mt-10">
           <button
             onClick={() => { setCurrentStep('report'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-            className="px-10 py-4 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[17px] font-bold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
+            className="w-full sm:w-auto inline-flex items-center justify-center min-h-[56px] px-10 bg-brand text-white text-[17px] font-semibold rounded-full hover:bg-brandstrong transition-colors"
           >
             產生 5 年財務報表 →
           </button>
@@ -625,30 +617,34 @@ export default function Home() {
   const renderReportStep = () => {
     if (!currentResult || !selectedPathway) return null;
     return (
-      <FinancialReport
-        careType={selectedPathway}
-        monthlyGovSubsidy={currentResult.totalSubsidyMonthly}
-        monthlyOutOfPocket={currentResult.outOfPocketMonthly}
-        shoppingCartTotal={
-          (selectedPathway === "home-care" || selectedPathway === "day-care") && cartOutOfPocket !== null
-            ? cartOutOfPocket
-            : undefined
-        }
-        assistiveDeviceQuota={currentResult.assistiveDeviceQuota}
-        selectedConditions={selectedConditions}
-        cmsLevel={cmsLevel ?? undefined}
-        transportRegion={transportRegion}
-        assistiveDeviceGroup={assistiveDeviceGroup}
-      />
+      <div className="w-full max-w-3xl lg:max-w-4xl mx-auto px-4">
+        <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">05</p>
+        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-8">財務報表</h2>
+        <FinancialReport
+          careType={selectedPathway}
+          monthlyGovSubsidy={currentResult.totalSubsidyMonthly}
+          monthlyOutOfPocket={currentResult.outOfPocketMonthly}
+          shoppingCartTotal={
+            (selectedPathway === "home-care" || selectedPathway === "day-care") && cartOutOfPocket !== null
+              ? cartOutOfPocket
+              : undefined
+          }
+          assistiveDeviceQuota={currentResult.assistiveDeviceQuota}
+          selectedConditions={selectedConditions}
+          cmsLevel={cmsLevel ?? undefined}
+          transportRegion={transportRegion}
+          assistiveDeviceGroup={assistiveDeviceGroup}
+        />
+      </div>
     );
   };
 
   // ========== MAIN RENDER ========== //
   return (
     <main className="min-h-screen">
-      {currentStep !== 'landing' && renderFlowFrame(false)}
+      {currentStep !== 'landing' && renderProgressHeader()}
 
-      <div className={currentStep === 'landing' ? '' : 'pt-8 sm:pt-12 pb-24 px-4'}>
+      <div className={currentStep === 'landing' ? '' : 'pt-6 pb-24'}>
         {currentStep === 'landing' && renderLandingPage()}
         {currentStep === 'pathway' && renderPathwayStep()}
         {currentStep === 'cart' && renderCartStep()}
@@ -657,14 +653,14 @@ export default function Home() {
 
       {/* Sticky CTA for Landing */}
       {currentStep === 'landing' && showStickyCta && !isCalculatorInView && (
-        <div className="fixed bottom-4 left-0 right-0 px-4 z-40">
-          <div className="max-w-2xl mx-auto bg-white border border-apple-gray-200 shadow-lg rounded-full px-4 py-3 flex items-center justify-between gap-3">
-            <div className="text-[13px] text-apple-gray-700">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-headerbg backdrop-blur-xl border-t border-hairline">
+          <div className="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <p className="text-[14px] text-ink">
               30 秒算出每月補助和自付
-            </div>
+            </p>
             <button
               onClick={scrollToCalculator}
-              className="px-4 py-2 rounded-full bg-apple-orange text-white text-[13px] font-semibold shadow-sm hover:shadow-md transition-shadow"
+              className="shrink-0 inline-flex items-center min-h-[44px] px-5 rounded-full bg-brand text-white text-[14px] font-semibold hover:bg-brandstrong transition-colors"
             >
               立即開始 →
             </button>

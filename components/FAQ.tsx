@@ -42,34 +42,31 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="w-full max-w-3xl mx-auto px-4 mb-16">
-      <div className="text-center mb-10">
-        <h3 className="text-[22px] sm:text-[26px] font-bold text-apple-gray-900 tracking-tight mb-3 flex items-center justify-center gap-2.5">
-          <Icon name="chat" size={26} /> 常見問題
-        </h3>
-        <p className="text-[15px] text-apple-gray-500">
-          家屬最常問的長照問題，我們幫你整理好了。
-        </p>
-      </div>
+    <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-14">
+      <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
+        <span className="text-brand"><Icon name="chat" size={26} /></span> 常見問題
+      </h2>
+      <p className="text-[15px] text-ink2 mb-6">
+        家屬最常問的長照問題，我們幫你整理好了。
+      </p>
 
-      <div className="space-y-3">
+      <div>
         {FAQ_ITEMS.map((item, idx) => (
-          <div
-            key={idx}
-            className="bg-white rounded-[14px] border border-apple-gray-200/50 overflow-hidden shadow-sm transition-shadow hover:shadow-apple-warm"
-          >
+          <div key={idx} className="border-b border-hairline">
             <button
               onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-              className="w-full flex items-center justify-between p-5 sm:p-6 text-left"
+              aria-expanded={openIndex === idx}
+              className="w-full flex items-center justify-between gap-4 min-h-[60px] py-3 text-left"
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
-              <span className="text-[16px] font-semibold text-apple-gray-900 pr-4 leading-snug">
+              <span className="text-[16px] font-semibold text-ink leading-snug">
                 {item.q}
               </span>
               <span
-                className={`text-[20px] text-apple-gray-400 flex-shrink-0 transition-transform duration-300 ${
+                className={`text-[22px] text-ink3 shrink-0 transition-transform duration-300 ${
                   openIndex === idx ? "rotate-45" : ""
                 }`}
+                aria-hidden="true"
               >
                 +
               </span>
@@ -79,11 +76,9 @@ export default function FAQ() {
                 openIndex === idx ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
               }`}
             >
-              <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0">
-                <p className="text-[15px] text-apple-gray-600 leading-relaxed">
-                  {item.a}
-                </p>
-              </div>
+              <p className="text-[15px] text-ink2 leading-relaxed pb-5">
+                {item.a}
+              </p>
             </div>
           </div>
         ))}

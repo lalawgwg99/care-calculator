@@ -26,44 +26,41 @@ const TIPS = [
 
 export default function CaregiverTips() {
   return (
-    <section className="w-full max-w-3xl mx-auto px-4 mb-16">
-      <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 rounded-[14px] p-8 sm:p-10 border border-orange-100/50">
-        <div className="text-center mb-8">
-          <h3 className="text-[22px] sm:text-[26px] font-bold text-apple-gray-900 tracking-tight mb-2">
-            <Icon name="heart" size={16} /> 給照顧者的溫柔提醒
-          </h3>
-          <p className="text-[15px] text-amber-800/60">
-            照顧長輩的同時，也請好好照顧自己。
-          </p>
-        </div>
+    <section className="bg-blockwarm">
+      <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-12">
+        <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
+          <span className="text-brand"><Icon name="heart" size={26} /></span> 給照顧者的溫柔提醒
+        </h2>
+        <p className="text-[15px] text-ink2 mb-6">
+          照顧長輩的同時，也請好好照顧自己。
+        </p>
 
         {/* 1925 安心專線 */}
         <a
           href="tel:1925"
-          className="flex items-center gap-4 bg-blue-50/80 rounded-[14px] p-5 border border-blue-100/60 mb-4 hover:bg-blue-100/60 transition-colors group"
+          className="flex items-center gap-4 min-h-[72px] py-3 border-y border-hairline group"
         >
-          <div className="flex-shrink-0"><Icon name="heart" size={32} /></div>
-          <div className="flex-1 min-w-0">
-            <h4 className="text-[16px] font-bold text-blue-800 mb-1">照顧者心理支援熱線</h4>
-            <p className="text-[13px] text-blue-700/70 leading-relaxed">
+          <span className="text-apple-blue shrink-0"><Icon name="heart" size={30} /></span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-bold text-ink">照顧者心理支援熱線</span>
+            <span className="block text-[13px] text-ink2 leading-relaxed">
               感到情緒崩潰、無法入睡或難以繼續照顧時，請撥打
-              <strong className="text-blue-700"> 安心專線 1925</strong>（24 小時 · 免付費）
-            </p>
-          </div>
-          <div className="text-[13px] font-bold text-white bg-blue-600 group-hover:bg-blue-700 transition-colors px-4 py-2 rounded-full flex-shrink-0">
+              <strong className="text-apple-blue"> 安心專線 1925</strong>（24 小時 · 免付費）
+            </span>
+          </span>
+          <span className="shrink-0 inline-flex items-center min-h-[44px] px-5 rounded-full text-[14px] font-bold text-white bg-apple-blue group-hover:opacity-90 transition-opacity">
             撥打 1925
-          </div>
+          </span>
         </a>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
           {TIPS.map((tip, idx) => (
-            <div
-              key={idx}
-              className="bg-white/80 backdrop-blur-sm rounded-[14px] p-5 border border-white/50 shadow-sm"
-            >
-              <div className="mb-3"><Icon name={tip.icon} size={28} /></div>
-              <h4 className="text-[16px] font-bold text-apple-gray-900 mb-2">{tip.title}</h4>
-              <p className="text-[14px] text-apple-gray-600 leading-relaxed">{tip.content}</p>
+            <div key={idx} className="flex items-start gap-4 py-5 border-b border-hairline last:border-b-0">
+              <span className="text-brand shrink-0 mt-0.5"><Icon name={tip.icon} size={26} /></span>
+              <div>
+                <h3 className="text-[16px] font-bold text-ink mb-1">{tip.title}</h3>
+                <p className="text-[14px] text-ink2 leading-relaxed">{tip.content}</p>
+              </div>
             </div>
           ))}
         </div>

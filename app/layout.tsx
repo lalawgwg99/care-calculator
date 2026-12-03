@@ -264,7 +264,7 @@ export default function RootLayout({
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <meta name="theme-color" content="#FCF5EE" />
-        <meta name="color-scheme" content="light" />
+        <meta name="color-scheme" content="light dark" />
 
         {/* Preconnect to external domains for performance */}
         <link rel="preconnect" href="https://www.googletagmanager.com" />
@@ -280,7 +280,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="antialiased bg-apple-gray-50 text-[17px] text-apple-gray-900">
+      <body className="antialiased bg-surface text-[17px] text-ink">
         {process.env.NEXT_PUBLIC_GA_ID && (
           <>
             <Script
@@ -298,7 +298,7 @@ export default function RootLayout({
         {/* 無障礙：跳至主要內容 */}
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-white focus:text-apple-gray-900 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-[14px] focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:bg-field focus:text-ink focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-[14px] focus:font-semibold"
         >
           跳至主要內容
         </a>

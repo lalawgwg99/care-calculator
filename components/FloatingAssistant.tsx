@@ -162,10 +162,10 @@ export default function FloatingAssistant() {
         <div
           role="dialog"
           aria-label="小伴 AI 助手"
-          className="w-[min(380px,calc(100vw-32px))] h-[min(560px,72dvh)] bg-white border border-orange-200/70 rounded-[14px] shadow-[0_12px_32px_rgba(15,23,42,0.14)] flex flex-col overflow-hidden"
+          className="w-[min(380px,calc(100vw-32px))] h-[min(560px,72dvh)] bg-field border border-hairline rounded-[16px] flex flex-col overflow-hidden"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-4 py-3 bg-apple-orange text-white shrink-0">
+          <div className="flex items-center justify-between px-4 py-3 bg-brand text-white shrink-0">
             <div className="flex items-center gap-2.5">
               <span className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
                 <Icon name="heart" size={20} />
@@ -185,14 +185,14 @@ export default function FloatingAssistant() {
           </div>
 
           {/* Messages */}
-          <div ref={msgBoxRef} className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 bg-orange-50/40">
+          <div ref={msgBoxRef} className="flex-1 overflow-y-auto p-3 flex flex-col gap-2.5 bg-surface">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
                   className={`max-w-[85%] px-3.5 py-2.5 rounded-2xl text-[14px] leading-relaxed whitespace-pre-wrap ${
                     m.role === "user"
-                      ? "bg-apple-orange text-white rounded-br-md"
-                      : "bg-white text-apple-gray-800 border border-orange-100 rounded-bl-md shadow-sm"
+                      ? "bg-brand text-white rounded-br-md"
+                      : "bg-field text-ink border border-hairline rounded-bl-md"
                   }`}
                 >
                   {m.content}
@@ -201,17 +201,17 @@ export default function FloatingAssistant() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-white border border-orange-100 rounded-2xl rounded-bl-md px-4 py-2.5 text-[14px] text-apple-orange shadow-sm">
+                <div className="bg-field border border-hairline rounded-2xl rounded-bl-md px-4 py-2.5 text-[14px] text-brand">
                   輸入中…
                 </div>
               </div>
             )}
             {error && (
-              <p className="text-[12px] text-apple-red">
+              <p className="text-[12px] text-outOfPocket">
                 {error}{" "}
                 <button
                   onClick={() => send(lastUserMsg.current)}
-                  className="text-apple-orange underline bg-transparent border-0 cursor-pointer p-0"
+                  className="text-brand underline bg-transparent border-0 cursor-pointer p-0"
                 >
                   重試
                 </button>
@@ -221,12 +221,12 @@ export default function FloatingAssistant() {
 
           {/* Quick asks */}
           {messages.length <= 1 && (
-            <div className="flex gap-1.5 px-3 pt-2 overflow-x-auto bg-orange-50/40 shrink-0">
+            <div className="flex gap-1.5 px-3 pt-2 overflow-x-auto bg-surface shrink-0">
               {QUICK_ASKS.map((q) => (
                 <button
                   key={q}
                   onClick={() => send(q)}
-                  className="shrink-0 text-[12px] px-3 py-1.5 rounded-md border border-orange-300 text-apple-orange bg-white hover:bg-orange-50 transition-colors"
+                  className="shrink-0 inline-flex items-center min-h-[44px] text-[13px] px-3 rounded-full border border-fieldborder text-brand bg-field hover:bg-blockwarm transition-colors"
                 >
                   {q}
                 </button>
@@ -235,7 +235,7 @@ export default function FloatingAssistant() {
           )}
 
           {/* Input */}
-          <div className="p-3 border-t border-orange-100 bg-white shrink-0">
+          <div className="p-3 border-t border-hairline bg-field shrink-0">
             <div className="flex gap-2">
               <input
                 ref={inputRef}
@@ -245,18 +245,18 @@ export default function FloatingAssistant() {
                 maxLength={500}
                 placeholder="輸入你的問題…"
                 aria-label="輸入問題"
-                className="flex-1 min-w-0 border border-orange-200 rounded-xl px-3.5 py-2.5 text-[16px] text-apple-gray-900 placeholder:text-apple-gray-400 focus:outline-none focus:border-apple-orange/60"
+                className="flex-1 min-w-0 min-h-[48px] border border-fieldborder rounded-[12px] px-3.5 text-[16px] bg-field text-ink placeholder:text-ink3 focus:outline-none focus:border-brand"
               />
               <button
                 onClick={() => send()}
                 disabled={loading || !input.trim()}
                 aria-label="送出"
-                className="w-11 h-11 shrink-0 rounded-xl bg-apple-orange text-white flex items-center justify-center disabled:opacity-40 transition-opacity"
+                className="w-12 h-12 shrink-0 rounded-[12px] bg-brand text-white flex items-center justify-center disabled:opacity-40 transition-opacity"
               >
                 <Icon name="chat" size={20} />
               </button>
             </div>
-            <p className="mt-1.5 text-[11px] text-apple-gray-400 text-center leading-relaxed">
+            <p className="mt-1.5 text-[11px] text-ink3 text-center leading-relaxed">
               小伴不是醫生，健康問題請問醫生
             </p>
           </div>
@@ -267,7 +267,7 @@ export default function FloatingAssistant() {
       {!open && showHint && (
         <button
           onClick={openChat}
-          className="bg-white border border-orange-200 shadow-sm rounded-2xl rounded-br-md px-4 py-2.5 text-[14px] text-apple-gray-800 cursor-pointer max-w-[220px] text-left hover:shadow-lg transition-shadow"
+          className="bg-field border border-hairline rounded-2xl rounded-br-md px-4 py-3 min-h-[44px] text-[14px] text-ink cursor-pointer max-w-[220px] text-left"
         >
           有長照問題嗎？問小伴
         </button>
@@ -277,7 +277,7 @@ export default function FloatingAssistant() {
       <button
         onClick={() => (open ? setOpen(false) : openChat())}
         aria-label={open ? "關閉小伴" : "開啟小伴 AI 助手"}
-        className="w-14 h-14 rounded-full bg-apple-orange text-white flex items-center justify-center shadow-md hover:bg-apple-orange/90 transition-colors"
+        className="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-brandstrong transition-colors"
       >
         {open ? <Icon name="x" size={24} /> : <Icon name="chat" size={26} />}
       </button>

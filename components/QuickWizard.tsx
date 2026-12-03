@@ -121,31 +121,31 @@ export default function QuickWizard({
     <div>
       {/* 進度 */}
       <div className="flex items-center justify-between mb-2">
-        <span className="text-[13px] font-semibold text-apple-gray-500" aria-live="polite">
+        <span className="text-[13px] font-semibold text-ink2" aria-live="polite">
           第 {step + 1} / 3 題
         </span>
         {step > 0 && (
           <button
             onClick={() => goStep(step - 1, careType, cms)}
-            className="inline-flex items-center gap-1 px-4 py-2 rounded-full border border-apple-gray-200 text-[14px] font-medium text-apple-gray-600 hover:text-apple-gray-900 hover:border-apple-gray-300 transition-colors"
+            className="inline-flex items-center min-h-[44px] px-2 text-[14px] font-medium text-ink2 hover:text-ink transition-colors"
             style={{ WebkitTapHighlightColor: "transparent" }}
           >
             ← 上一題
           </button>
         )}
       </div>
-      <div className="h-1.5 rounded-full bg-apple-gray-100 overflow-hidden mb-6" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={3}>
+      <div className="h-[3px] bg-hairline overflow-hidden mb-7" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={3}>
         <div
-          className="h-full rounded-full bg-gradient-to-r from-apple-orange to-apple-pink transition-all duration-300"
+          className="h-full bg-brand transition-all duration-300"
           style={{ width: `${((step + 1) / 3) * 100}%` }}
         />
       </div>
 
-      <h3 className="text-[20px] sm:text-[22px] font-bold text-apple-gray-900 tracking-tight mb-5">
+      <h3 className="text-[22px] sm:text-[24px] font-bold text-ink tracking-tight mb-4">
         {QUESTIONS[step]}
       </h3>
 
-      <div className="space-y-3" role="group" aria-label={QUESTIONS[step]}>
+      <div role="group" aria-label={QUESTIONS[step]}>
         {options.map((opt) => {
           const isFlash = flash === String(opt.value);
           const isSelected = selectedValue !== null && String(selectedValue) === String(opt.value);
@@ -156,25 +156,31 @@ export default function QuickWizard({
               onClick={() => pick(opt.value)}
               aria-pressed={isSelected}
               disabled={locked.current && !isFlash}
-              className={`w-full flex items-center gap-4 p-5 rounded-[14px] text-left border-2 transition-all duration-200 active:scale-[0.99] ${
-                active
-                  ? "border-apple-orange bg-apple-orange/10 shadow-md"
-                  : "border-apple-gray-200 bg-white hover:border-orange-300 hover:bg-orange-50/50"
+              className={`w-full flex items-center gap-4 min-h-[68px] py-3 border-b border-hairline text-left transition-colors active:bg-blockwarm ${
+                active ? "bg-blockwarm" : ""
               }`}
               style={{ WebkitTapHighlightColor: "transparent" }}
             >
               {opt.icon && (
-                <span className={`shrink-0 ${active ? "text-apple-orange" : "text-amber-600"}`}>
-                  <Icon name={opt.icon} size={28} />
+                <span className={`shrink-0 ${active ? "text-brand" : "text-ink3"}`}>
+                  <Icon name={opt.icon} size={26} />
                 </span>
               )}
-              <span>
-                <span className="block text-[16px] font-semibold text-apple-gray-900">
+              <span className="flex-1 min-w-0">
+                <span className={`block text-[17px] ${active ? "font-bold text-brand" : "font-semibold text-ink"}`}>
                   {opt.title}
                 </span>
-                <span className="block text-[13px] text-apple-gray-500 mt-0.5">
+                <span className="block text-[13px] text-ink2 mt-0.5">
                   {opt.desc}
                 </span>
+              </span>
+              <span
+                className={`shrink-0 w-6 h-6 rounded-full border-2 flex items-center justify-center ${
+                  active ? "border-brand" : "border-fieldborder"
+                }`}
+                aria-hidden="true"
+              >
+                {active && <span className="w-3 h-3 rounded-full bg-brand" />}
               </span>
             </button>
           );
@@ -182,14 +188,14 @@ export default function QuickWizard({
       </div>
 
       {step === 1 && (
-        <div className="mt-5 text-center">
+        <div className="mt-4">
           <button
             onClick={onOpenEstimator}
-            className="text-[14px] font-medium text-apple-orange hover:underline underline-offset-4"
+            className="inline-flex items-center min-h-[44px] text-[15px] font-medium text-brand hover:underline underline-offset-4"
           >
             不確定？30 秒幫你快速評估 →
           </button>
-          <p className="text-[12px] text-apple-gray-400 mt-2">
+          <p className="text-[12px] text-ink3 mt-1">
             這是粗估，實際等級以照管中心評估為準。
           </p>
         </div>

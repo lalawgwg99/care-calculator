@@ -97,126 +97,108 @@ export default function ApplicationGuide() {
   const currentSteps = showInstitutionPath ? INSTITUTION_STEPS : STEPS;
 
   return (
-    <section className="w-full max-w-2xl mx-auto px-4 mb-16">
-      <div className="text-center mb-10">
-        <h3 className="text-[22px] sm:text-[26px] font-bold text-apple-gray-900 tracking-tight mb-3 flex items-center justify-center gap-2.5">
-          <Icon name="clipboard" size={26} /> 申請長照只要 5 步驟
-        </h3>
-        <p className="text-[15px] text-apple-gray-500 mb-5">
-          從撥打電話到開始服務，通常只需要 2～4 週。
-        </p>
+    <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-14">
+      <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
+        <span className="text-brand"><Icon name="clipboard" size={26} /></span> 申請長照只要 5 步驟
+      </h2>
+      <p className="text-[15px] text-ink2 mb-6">
+        從撥打電話到開始服務，通常只需要 2～4 週。
+      </p>
 
-        {/* 切換：一般申請 vs 機構補助 */}
-        <div className="inline-flex bg-apple-gray-100 rounded-full p-1">
-          <button
-            onClick={() => setShowInstitutionPath(false)}
-            className={`px-5 py-2 rounded-full text-[14px] font-medium transition-all ${
-              !showInstitutionPath
-                ? "bg-white text-apple-gray-900 shadow-sm"
-                : "text-apple-gray-500 hover:text-apple-gray-700"
-            }`}
-          >
-            居家／日照申請
-          </button>
-          <button
-            onClick={() => setShowInstitutionPath(true)}
-            className={`px-5 py-2 rounded-full text-[14px] font-medium transition-all ${
-              showInstitutionPath
-                ? "bg-white text-apple-gray-900 shadow-sm"
-                : "text-apple-gray-500 hover:text-apple-gray-700"
-            }`}
-          >
-            住宿式機構補助
-          </button>
-        </div>
+      {/* 切換：一般申請 vs 機構補助（文字分頁） */}
+      <div className="flex gap-6 border-b border-hairline mb-2" role="tablist" aria-label="申請類型">
+        <button
+          onClick={() => setShowInstitutionPath(false)}
+          role="tab"
+          aria-selected={!showInstitutionPath}
+          className={`min-h-[48px] text-[15px] font-semibold border-b-2 -mb-px transition-colors ${
+            !showInstitutionPath ? "text-brand border-brand" : "text-ink2 border-transparent hover:text-ink"
+          }`}
+        >
+          居家／日照申請
+        </button>
+        <button
+          onClick={() => setShowInstitutionPath(true)}
+          role="tab"
+          aria-selected={showInstitutionPath}
+          className={`min-h-[48px] text-[15px] font-semibold border-b-2 -mb-px transition-colors ${
+            showInstitutionPath ? "text-brand border-brand" : "text-ink2 border-transparent hover:text-ink"
+          }`}
+        >
+          住宿式機構補助
+        </button>
       </div>
 
-      <div className="relative">
-        {/* Vertical Line */}
-        <div className="absolute left-8 top-8 bottom-8 w-[2px] bg-gradient-to-b from-apple-orange/40 via-apple-pink/30 to-apple-orange/10 rounded-full" />
-
-        <div className="space-y-6">
-          {currentSteps.map((step, idx) => (
-            <div key={`${showInstitutionPath ? 'inst' : 'home'}-${idx}`} className="relative flex gap-5 items-start">
-              {/* Circle indicator */}
-              <div className="relative z-10 w-16 h-16 rounded-full bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-orange-200/60 flex items-center justify-center text-amber-600 flex-shrink-0 shadow-sm">
-                <Icon name={step.icon} size={26} />
-              </div>
-
-              {/* Content */}
-              <div className="flex-1 bg-white rounded-[14px] border border-apple-gray-200/50 p-5 sm:p-6 shadow-sm">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[13px] font-bold text-apple-orange bg-apple-orange/10 rounded-full px-2.5 py-0.5">
-                    步驟 {step.num}
-                  </span>
-                </div>
-                <h4 className="text-[17px] font-bold text-apple-gray-900 mb-1.5">{step.title}</h4>
-                <p className="text-[14px] text-apple-gray-600 leading-relaxed mb-3">{step.desc}</p>
-                <div className="bg-amber-50/60 rounded-[12px] px-4 py-3 border border-orange-100/50">
-                  <p className="text-[13px] text-amber-800/70 leading-relaxed">
-                    <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px]" /> <strong>小提醒：</strong>{step.tip}
-                  </p>
-                </div>
-              </div>
+      <div>
+        {currentSteps.map((step, idx) => (
+          <div key={`${showInstitutionPath ? 'inst' : 'home'}-${idx}`} className="flex gap-4 py-5 border-b border-hairline">
+            <span className="text-[28px] font-bold text-brand leading-none shrink-0 w-8" aria-hidden="true">{step.num}</span>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-[17px] font-bold text-ink mb-1 flex items-center gap-2">
+                <span className="text-ink3"><Icon name={step.icon} size={20} /></span>
+                {step.title}
+              </h3>
+              <p className="text-[14px] text-ink2 leading-relaxed mb-2">{step.desc}</p>
+              <p className="text-[13px] text-ink2 leading-relaxed">
+                <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">小提醒：</strong>{step.tip}
+              </p>
             </div>
-          ))}
-        </div>
+          </div>
+        ))}
       </div>
 
-      {/* 1966 快速撥打 + 地區聯絡 */}
-      <div className="mt-10 space-y-4">
-        {/* 1966 CTA */}
-        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 rounded-[14px] p-6 border border-emerald-200/50 text-center">
-          <p className="text-[15px] text-emerald-800 font-medium mb-3">
+      {/* 1966 快速撥打：色塊帶 */}
+      <section className="bg-blockgreen -mx-4 px-4 py-8 mt-10">
+        <div className="max-w-3xl mx-auto">
+          <p className="text-[16px] text-ink font-medium mb-4">
             不知道從何開始？撥打長照專線，專人引導你
           </p>
           <a
             href="tel:1966"
-            className="inline-flex items-center gap-2 bg-emerald-600 text-white px-8 py-3.5 rounded-full text-[17px] font-bold shadow-lg shadow-emerald-200/50 hover:bg-emerald-700 transition-colors"
+            className="inline-flex items-center gap-2 min-h-[52px] px-8 rounded-full bg-brand text-white text-[17px] font-semibold hover:bg-brandstrong transition-colors"
           >
             <Icon name="phone" size={19} /> 撥打 1966（免費）
           </a>
-          <p className="text-[12px] text-emerald-600/60 mt-3">
+          <p className="text-[12px] text-ink2 mt-3">
             服務時間：週一至週五 08:30～12:00、13:30～17:30
           </p>
         </div>
+      </section>
 
-        {/* 地區照管中心 */}
-        <div className="bg-white rounded-[14px] border border-apple-gray-200/60 overflow-hidden shadow-sm">
-          <button
-            onClick={() => setShowRegionalContacts(!showRegionalContacts)}
-            className="w-full flex items-center justify-between p-5"
-          >
-            <div className="flex items-center gap-2">
-              <span className="text-apple-gray-700"><Icon name="pin" size={20} /></span>
-              <span className="text-[15px] font-bold text-apple-gray-900">各縣市照管中心聯絡電話</span>
-            </div>
-            <span className={`text-apple-gray-400 text-[18px] transition-transform duration-300 ${showRegionalContacts ? "rotate-45" : ""}`}>+</span>
-          </button>
-          {showRegionalContacts && (
-            <div className="px-5 pb-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {REGIONAL_CONTACTS.map((contact) => (
-                  <div key={contact.region} className="flex items-center justify-between p-3 bg-apple-gray-50 rounded-[14px]">
-                    <div>
-                      <div className="text-[14px] font-semibold text-apple-gray-900">{contact.region}</div>
-                      <div className="text-[12px] text-apple-gray-500">{contact.center}</div>
-                    </div>
-                    <a
-                      href={`tel:${contact.phone.replace(/-/g, '')}`}
-                      className="text-[14px] font-mono font-bold text-apple-blue hover:underline flex-shrink-0"
-                    >
-                      {contact.phone}
-                    </a>
-                  </div>
-                ))}
+      {/* 地區照管中心 */}
+      <div className="mt-6">
+        <button
+          onClick={() => setShowRegionalContacts(!showRegionalContacts)}
+          aria-expanded={showRegionalContacts}
+          className="w-full flex items-center justify-between min-h-[56px] border-b border-hairline"
+        >
+          <span className="flex items-center gap-2 text-[16px] font-bold text-ink">
+            <span className="text-brand"><Icon name="pin" size={20} /></span>
+            各縣市照管中心聯絡電話
+          </span>
+          <span className={`text-ink3 text-[22px] transition-transform duration-300 ${showRegionalContacts ? "rotate-45" : ""}`} aria-hidden="true">+</span>
+        </button>
+        {showRegionalContacts && (
+          <div>
+            {REGIONAL_CONTACTS.map((contact) => (
+              <div key={contact.region} className="flex items-center justify-between gap-4 min-h-[56px] border-b border-hairline">
+                <div>
+                  <div className="text-[15px] font-semibold text-ink">{contact.region}</div>
+                  <div className="text-[12px] text-ink2">{contact.center}</div>
+                </div>
+                <a
+                  href={`tel:${contact.phone.replace(/-/g, '')}`}
+                  className="inline-flex items-center min-h-[44px] text-[15px] font-bold text-brand tabular-nums hover:underline underline-offset-4 shrink-0"
+                >
+                  {contact.phone}
+                </a>
               </div>
-              <p className="text-[12px] text-apple-gray-400 mt-3 text-center">
-                其他縣市請撥打 1966 轉接當地照管中心
-              </p>
-            </div>
-          )}
-        </div>
+            ))}
+            <p className="text-[12px] text-ink3 mt-3">
+              其他縣市請撥打 1966 轉接當地照管中心
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

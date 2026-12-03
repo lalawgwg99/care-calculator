@@ -20,73 +20,69 @@ export default function FacilityChecklist({ selectedConditions: _selectedConditi
 
   const scoreInfo =
     score >= 80
-      ? { label: "優良機構", color: "text-emerald-600", bg: "bg-emerald-50 border-emerald-100" }
+      ? { label: "優良機構", color: "text-subsidy", bar: "bg-subsidy" }
       : score >= 60
-      ? { label: "基本合格", color: "text-amber-600", bg: "bg-amber-50 border-amber-100" }
+      ? { label: "基本合格", color: "text-brand", bar: "bg-brand" }
       : score >= 40
-      ? { label: "需再評估", color: "text-orange-600", bg: "bg-orange-50 border-orange-100" }
-      : { label: "建議謹慎", color: "text-rose-600", bg: "bg-rose-50 border-rose-100" };
+      ? { label: "需再評估", color: "text-brand", bar: "bg-brand" }
+      : { label: "建議謹慎", color: "text-outOfPocket", bar: "bg-outOfPocket" };
 
   return (
-    <div className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 overflow-hidden">
-      <div className="bg-gradient-to-r from-slate-50 to-blue-50 px-6 py-5 border-b border-slate-100/50">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Icon name="clipboard" size={28} />
-            <div>
-              <h2 className="text-[18px] font-bold text-apple-gray-900">機構評估清單</h2>
-              <p className="text-[13px] text-slate-600/60 mt-0.5">參觀機構時逐項確認</p>
-            </div>
+    <section className="mb-10">
+      <div className="flex items-start justify-between gap-4 mb-2">
+        <div className="flex items-center gap-3">
+          <span className="text-brand"><Icon name="clipboard" size={28} /></span>
+          <div>
+            <h2 className="text-[20px] font-bold text-ink">機構評估清單</h2>
+            <p className="text-[13px] text-ink2">參觀機構時逐項確認</p>
           </div>
-          {checkedCount > 0 && (
-            <div className="text-right">
-              <div className="text-[24px] font-bold text-apple-gray-900">{score}%</div>
-              <div className={`text-[12px] font-semibold ${scoreInfo.color}`}>{scoreInfo.label}</div>
-            </div>
-          )}
         </div>
+        {checkedCount > 0 && (
+          <div className="text-right shrink-0">
+            <div className="text-[32px] font-bold text-ink leading-none tabular-nums">{score}%</div>
+            <div className={`text-[13px] font-semibold ${scoreInfo.color}`}>{scoreInfo.label}</div>
+          </div>
+        )}
       </div>
 
       {/* Score bar */}
       {checkedCount > 0 && (
-        <div className="px-5 pt-4">
-          <div className="h-2 bg-apple-gray-100 rounded-full overflow-hidden">
+        <div className="mb-4">
+          <div className="h-[3px] bg-hairline overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
-                score >= 80 ? "bg-emerald-400" : score >= 60 ? "bg-amber-400" : "bg-rose-400"
-              }`}
+              className={`h-full transition-all duration-500 ${scoreInfo.bar}`}
               style={{ width: `${score}%` }}
             />
           </div>
-          <div className="text-[12px] text-apple-gray-400 mt-1">{checkedCount} / {totalItems} 項已確認</div>
+          <div className="text-[12px] text-ink3 mt-1">{checkedCount} / {totalItems} 項已確認</div>
         </div>
       )}
 
-      <div className="p-5 space-y-5">
+      <div>
         {FACILITY_CHECKLIST.map((cat) => {
           const catChecked = cat.items.filter((_, i) => checked[`${cat.category}-${i}`]).length;
           return (
-            <div key={cat.category} className="bg-apple-gray-50 rounded-[14px] p-4">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <span className="text-[20px]">{cat.icon}</span>
-                  <span className="font-semibold text-[14px] text-apple-gray-800">{cat.category}</span>
-                </div>
-                <span className="text-[12px] text-apple-gray-400">{catChecked}/{cat.items.length}</span>
+            <div key={cat.category} className="py-4 border-t border-hairline">
+              <div className="flex items-center justify-between mb-1">
+                <span className="font-bold text-[16px] text-ink flex items-center gap-2">
+                  <span aria-hidden="true">{cat.icon}</span>
+                  {cat.category}
+                </span>
+                <span className="text-[13px] text-ink3 tabular-nums">{catChecked}/{cat.items.length}</span>
               </div>
-              <div className="space-y-2">
+              <div>
                 {cat.items.map((item, i) => {
                   const key = `${cat.category}-${i}`;
                   return (
-                    <label key={i} className="flex items-start gap-2.5 cursor-pointer group">
+                    <label key={i} className="flex items-start gap-3 cursor-pointer min-h-[48px] py-2 border-b border-hairline last:border-b-0">
                       <input
                         type="checkbox"
                         checked={!!checked[key]}
                         onChange={() => toggleItem(key)}
-                        className="mt-0.5 accent-blue-500 w-4 h-4 shrink-0"
+                        className="mt-0.5 accent-[#d97722] w-6 h-6 shrink-0"
                       />
-                      <span className={`text-[13px] transition-colors leading-relaxed ${
-                        checked[key] ? "line-through text-apple-gray-400" : "text-apple-gray-700 group-hover:text-apple-gray-900"
+                      <span className={`text-[14px] leading-relaxed ${
+                        checked[key] ? "line-through text-ink3" : "text-ink"
                       }`}>
                         {item}
                       </span>
@@ -100,11 +96,11 @@ export default function FacilityChecklist({ selectedConditions: _selectedConditi
 
         {/* Result */}
         {checkedCount > 0 && (
-          <div className={`rounded-[16px] border p-4 ${scoreInfo.bg}`}>
-            <div className={`font-bold text-[15px] ${scoreInfo.color} mb-1`}>
+          <div className="py-4 border-t border-hairline">
+            <div className={`font-bold text-[16px] ${scoreInfo.color} mb-1`}>
               評估結果：{scoreInfo.label}（{score}%）
             </div>
-            <p className="text-[13px] text-apple-gray-600">
+            <p className="text-[14px] text-ink2 leading-relaxed">
               {score >= 80
                 ? "這間機構在各項指標表現良好，可以進一步了解費用與入住條件。"
                 : score >= 60
@@ -116,10 +112,10 @@ export default function FacilityChecklist({ selectedConditions: _selectedConditi
           </div>
         )}
 
-        <div className="text-[12px] text-apple-gray-400 text-center">
+        <p className="text-[12px] text-ink3 mt-4">
           此清單僅供參考，建議親自參觀並與家人討論後再做決定
-        </div>
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

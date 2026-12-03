@@ -118,79 +118,78 @@ export default function LegalNavigator({ elderlyAssets: _elderlyAssets }: LegalN
   const toggleCheck = (key: string) => setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <div className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 overflow-hidden">
-      <div className="bg-gradient-to-r from-indigo-50 to-purple-50 px-6 py-5 border-b border-indigo-100/50">
-        <div className="flex items-center gap-3">
-          <span className="text-indigo-700 shrink-0"><Icon name="scale" size={28} /></span>
-          <div>
-            <h2 className="text-[18px] font-bold text-apple-gray-900">法律事項引導</h2>
-            <p className="text-[13px] text-indigo-800/60 mt-0.5">為長輩的未來做好法律準備</p>
-          </div>
+    <section className="mb-10">
+      <div className="flex items-center gap-3 mb-4">
+        <span className="text-brand shrink-0"><Icon name="scale" size={28} /></span>
+        <div>
+          <h2 className="text-[20px] font-bold text-ink">法律事項引導</h2>
+          <p className="text-[13px] text-ink2">為長輩的未來做好法律準備</p>
         </div>
       </div>
 
-      <div className="p-4 space-y-3">
+      <div>
         {LEGAL_ITEMS.map((item) => {
           const isOpen = openId === item.id;
           const checkedCount = item.checklist.filter((_, i) => checked[`${item.id}-${i}`]).length;
 
           return (
-            <div key={item.id} className={`border rounded-[14px] overflow-hidden transition-all ${item.bgColor}`}>
+            <div key={item.id} className="border-b border-hairline">
               {/* Header */}
               <button
                 onClick={() => toggle(item.id)}
-                className="w-full flex items-center justify-between p-4 text-left"
+                aria-expanded={isOpen}
+                className="w-full flex items-center justify-between gap-3 min-h-[64px] py-3 text-left"
               >
-                <div className="flex items-center gap-3">
-                  <span className={`${item.color} shrink-0`}><Icon name={item.icon} size={26} /></span>
-                  <div>
-                    <div className={`font-bold text-[15px] ${item.color}`}>{item.title}</div>
-                    <div className="text-[12px] text-apple-gray-500">{item.subtitle}</div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
+                <span className="flex items-center gap-3">
+                  <span className="text-brand shrink-0"><Icon name={item.icon} size={26} /></span>
+                  <span>
+                    <span className="block font-bold text-[16px] text-ink">{item.title}</span>
+                    <span className="block text-[13px] text-ink2">{item.subtitle}</span>
+                  </span>
+                </span>
+                <span className="flex items-center gap-2 shrink-0">
                   {checkedCount > 0 && (
-                    <span className="text-[12px] bg-white/80 px-2 py-0.5 rounded-md text-apple-gray-600 font-medium">
+                    <span className="text-[13px] text-ink2 font-medium tabular-nums">
                       {checkedCount}/{item.checklist.length}
                     </span>
                   )}
-                  <span className="text-[18px] text-apple-gray-400">{isOpen ? "▲" : "▼"}</span>
-                </div>
+                  <span className={`text-[16px] text-ink3 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true">▾</span>
+                </span>
               </button>
 
               {/* Content */}
               {isOpen && (
-                <div className="px-4 pb-4 space-y-4">
+                <div className="pb-5">
                   {/* Steps */}
-                  <div>
-                    <div className="text-[13px] font-semibold text-apple-gray-600 mb-2">辦理流程</div>
-                    <ol className="space-y-2">
+                  <div className="mb-5">
+                    <div className="text-[14px] font-semibold text-ink mb-2">辦理流程</div>
+                    <ol>
                       {item.steps.map((step, i) => (
-                        <li key={i} className="flex gap-2 text-[13px] text-apple-gray-700">
-                          <span className={`shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-white mt-0.5 ${item.color.replace("text-", "bg-")}`}>
+                        <li key={i} className="flex gap-3 py-2 border-b border-hairline last:border-b-0 text-[14px] text-ink leading-relaxed">
+                          <span className="shrink-0 text-[16px] font-bold text-brand leading-snug" aria-hidden="true">
                             {i + 1}
                           </span>
-                          {step}
+                          <span>{step}</span>
                         </li>
                       ))}
                     </ol>
                   </div>
 
                   {/* Checklist */}
-                  <div>
-                    <div className="text-[13px] font-semibold text-apple-gray-600 mb-2">準備清單</div>
-                    <div className="space-y-2">
+                  <div className="mb-4">
+                    <div className="text-[14px] font-semibold text-ink mb-1">準備清單</div>
+                    <div>
                       {item.checklist.map((c, i) => {
                         const key = `${item.id}-${i}`;
                         return (
-                          <label key={i} className="flex items-start gap-2 cursor-pointer group">
+                          <label key={i} className="flex items-start gap-3 cursor-pointer min-h-[48px] py-2 border-b border-hairline last:border-b-0">
                             <input
                               type="checkbox"
                               checked={!!checked[key]}
                               onChange={() => toggleCheck(key)}
-                              className="mt-0.5 accent-indigo-500 w-4 h-4 shrink-0"
+                              className="mt-0.5 accent-[#d97722] w-6 h-6 shrink-0"
                             />
-                            <span className={`text-[13px] transition-colors ${checked[key] ? "line-through text-apple-gray-400" : "text-apple-gray-700"}`}>
+                            <span className={`text-[14px] leading-relaxed ${checked[key] ? "line-through text-ink3" : "text-ink"}`}>
                               {c}
                             </span>
                           </label>
@@ -200,17 +199,15 @@ export default function LegalNavigator({ elderlyAssets: _elderlyAssets }: LegalN
                   </div>
 
                   {/* Note */}
-                  <div className="bg-white/70 rounded-[12px] p-3 border border-white">
-                    <p className="text-[12px] text-apple-gray-500 leading-relaxed">
-                      <strong>注意：</strong>{item.note}
-                    </p>
-                  </div>
+                  <p className="text-[13px] text-ink2 leading-relaxed">
+                    <strong className="text-ink">注意：</strong>{item.note}
+                  </p>
                 </div>
               )}
             </div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }
