@@ -53,14 +53,15 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('CMS 第 8 級，一般戶，居家照顧', () => {
       const result = calculateCareBudget(8, 'general', 'home-care');
 
-      // 第一包：$36,180，自負 16% = $5,788.8，補助 = $30,391.2
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176
-      // 第四包：$48,510/12 = $4,042.5，自負 16% = $646.8，補助 = $3,395.7
-      // 總補助：round($30,391.2 + $1,176 + $3,395.7) = $34,963
-      // 總自付：round($5,788.8 + $504 + $646.8) = $6,940
+      // 部分負擔無條件捨去（給付辦法附表五備註）：自付 = floor(額度 × 自付比率)
+      // 第一包：$36,180，自付 floor($5,788.8) = $5,788，補助 = $30,392
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176
+      // 第四包：$48,510/12 = $4,042.5，自付 floor($646.8) = $646，補助 = $4,043 − $646 = $3,397
+      // 總補助：$30,392 + $1,176 + $3,397 = $34,965
+      // 總自付：$5,788 + $504 + $646 = $6,938
 
-      expect(result.totalSubsidyMonthly).toBe(34963);
-      expect(result.outOfPocketMonthly).toBe(6940);
+      expect(result.totalSubsidyMonthly).toBe(34965);
+      expect(result.outOfPocketMonthly).toBe(6938);
       expect(result.hasTransportation).toBe(true);
       expect(result.assistiveDeviceQuota).toBe(40000);
     });
@@ -72,12 +73,12 @@ describe('careLogic 核心計算邏輯測試', () => {
 
       // 第一包：$18,580，自負 5% = $929，補助 = $17,651
       // 第二包（預設第一區，中低收自負 10%）：$1,680，自負 $168，補助 = $1,512
-      // 第四包：$32,340/12 = $2,695，自負 5% = $134.75，補助 = $2,560.25
-      // 總補助：round($17,651 + $1,512 + $2,560.25) = $21,723
-      // 總自付：round($929 + $168 + $134.75) = $1,232
+      // 第四包：$32,340/12 = $2,695，自付 floor($134.75) = $134，補助 = $2,561
+      // 總補助：$17,651 + $1,512 + $2,561 = $21,724
+      // 總自付：$929 + $168 + $134 = $1,231
 
-      expect(result.totalSubsidyMonthly).toBe(21723);
-      expect(result.outOfPocketMonthly).toBe(1232);
+      expect(result.totalSubsidyMonthly).toBe(21724);
+      expect(result.outOfPocketMonthly).toBe(1231);
       expect(result.hasTransportation).toBe(true);
     });
 
@@ -101,28 +102,28 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('外籍看護工補助額度打 3 折', () => {
       const result = calculateCareBudget(5, 'general', 'foreign-caregiver');
 
-      // 第一包：$24,100 × 0.3 = $7,230，自負 16% = $1,156.8，補助 = $6,073.2
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176
-      // 第四包：$32,340/12 = $2,695，自負 16% = $431.2，補助 = $2,263.8
-      // 總補助：round($6,073.2 + $1,176 + $2,263.8) = $9,513
-      // 總自付：round($1,156.8 + $504 + $431.2) = $2,092
+      // 第一包：$24,100 × 0.3 = $7,230，自付 floor($1,156.8) = $1,156，補助 = $6,074
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176
+      // 第四包：$32,340/12 = $2,695，自付 floor($431.2) = $431，補助 = $2,264
+      // 總補助：$6,074 + $1,176 + $2,264 = $9,514
+      // 總自付：$1,156 + $504 + $431 = $2,091
 
-      expect(result.totalSubsidyMonthly).toBe(9513);
-      expect(result.outOfPocketMonthly).toBe(2092);
+      expect(result.totalSubsidyMonthly).toBe(9514);
+      expect(result.outOfPocketMonthly).toBe(2091);
       expect(result.hasTransportation).toBe(true);
     });
 
     test('CMS 第 2 級外籍看護工', () => {
       const result = calculateCareBudget(2, 'general', 'foreign-caregiver');
 
-      // 第一包：$10,020 × 0.3 = $3,006，自負 16% = $481，補助 = $2,525
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176（111/2/1 起 CMS 2 級即可申請）
-      // 第四包：$32,340/12 = $2,695，自負 16% = $431，補助 = $2,264
-      // 總補助：$2,525 + $1,176 + $2,264 = $5,965
-      // 總自付：$481 + $504 + $431 = $1,416
+      // 第一包：$10,020 × 0.3 = $3,006，自付 floor($480.96) = $480，補助 = $2,526
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176（111/2/1 起 CMS 2 級即可申請）
+      // 第四包：$32,340/12 = $2,695，自付 floor($431.2) = $431，補助 = $2,264
+      // 總補助：$2,526 + $1,176 + $2,264 = $5,966
+      // 總自付：$480 + $504 + $431 = $1,415
 
-      expect(result.totalSubsidyMonthly).toBe(5965);
-      expect(result.outOfPocketMonthly).toBe(1416);
+      expect(result.totalSubsidyMonthly).toBe(5966);
+      expect(result.outOfPocketMonthly).toBe(1415);
       expect(result.hasTransportation).toBe(true);
     });
   });

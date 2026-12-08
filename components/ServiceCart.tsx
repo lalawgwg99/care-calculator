@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Icon, { type IconName } from "./Icon";
+import { copayAmount } from "@/lib/policyData";
 
 export interface CareServiceItem {
   id: string;
@@ -143,7 +144,8 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
 
   const coveredBySubsidy = Math.min(totalServiceCost, totalSubsidyMonthly);
   const exceedingCost = Math.max(0, totalServiceCost - totalSubsidyMonthly);
-  const requiredCopayForCovered = coveredBySubsidy * baseCopayRate;
+  // 部分負擔無條件捨去（給付辦法附表五備註）
+  const requiredCopayForCovered = copayAmount(coveredBySubsidy, baseCopayRate);
   const finalOutOfPocket = requiredCopayForCovered + exceedingCost + consumablesMonthly;
   const subsidyUsagePercent = totalSubsidyMonthly > 0
     ? Math.min(100, Math.round((totalServiceCost / totalSubsidyMonthly) * 100))

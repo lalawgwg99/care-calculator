@@ -4,6 +4,7 @@ import {
   CO_PAY_RATES,
   POLICY_VERSION,
   TRANSPORT_REGIONS,
+  copayAmount,
   getRespiteYearlyQuota,
   type AssistiveDeviceGroup,
   type TransportRegion,
@@ -132,9 +133,9 @@ export function calculateCareBudget(
     baseQuota = baseQuota * 0.3;
   }
 
-  // 計算第一包錢的補助與自付額
-  const subsidyCare = baseQuota * (1 - rates.base);
-  const outOfPocketCare = baseQuota * rates.base;
+  // 計算第一包錢的補助與自付額（部分負擔無條件捨去，見 policyData.copayAmount）
+  const outOfPocketCare = copayAmount(baseQuota, rates.base);
+  const subsidyCare = baseQuota - outOfPocketCare;
 
   // ========================================================================
   // 第二包：交通接送服務 (每月額度)
@@ -147,8 +148,8 @@ export function calculateCareBudget(
 
   if (hasTransport) {
     const transportQuota = transportQuotaMonthly;
-    subsidyTransport = transportQuota * (1 - transportCopayRate);
-    outOfPocketTransport = transportQuota * transportCopayRate;
+    outOfPocketTransport = copayAmount(transportQuota, transportCopayRate);
+    subsidyTransport = transportQuota - outOfPocketTransport;
   }
 
   // ========================================================================
@@ -159,18 +160,14 @@ export function calculateCareBudget(
   const respiteQuotaYearly = getRespiteYearlyQuota(cmsLevel);
 
   const respiteQuotaMonthly = respiteQuotaYearly / 12;
-  const subsidyRespite = respiteQuotaMonthly * (1 - rates.base);
-  const outOfPocketRespite = respiteQuotaMonthly * rates.base;
+  const outOfPocketRespite = copayAmount(respiteQuotaMonthly, rates.base);
+  const subsidyRespite = Math.round(respiteQuotaMonthly) - outOfPocketRespite;
 
   // ========================================================================
   // 總結每月費用
   // ========================================================================
-  const totalSubsidyMonthly = Math.round(
-    subsidyCare + subsidyTransport + subsidyRespite
-  );
-  const outOfPocketMonthly = Math.round(
-    outOfPocketCare + outOfPocketTransport + outOfPocketRespite
-  );
+  const totalSubsidyMonthly = subsidyCare + subsidyTransport + subsidyRespite;
+  const outOfPocketMonthly = outOfPocketCare + outOfPocketTransport + outOfPocketRespite;
 
   // ========================================================================
   // 第三包：輔具及居家無障礙環境改善 (三年額度)
