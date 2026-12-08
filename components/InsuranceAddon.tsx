@@ -37,10 +37,12 @@ export default function InsuranceAddon({
   const govShare = 1 - SELF_PAY_RATE[incomeType];
   const totalCost = CMS_TYPICAL_COSTS[cmsLevel] ?? 0;
 
+  const quota = CMS_CARE_QUOTAS[cmsLevel as keyof typeof CMS_CARE_QUOTAS] ?? 0;
   const govSubsidy = useMemo(() => {
-    const quota = CMS_CARE_QUOTAS[cmsLevel as keyof typeof CMS_CARE_QUOTAS] ?? 0;
     return Math.min(totalCost, Math.round(quota * govShare));
-  }, [cmsLevel, govShare, totalCost]);
+  }, [quota, govShare, totalCost]);
+  const quotaCopay = Math.max(0, Math.min(totalCost, quota) - govSubsidy);
+  const overQuota = Math.max(0, totalCost - quota);
 
   const outOfPocket = totalCost - govSubsidy;
   const gap = Math.max(0, outOfPocket - insurance);
@@ -145,6 +147,27 @@ export default function InsuranceAddon({
             </div>
           ))}
         </div>
+      </div>
+
+      {/* Breakdown: where the gap comes from */}
+      <div className="mb-8">
+        <div className="text-[15px] font-semibold text-ink mb-2">缺口怎麼來的</div>
+        <div className="text-[14px] text-ink2">
+          {[
+            ["照顧服務額度", quota],
+            ["額度內自付", quotaCopay],
+            ["超過額度自付", overQuota],
+            ["保險前自付", outOfPocket],
+          ].map(([label, value]) => (
+            <div key={label} className="flex justify-between items-baseline py-2 border-b border-hairline last:border-b-0">
+              <span>{label}</span>
+              <span className="font-semibold text-ink tabular-nums">{fmt(value as number)}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[12px] text-ink3 leading-relaxed mt-2">
+          政府補助只算照顧服務額度內的部分；每月費用超過額度的部分全額自付，再扣掉保險給付，剩下的才是自付缺口。
+        </p>
       </div>
 
       {/* Summary */}
