@@ -83,9 +83,9 @@ export default function CMSLevelPage({ params }: PageProps) {
           <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
             <Icon name="chart" size={15} /> 長照3.0補助試算
           </div>
-          <h1 className="text-[32px] sm:text-[44px] font-bold tracking-tight text-apple-gray-900 mb-3 leading-tight">
+          <h1 className="text-[32px] sm:text-[44px] font-bold tracking-normal text-apple-gray-900 mb-3 leading-tight">
             CMS 第{level}級<br />
-            <span className="text-apple-orange">{levelInfo.name}</span>補助多少？
+            <span className="text-apple-orange mr-[0.04em]">{levelInfo.name}</span>補助多少？
           </h1>
           <p className="text-[16px] text-amber-900/70 leading-relaxed">
             第{level}級每月補助多少、自付多少，這頁一次列清楚。金額依衛福部額度，實際資格以照管中心核定為準。
@@ -164,8 +164,10 @@ export default function CMSLevelPage({ params }: PageProps) {
               </div>
               <div className="text-[14px] text-apple-gray-600">
                 {type === 'foreign-caregiver'
-                  ? `補助額度 × 30%`
-                  : '完整補助額度'}
+                  ? '第一包額度 × 30%'
+                  : type === 'institution'
+                    ? (level >= 4 ? '住宿補助每月最高 $15,000' : '住宿補助另計（未達 4 級 $0）')
+                    : '第一包完整額度'}
               </div>
             </Link>
           ))}

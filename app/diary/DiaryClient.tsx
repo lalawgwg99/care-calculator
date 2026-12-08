@@ -124,7 +124,7 @@ export default function DiaryClient() {
     setSumError(null);
   }, [weekKey]);
 
-  const filledDays = days.filter(hasData);
+  const filledDays = days.filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey);
   const isEmptyWeek = filledDays.length === 0;
 
   const handleSummary = async () => {
@@ -133,7 +133,7 @@ export default function DiaryClient() {
     setSumError(null);
     try {
       const payloadDays = days
-        .filter(hasData)
+        .filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey)
         .map((d) => ({
           appetite: d.appetite < 0 ? 1 : d.appetite,
           mood: d.mood < 0 ? 1 : d.mood,
@@ -260,6 +260,28 @@ export default function DiaryClient() {
           weekDates.map((date, i) => {
             const d = days[i];
             const isToday = dateKey(date) === todayKey;
+            const isFuture = dateKey(date) > todayKey;
+            if (isFuture) {
+              return (
+                <section
+                  key={dateKey(date)}
+                  className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 mb-5 opacity-60"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <h2 className="text-[18px] font-bold text-apple-gray-900">
+                      {shortDate(date)}{" "}
+                      <span className="text-[14px] font-medium text-apple-gray-500">
+                        {WEEKDAY_NAMES[i]}
+                      </span>
+                    </h2>
+                    <span className="text-[12px] font-semibold text-apple-gray-500 bg-apple-gray-100 rounded-full px-2.5 py-1">
+                      未到
+                    </span>
+                  </div>
+                  <p className="text-[14px] text-apple-gray-500">這天還沒到，到了再記就好。</p>
+                </section>
+              );
+            }
             return (
               <section
                 key={dateKey(date)}

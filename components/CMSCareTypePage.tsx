@@ -79,36 +79,43 @@ function calculateSubsidy(level: CMSLevel, careType: CareType, incomeType: Incom
       copay: 0,
       actualSubsidy: baseSubsidy,
       transportSubsidy: 0,
+      transportCopay: 0,
       assistiveDeviceQuota: 0,
       respiteMonthly: 0,
+      respiteSubsidy: 0,
       respiteCopay: 0,
       totalSubsidy: baseSubsidy,
       totalCopay: 0,
     };
   }
 
-  const baseSubsidy = levelInfo.subsidy * careInfo.subsidyRate;
+  const baseSubsidy = Math.round(levelInfo.subsidy * careInfo.subsidyRate);
   const copayRate = incomeInfo.copayRate;
-  const copay = Math.floor(baseSubsidy * copayRate);
-  const actualSubsidy = baseSubsidy - copay;
+  const actualSubsidy = Math.round(baseSubsidy * (1 - copayRate));
+  const copay = baseSubsidy - actualSubsidy;
 
   const defaultTransportQuota = TRANSPORT_REGIONS.region1.monthlyQuota;
-  const transportSubsidy = levelInfo.hasTransport ? Math.floor(defaultTransportQuota * (1 - (incomeType === 'general' ? TRANSPORT_REGIONS.region1.copayGeneral : incomeType === 'mid-low' ? TRANSPORT_REGIONS.region1.copayMidLow : 0))) : 0;
+  const transportCopayRate = incomeType === 'general' ? TRANSPORT_REGIONS.region1.copayGeneral : incomeType === 'mid-low' ? TRANSPORT_REGIONS.region1.copayMidLow : 0;
+  const transportCopay = levelInfo.hasTransport ? Math.round(defaultTransportQuota * transportCopayRate) : 0;
+  const transportSubsidy = levelInfo.hasTransport ? defaultTransportQuota - transportCopay : 0;
   const assistiveDeviceQuota = level >= 2 ? ASSISTIVE_DEVICE_GROUPS.group1.threeYearQuota : 0;
   const respiteYearly = levelInfo.respite;
-  const respiteMonthly = Math.floor(respiteYearly / 12);
-  const respiteCopay = Math.floor(respiteMonthly * copayRate);
+  const respiteMonthly = Math.round(respiteYearly / 12);
+  const respiteSubsidy = Math.round(respiteMonthly * (1 - copayRate));
+  const respiteCopay = respiteMonthly - respiteSubsidy;
 
   return {
     baseSubsidy,
     copay,
     actualSubsidy,
     transportSubsidy,
+    transportCopay,
     assistiveDeviceQuota,
     respiteMonthly,
+    respiteSubsidy,
     respiteCopay,
-    totalSubsidy: actualSubsidy + transportSubsidy + (respiteMonthly - respiteCopay),
-    totalCopay: copay + (levelInfo.hasTransport ? Math.floor(defaultTransportQuota * (incomeType === 'general' ? TRANSPORT_REGIONS.region1.copayGeneral : incomeType === 'mid-low' ? TRANSPORT_REGIONS.region1.copayMidLow : 0)) : 0) + respiteCopay,
+    totalSubsidy: actualSubsidy + transportSubsidy + respiteSubsidy,
+    totalCopay: copay + transportCopay + respiteCopay,
   };
 }
 
@@ -137,9 +144,9 @@ export default function CMSCareTypePage({ params }: PageProps) {
           <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
             <Icon name="chart" size={15} /> 長照3.0補助試算
           </div>
-          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-tight text-apple-gray-900 mb-3 leading-tight">
+          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-normal text-apple-gray-900 mb-3 leading-tight">
             CMS 第{level}級<br />
-            <span className="text-apple-orange">{careInfo.name}</span>補助多少？
+            <span className="text-apple-orange mr-[0.04em]">{careInfo.name}</span>補助多少？
           </h1>
           <p className="text-[15px] text-amber-900/70 leading-relaxed">
             {careInfo.description}
@@ -225,7 +232,7 @@ export default function CMSCareTypePage({ params }: PageProps) {
                     <div className="flex justify-between items-center py-3 border-b border-gray-100">
                       <span className="text-[15px] text-apple-gray-600">交通接送服務（第一區試算）</span>
                       <span className="text-[15px] font-semibold text-green-700">
-                        補助 ${calculateSubsidy(level, careType, 'general')?.transportSubsidy.toLocaleString()} / 自付 ${Math.floor(TRANSPORT_REGIONS.region1.monthlyQuota * TRANSPORT_REGIONS.region1.copayGeneral).toLocaleString()}
+                        補助 ${calculateSubsidy(level, careType, 'general')?.transportSubsidy.toLocaleString()} / 自付 ${calculateSubsidy(level, careType, 'general')?.transportCopay.toLocaleString()}
                       </span>
                     </div>
                   )}
@@ -233,7 +240,7 @@ export default function CMSCareTypePage({ params }: PageProps) {
                     <div className="flex justify-between items-center py-3 border-b border-gray-100">
                       <span className="text-[15px] text-apple-gray-600">喘息服務（月攤）</span>
                       <span className="text-[15px] font-semibold text-green-700">
-                        補助 ${Math.floor(levelInfo.respite / 12 * 0.84).toLocaleString()} / 自付 ${Math.floor(levelInfo.respite / 12 * 0.16).toLocaleString()}
+                        補助 ${calculateSubsidy(level, careType, 'general')?.respiteSubsidy.toLocaleString()} / 自付 ${calculateSubsidy(level, careType, 'general')?.respiteCopay.toLocaleString()}
                       </span>
                     </div>
                   )}

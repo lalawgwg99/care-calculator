@@ -1,6 +1,7 @@
 import Icon, { type IconName } from "@/components/Icon";
 import Link from "next/link";
 import Image from "next/image";
+import { POLICY_VERSION } from "@/lib/policyData";
 
 export default function Footer() {
   return (
@@ -17,7 +18,7 @@ export default function Footer() {
               免費試算長照補助。數字先幫你算清楚，決定你自己做。
             </p>
             <p className="text-[12px] text-ink3 leading-relaxed">
-              資料依據：衛生福利部公開資訊｜最後核對 2026-10-07
+              資料依據：衛生福利部公開資訊｜最後核對 {POLICY_VERSION}
             </p>
           </div>
 
