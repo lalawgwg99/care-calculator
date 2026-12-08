@@ -7,7 +7,7 @@
  *   當天接上服務邁進（衛福部 2026-03-06 新聞，苗栗縣長期照護處轉載）。
  * - 出院前 3 天由評估人員執行 CMS 及照顧問題評估；出院返家 7 天內取得所需
  *   長照服務（1966.gov.tw「出院準備銜接長照服務」、彰化縣衛生局）。
- * - 申請管道：住院期間向參與計畫的醫院提出，或撥打長照專線 1966。
+ * - 申請管道：住院期間向參與計畫的醫院提出，或打長照專線 1966。
  */
 
 export type DischargePhase = "before" | "day" | "after";
@@ -29,7 +29,7 @@ export const DISCHARGE_TASKS: DischargeTask[] = [
     offsetDays: -7,
     title: "向醫院出院準備小組提出需求",
     detail:
-      "住院期間向參與「出院準備銜接長照服務計畫」的醫院提出，請出院準備小組協助安排評估與服務媒合。",
+      "住院時就跟醫院的出院準備小組說：出院後需要長照。請他們幫忙排評估、接服務。",
     contact: "醫院出院準備小組／醫務社工",
   },
   {
@@ -61,7 +61,7 @@ export const DISCHARGE_TASKS: DischargeTask[] = [
     offsetDays: -3,
     title: "CMS 評估（照管專員）",
     detail:
-      "出院前 3 天由評估人員執行長照需要等級（CMS）及照顧問題評估；再由長照 A 單位個案管理員依等級與給付額度擬定照顧計畫。",
+      "出院前 3 天，照管專員會來評估失能等級（CMS）。等級定了，A 單位個管師會排照顧計畫和可用額度。",
     contact: "照管專員／長照 A 單位",
   },
   {
@@ -84,7 +84,7 @@ export const DISCHARGE_TASKS: DischargeTask[] = [
     offsetDays: 0,
     title: "出院當天",
     detail:
-      "辦理出院手續、領藥、核對藥物與出院摘要；115 年政策目標是長照服務出院當天接軌，返家後 7 天內取得所需服務。",
+      "辦出院手續、領藥、核對藥物和出院摘要。長照服務最晚返家 7 天內要接上；沒接上就打 1966 追。",
   },
   {
     id: "first-day-check",
@@ -115,7 +115,7 @@ export const DISCHARGE_DOCS: DischargeDoc[] = [
   { label: "戶口名簿", detail: "需證明親屬關係時檢附", required: "視需要" },
   { label: "身心障礙證明", detail: "影響補助資格（住宿補助、部分負擔）", required: "如有" },
   { label: "存摺封面影本", detail: "補助款撥付帳戶", required: "視需要" },
-  { label: "印章", detail: "申請文件用印", required: "視需要" },
+  { label: "印章", detail: "蓋章用", required: "視需要" },
 ];
 
 export const DISCHARGE_SOURCES = {
@@ -255,4 +255,4 @@ export function resolveDischargeDate(param: string | null, stored?: string): str
 }
 
 export const DISCHARGE_DISCLAIMER =
-  "本清單僅供一般資訊參考，不是醫療建議。照顧計畫、評估時程與費用以照管專員正式評估、各醫院出院準備小組公告及衛福部最新公告為準；各醫院參與計畫情形不同，請先向住院醫院確認。";
+  "這份清單是一般資訊，不是醫療建議。評估時程、費用和照顧計畫，以照管專員的評估和衛福部公告為準。各醫院作法不同，先問住院的醫院。";

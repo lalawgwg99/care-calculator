@@ -119,47 +119,46 @@ export default function FinancialReport({
   );
   const burdenRatio = monthlyIncome > 0 ? adjustedPerPersonMonthly / monthlyIncome : 0;
   const burdenLevel = burdenRatio <= 0.2
-    ? { label: "負擔可控", textClass: "text-subsidy", note: "以目前設定，家庭分攤壓力在可控區間。" }
+    ? { label: "負擔可控", textClass: "text-subsidy", note: "照現在的設定分攤，壓力還算可控。" }
     : burdenRatio <= 0.35
-    ? { label: "負擔偏高", textClass: "text-brand", note: "建議調整服務組合，優先降低固定月支出。" }
-    : { label: "負擔高壓", textClass: "text-outOfPocket", note: "建議重新配置方案或提高分攤人數，避免長期財務風險。" };
+    ? { label: "負擔偏高", textClass: "text-brand", note: "分攤偏高，先減少每月固定服務，壓低月支出。" }
+    : { label: "負擔高壓", textClass: "text-outOfPocket", note: "分攤太高。減少服務，或增加分攤人數，不要硬撐 5 年。" };
 
   const actionItems = [
-    "先用目前方案執行 1 個月，核對實際帳單與試算差異。",
+    "先照這個方案用 1 個月，再對照實際帳單，看差多少。",
     familyMembers > 1
-      ? `與家人確認每人每月分攤 ${formatMoney(Math.max(0, adjustedPerPersonMonthly))} 是否可行。`
-      : "建議增加家庭分攤者，降低單一照顧者長期壓力。",
+      ? `跟家人確認：每人每月出 ${formatMoney(Math.max(0, adjustedPerPersonMonthly))}，行不行。`
+      : "找家人一起分攤，不要一個人扛 5 年。",
     extraConditionMonthlyCost > 0
-      ? `已含疾病相關額外支出 ${formatMoney(extraConditionMonthlyCost)}/月，建議納入家庭固定預算。`
-      : "若後續出現新疾病照顧需求，請即時回來更新估算。",
+      ? `疾病額外支出 ${formatMoney(extraConditionMonthlyCost)}/月已算進去，列入每月固定預算。`
+      : "之後多了新的照顧需求，回來重新算。",
   ];
 
   return (
     <div className="w-full">
       {/* 資料版本說明：純文字＋髮絲線 */}
-      <div className="text-[13px] text-ink2 border-b border-hairline pb-5 mb-8">
-        <div className="font-bold text-ink mb-1">資料版本 {POLICY_VERSION}・可追溯官方來源</div>
+      <div className="text-[13px] text-ink2 border-b border-hairline pb-4 mb-7">
+        <div className="font-bold text-ink mb-1">資料版本 {POLICY_VERSION}・官方來源</div>
         <p className="leading-relaxed">
-          交通採 {TRANSPORT_REGIONS[transportRegion].label}（每月 {TRANSPORT_REGIONS[transportRegion].monthlyQuota.toLocaleString()} 元）；
-          輔具採 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].label}（3 年 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].threeYearQuota.toLocaleString()} 元）。
+          交通用 {TRANSPORT_REGIONS[transportRegion].label}（每月 {TRANSPORT_REGIONS[transportRegion].monthlyQuota.toLocaleString()} 元）；
+          輔具用 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].label}（3 年 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].threeYearQuota.toLocaleString()} 元）。
           <a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-brand underline underline-offset-2">官方額度表</a>
         </p>
       </div>
 
       {/* 結論摘要：整段色塊，焦點數字 44px */}
-      <section className="bg-blockcool -mx-4 px-4 py-8 mb-10">
+      <section className="bg-blockcool -mx-4 px-4 py-7 mb-8">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[12px] tracking-[0.14em] text-ink2 mb-1">結論先看</p>
-          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
             <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink">
-              {getCareTypeName(careType)} 財務決策摘要
+              {getCareTypeName(careType)} 費用結論
             </h2>
             <span className={`text-[15px] font-bold ${burdenLevel.textClass}`}>
               {burdenLevel.label}
             </span>
           </div>
           <p className="text-[14px] text-ink2">家庭每月總支出</p>
-          <p className="text-[44px] leading-[1.1] font-bold text-ink tabular-nums mb-5">
+          <p className="text-[44px] leading-[1.1] font-bold text-ink tabular-nums mb-4">
             {formatMoney(adjustedMonthlyBurden)}
           </p>
           <div>
@@ -172,7 +171,7 @@ export default function FinancialReport({
               <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(total5YearPaid + extraConditionMonthlyCost * months)}</span>
             </div>
           </div>
-          <p className="text-[14px] text-ink2 mt-4 mb-3">{burdenLevel.note}</p>
+          <p className="text-[14px] text-ink2 mt-3 mb-3">{burdenLevel.note}</p>
           <ul className="space-y-1.5">
             {actionItems.map((item) => (
               <li key={item} className="flex items-start text-[14px] text-ink leading-snug">
@@ -184,17 +183,14 @@ export default function FinancialReport({
         </div>
       </section>
 
-      <div className="mb-6">
+      <div className="mb-5">
         <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">
           5 年財務總覽
         </h2>
-        <p className="text-[16px] text-ink2">
-          以平均 5 年的照顧期計算，這是你家庭未來的財務總覽。
-        </p>
       </div>
 
       {/* ====== MAIN REPORT ====== */}
-      <div className="mb-10">
+      <div className="mb-8">
         <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-hairline">
           <div>
             <div className="text-[12px] text-ink2 mb-0.5 tracking-[0.1em]">選擇方案</div>
@@ -202,11 +198,11 @@ export default function FinancialReport({
           </div>
           <div className="text-right">
             <div className="text-[12px] text-ink2 mb-0.5 tracking-[0.1em]">計算區間</div>
-            <div className="text-[20px] font-bold text-ink">5 年（60 期）</div>
+            <div className="text-[20px] font-bold text-ink">5 年（60 個月）</div>
           </div>
         </div>
 
-        <div className="py-5 border-b border-hairline">
+        <div className="py-4 border-b border-hairline">
           <div className="text-[16px] font-semibold text-outOfPocket mb-1">家庭 5 年總支出（你要付的）</div>
           <div className="text-[13px] text-ink2 mb-2">
             月自付 {formatMoney(totalMonthlyBurden)}
@@ -217,9 +213,9 @@ export default function FinancialReport({
             {formatMoney(total5YearPaid)}
           </div>
         </div>
-        <div className="py-5 border-b border-hairline">
+        <div className="py-4 border-b border-hairline">
           <div className="text-[16px] font-semibold text-subsidy mb-1">政府 5 年總補助（政府幫你付的）</div>
-          <div className="text-[13px] text-ink2 mb-2">包含照顧、接送、喘息額度；金額為補助額度上限，服務費用超出額度部分需全額自費</div>
+          <div className="text-[13px] text-ink2 mb-2">這是補助上限，含照顧、接送、喘息；超出額度的服務費全額自付</div>
           <div className="text-[36px] font-bold text-subsidy tabular-nums">
             {formatMoney(total5YearGov)}
           </div>
@@ -228,7 +224,7 @@ export default function FinancialReport({
 
           {/* Foreign caregiver real cost breakdown */}
           {isForeignCaregiver && (
-            <div className="mb-10">
+            <div className="mb-8">
               <button
                 onClick={() => setShowForeignBreakdown(!showForeignBreakdown)}
                 aria-expanded={showForeignBreakdown}
@@ -253,7 +249,7 @@ export default function FinancialReport({
                     <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(FOREIGN_REAL_MONTHLY)}</span>
                   </div>
                   <p className="text-[12px] text-ink2 mt-1">
-                    * 契約月薪與休假安排因個案而異；本試算以新聘／續轉聘月薪 $20,000，加上官方費率與上述透明假設估算。<a href={POLICY_SOURCES.foreignCaregiverWage} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">查看勞動部說明</a>
+                    * 契約月薪和休假安排每案不同。這裡用新聘／續轉聘月薪 $20,000，加官方費率和上表假設估算。<a href={POLICY_SOURCES.foreignCaregiverWage} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">查看勞動部說明</a>
                   </p>
                 </div>
               )}
@@ -262,7 +258,7 @@ export default function FinancialReport({
 
           {/* Institution real cost breakdown */}
           {isInstitution && (
-            <div className="mb-10">
+            <div className="mb-8">
               <button
                 onClick={() => setShowInstitutionBreakdown(!showInstitutionBreakdown)}
                 aria-expanded={showInstitutionBreakdown}
@@ -324,13 +320,13 @@ export default function FinancialReport({
 
       {/* ====== DISEASE-SPECIFIC COSTS ====== */}
       {selectedConditions.length > 0 && (
-        <section className="mb-10">
+        <section className="mb-8">
           <div className="flex items-center gap-3 mb-4">
             <span className="text-brand"><Icon name="stethoscope" size={26} /></span>
             <div>
               <h4 className="text-[18px] font-bold text-ink">疾病相關額外支出</h4>
               <p className="text-[13px] text-ink2">
-                依你選擇的健康狀況，可能產生的額外費用
+                你選的疾病，每月可能多花的錢
               </p>
             </div>
           </div>
@@ -373,14 +369,14 @@ export default function FinancialReport({
           )}
 
           <p className="text-[12px] text-ink3 mt-3">
-            * 以上為概估，實際費用因個案差異很大。此金額未計入前方的 5 年總支出中，僅供參考。
+            * 以上是概估，實際費用每案差很多。結論區已把這筆算進每月支出和 5 年總支出；上方「家庭 5 年總支出（你要付的）」未含這筆。
           </p>
         </section>
       )}
 
       {/* ====== DISEASE COMMUNICATION TIPS ====== */}
       {selectedConditions.length > 0 && (
-        <section className="mb-10">
+        <section className="mb-8">
           <div className="flex items-center gap-3 mb-4">
             <span className="text-brand"><Icon name="chat" size={26} /></span>
             <h4 className="text-[18px] font-bold text-ink">跟長輩溝通的小提醒</h4>
@@ -421,7 +417,7 @@ export default function FinancialReport({
       )}
 
       {/* ====== ELDERLY ASSETS + FAMILY SPLIT ====== */}
-      <section className="bg-blockwarm -mx-4 px-4 py-8 mb-10">
+      <section className="bg-blockwarm -mx-4 px-4 py-7 mb-8">
         <div className="max-w-3xl mx-auto">
           <div className="flex items-center gap-3 mb-5">
             <span className="text-brand"><Icon name="users" size={28} /></span>
@@ -473,7 +469,7 @@ export default function FinancialReport({
               <span className="text-[14px] text-ink2">人</span>
             </div>
             <div className="flex items-baseline justify-between gap-4 min-h-[56px] border-t border-hairline pt-3">
-              <span className="text-[16px] text-ink">每人每月只要</span>
+              <span className="text-[16px] text-ink">每人每月分攤（未含疾病額外支出）</span>
               <span className="text-[36px] font-bold text-brand tabular-nums">
                 {formatMoney(perPersonMonthly)}
               </span>
@@ -506,7 +502,7 @@ export default function FinancialReport({
       <LegalNavigator elderlyAssets={elderlyAssets} />
 
       {/* ====== OPPORTUNITY COST WARNING ====== */}
-      <section className="mb-10">
+      <section className="mb-8">
         <button
           onClick={() => setShowOpportunityCost(!showOpportunityCost)}
           aria-expanded={showOpportunityCost}
@@ -525,7 +521,7 @@ export default function FinancialReport({
         <div className={`overflow-hidden transition-all duration-300 ${showOpportunityCost ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"}`}>
           <div className="pt-5">
             <div className="mb-5">
-              <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="monthly-income">你目前的月薪（辭職後的機會成本）</label>
+              <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="monthly-income">你現在的月薪（辭職就少了這筆）</label>
               <div className="flex items-center gap-2">
                 <span className="text-ink2">NT$</span>
                 <input
@@ -547,7 +543,7 @@ export default function FinancialReport({
                 <span className="text-[20px] font-bold text-outOfPocket tabular-nums">{formatMoney(quitJobLoss5Year)}</span>
               </div>
               <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
-                <span className="text-[15px] text-ink font-medium">若善用長照服務，5 年總支出</span>
+                <span className="text-[15px] text-ink font-medium">用長照服務，5 年總支出</span>
                 <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(total5YearPaid)}</span>
               </div>
             </div>
@@ -555,32 +551,31 @@ export default function FinancialReport({
             {savingFromNotQuitting > 0 && (
               <div className="py-5">
                 <p className="text-[15px] font-bold text-ink mb-1">
-                  不辭職，繼續上班 + 善用長照 2.0，5 年可多留住
+                  不辭職、繼續上班用長照 2.0，5 年多留
                 </p>
                 <p className="text-[36px] font-bold text-subsidy tabular-nums">{formatMoney(savingFromNotQuitting)}</p>
                 <p className="text-[13px] text-ink2 mt-2">
-                  （薪水損失 − 長照自付費用 = 你真正可以保住的財富）
+                  （辭職少賺的薪水 − 長照自付 ＝ 差額）
                 </p>
               </div>
             )}
 
             <p className="text-[13px] text-ink2 leading-relaxed">
-              <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">另外別忘了：</strong>辭職會中斷勞保年資，影響你未來的老年年金，
-              以及不孝的標籤還沒算…善用政府長照資源，才是對全家最好的選擇。
+              <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">還有一件事：</strong>辭職會中斷勞保年資，影響以後的老年年金。這筆還沒算進去。
             </p>
           </div>
         </div>
       </section>
 
       {/* ====== NEXT STEPS ====== */}
-      <section id="next-steps" className="bg-blockgreen -mx-4 px-4 py-8 mb-8">
+      <section id="next-steps" className="bg-blockgreen -mx-4 px-4 py-7 mb-8">
         <div className="max-w-3xl mx-auto">
           <h3 className="text-[20px] font-bold text-ink mb-4 flex items-center gap-2"><span className="text-subsidy"><Icon name="checkCircle" size={22} /></span> 算完了，接下來怎麼做？</h3>
           <div>
             {[
               {
                 step: "1",
-                title: "撥打長照專線",
+                title: "打長照專線",
                 desc: "告知長輩狀況，預約照管專員到府評估",
                 cta: (<span className="inline-flex items-center gap-1.5"><Icon name="phone" size={15} /> 1966（免費）</span>),
                 href: "tel:1966",
@@ -627,7 +622,7 @@ export default function FinancialReport({
         {/* LINE 分享 */}
         <a
           href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(
-            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：\n政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月\n5 年政府共補助 ${formatMoney(total5YearGov)} 🎉\n\n幫你也試算看看 👉 ${SITE_URL}\n長照專線 1966 免費諮詢`
+            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月；5 年政府共補助 ${formatMoney(total5YearGov)}。你也可以試算：${SITE_URL} 長照專線 1966 免費諮詢`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -645,21 +640,21 @@ export default function FinancialReport({
           className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 bg-brand text-white text-[16px] font-semibold rounded-full hover:bg-brandstrong transition-colors"
           onClick={() => {
             const summary = [
-              `📋 長照財務試算摘要`,
+              `長照財務試算摘要`,
               `方案：${getCareTypeName(careType)}`,
               ``,
-              `💰 每月費用`,
+              `每月費用`,
               `  政府補助：${formatMoney(monthlyGovSubsidy)}/月`,
               `  家庭自付：${formatMoney(totalMonthlyBurden)}/月`,
               familyMembers > 1 ? `  每人分攤：${formatMoney(perPersonMonthly)}/月（${familyMembers} 人）` : '',
               ``,
-              `📊 5 年總覽`,
+              `5 年總覽`,
               `  政府總補助：${formatMoney(total5YearGov)}`,
               `  家庭總支出：${formatMoney(total5YearPaid)}`,
               elderlyAssets > 0 ? `  長輩積蓄可撐：${monthsFromAssets} 個月` : '',
               ``,
-              `🔗 試算工具：${SITE_URL}`,
-              `📞 長照專線 1966（免費）`,
+              `試算工具：${SITE_URL}`,
+              `長照專線 1966（免費）`,
             ].filter(Boolean).join('\n');
 
             window.gtag?.('event', 'report_shared', { method: 'share' in navigator ? 'native' : 'clipboard', care_type: careType });
@@ -671,7 +666,7 @@ export default function FinancialReport({
                 const btn = document.activeElement as HTMLButtonElement;
                 const original = btn?.textContent;
                 if (btn) {
-                  btn.textContent = '✅ 已複製到剪貼簿！';
+                  btn.textContent = '已複製';
                   setTimeout(() => { btn.textContent = original; }, 2000);
                 }
               });

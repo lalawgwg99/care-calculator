@@ -6,8 +6,8 @@ import Icon, { type IconName } from "./Icon";
 const STEPS = [
   {
     num: "1",
-    title: "撥打長照專線 1966",
-    desc: "市話免付費、手機可撥打。告知家中長輩的基本狀況。",
+    title: "打長照專線 1966",
+    desc: "市話免付費，手機也能打。告知家中長輩的基本狀況。",
     tip: "建議先記下長輩的身分證字號和健保卡號。",
     icon: "phone" as IconName,
   },
@@ -22,7 +22,7 @@ const STEPS = [
     num: "3",
     title: "收到核定結果通知",
     desc: "評估完成後約 5～10 個工作天，會收到核定公文，告知等級與可用額度。",
-    tip: "如果對結果有疑義，可以在 30 天內申請重新評估。",
+    tip: "有疑義，30 天內可申請重新評估。",
     icon: "note" as IconName,
   },
   {
@@ -46,28 +46,28 @@ const INSTITUTION_STEPS = [
   {
     num: "1",
     title: "確認資格：CMS 4 級以上",
-    desc: "先透過 1966 申請 CMS 等級評估。需達第 4 級以上（或中度以上身心障礙證明）。",
-    tip: "自 112 年起已取消排富條款，不論家庭收入皆可申請。",
+    desc: "先打 1966 申請 CMS 評估。需達第 4 級以上（或中度以上身心障礙證明）。",
+    tip: "112 年起取消排富，收入多少都能申請。",
     icon: "checkCircle" as IconName,
   },
   {
     num: "2",
     title: "選擇合法立案機構",
-    desc: "入住依法設立的住宿式長照機構（護理之家、老人福利機構、身障機構等）。",
+    desc: "住宿式的都算：護理之家、老人福利機構、身障機構。",
     tip: "可上衛福部「長照服務資源地理地圖」查詢合法機構。",
     icon: "hospital" as IconName,
   },
   {
     num: "3",
     title: "按月認列，每月 $15,000",
-    desc: "2026/9 新制：當月入住達該月日曆天數一半即認列 1 個月，每月補助 $15,000、全年最高 $180,000。",
+    desc: "2026/9 新制：當月住滿該月天數一半，就算 1 個月。全年最高 $180,000。",
     tip: "一年撥款兩次：1–8 月份 11 月底前、9–12 月份隔年 1 月底前核撥。",
     icon: "calendar" as IconName,
   },
   {
     num: "4",
     title: "機構協助申請或自行申請",
-    desc: "多數機構會代為彙整資料，向縣市政府提出補助申請。也可自行向戶籍所在地的社會局申請。",
+    desc: "多數機構會幫你送件給縣市政府。你也可以自己向戶籍地社會局申請。",
     tip: "申請需檢附入住證明、身分證件影本、金融帳戶資料。",
     icon: "clipboard" as IconName,
   },
@@ -75,7 +75,7 @@ const INSTITUTION_STEPS = [
     num: "5",
     title: "審核通過、撥款入帳",
     desc: "審核約需 1～2 個月。通過後補助款直接匯入指定帳戶。",
-    tip: "補助為事後申請制，通常在隔年初統一受理上年度申請。",
+    tip: "補助是事後申請，通常隔年初統一受理去年的。",
     icon: "coins" as IconName,
   },
 ];
@@ -97,12 +97,12 @@ export default function ApplicationGuide() {
   const currentSteps = showInstitutionPath ? INSTITUTION_STEPS : STEPS;
 
   return (
-    <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-14">
+    <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
       <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
         <span className="text-brand"><Icon name="clipboard" size={26} /></span> 申請長照只要 5 步驟
       </h2>
-      <p className="text-[15px] text-ink2 mb-6">
-        從撥打電話到開始服務，通常只需要 2～4 週。
+      <p className="text-[15px] text-ink2 mb-5">
+        從打電話到開始服務，通常 2～4 週。
       </p>
 
       {/* 切換：一般申請 vs 機構補助（文字分頁） */}
@@ -131,7 +131,7 @@ export default function ApplicationGuide() {
 
       <div>
         {currentSteps.map((step, idx) => (
-          <div key={`${showInstitutionPath ? 'inst' : 'home'}-${idx}`} className="flex gap-4 py-5 border-b border-hairline">
+          <div key={`${showInstitutionPath ? 'inst' : 'home'}-${idx}`} className="flex gap-4 py-4 border-b border-hairline">
             <span className="text-[28px] font-bold text-brand leading-none shrink-0 w-8" aria-hidden="true">{step.num}</span>
             <div className="flex-1 min-w-0">
               <h3 className="text-[17px] font-bold text-ink mb-1 flex items-center gap-2">
@@ -147,17 +147,17 @@ export default function ApplicationGuide() {
         ))}
       </div>
 
-      {/* 1966 快速撥打：色塊帶 */}
-      <section className="bg-blockgreen -mx-4 px-4 py-8 mt-10">
+      {/* 1966 快速撥號：色塊帶 */}
+      <section className="bg-blockgreen -mx-4 px-4 py-7 mt-8">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[16px] text-ink font-medium mb-4">
-            不知道從何開始？撥打長照專線，專人引導你
+          <p className="text-[16px] text-ink font-medium mb-3">
+            不知道從哪開始？先打這支
           </p>
           <a
             href="tel:1966"
             className="inline-flex items-center gap-2 min-h-[52px] px-8 rounded-full bg-brand text-white text-[17px] font-semibold hover:bg-brandstrong transition-colors"
           >
-            <Icon name="phone" size={19} /> 撥打 1966（免費）
+            <Icon name="phone" size={19} /> 打 1966（免費）
           </a>
           <p className="text-[12px] text-ink2 mt-3">
             服務時間：週一至週五 08:30～12:00、13:30～17:30
@@ -166,7 +166,7 @@ export default function ApplicationGuide() {
       </section>
 
       {/* 地區照管中心 */}
-      <div className="mt-6">
+      <div className="mt-5">
         <button
           onClick={() => setShowRegionalContacts(!showRegionalContacts)}
           aria-expanded={showRegionalContacts}
@@ -195,7 +195,7 @@ export default function ApplicationGuide() {
               </div>
             ))}
             <p className="text-[12px] text-ink3 mt-3">
-              其他縣市請撥打 1966 轉接當地照管中心
+              其他縣市請打 1966 轉接當地照管中心
             </p>
           </div>
         )}

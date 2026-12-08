@@ -314,7 +314,7 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('getCareTypeName 返回正確名稱', () => {
       expect(getCareTypeName('home-care')).toBe('居家照顧');
       expect(getCareTypeName('day-care')).toBe('日間照顧');
-      expect(getCareTypeName('foreign-caregiver')).toBe('聘僱外籍看護工');
+      expect(getCareTypeName('foreign-caregiver')).toBe('請外籍看護');
       expect(getCareTypeName('institution')).toBe('住宿式機構');
     });
   });

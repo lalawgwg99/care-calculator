@@ -45,15 +45,14 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       id: "home-care" as CareType,
       title: "居家照顧",
       icon: "home" as IconName,
-      subtitle: "政府資源最大化",
+      subtitle: "留在家裡照顧",
       monthlySubsidy: homeCareResult.totalSubsidyMonthly,
       monthlyOutPocket: homeCareResult.outOfPocketMonthly,
       totalMonthly: homeCareResult.totalSubsidyMonthly + homeCareResult.outOfPocketMonthly,
       waitTime: "約 2-4 週開始服務",
       features: [
-        "專員到府提供洗澡、餵食等服務",
-        "彈性安排服務時段",
-        "家屬需承擔部分夜間照顧",
+        "照服員到家幫忙洗澡、餵食等",
+        "服務時段可彈性排",
       ],
       cons: { text: "需家屬配合夜間照顧", warning: false },
     },
@@ -65,10 +64,10 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       monthlySubsidy: dayCareResult.totalSubsidyMonthly,
       monthlyOutPocket: dayCareResult.outOfPocketMonthly,
       totalMonthly: dayCareResult.totalSubsidyMonthly + dayCareResult.outOfPocketMonthly,
-      waitTime: "約 2-4 週，視床位而定",
+      waitTime: "約 2-4 週，視中心名額而定",
       features: [
-        "白天到日照中心，享專業團體活動",
-        "延緩失能退化效果佳",
+        "白天在中心參加團體活動",
+        "活動有助延緩退化",
         "家屬白天可正常上班",
       ],
       cons: { text: "需每日接送，晚上仍需照顧", warning: false },
@@ -77,11 +76,11 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       id: "institution" as CareType,
       title: "住宿式機構",
       icon: "hospital" as IconName,
-      subtitle: "24H 專業全照顧",
+      subtitle: "住機構，全天有人照顧",
       monthlySubsidy: institutionResult.totalSubsidyMonthly,
       monthlyOutPocket: institutionResult.outOfPocketMonthly,
       totalMonthly: institutionResult.outOfPocketMonthly + institutionResult.totalSubsidyMonthly,
-      waitTime: "排隊等候，通常需 1-6 個月",
+      waitTime: "通常等 1-6 個月",
       features: [
         "24 小時專業護理團隊",
         institutionSubsidy >= 15000
@@ -91,13 +90,13 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
             : "未符合補助資格（需 CMS 4+／中度以上身障／既有住民）",
         "適合重度以上失能長輩",
       ],
-      cons: institutionSubsidy === 0 ? { text: "目前未達任何補助資格", warning: true } : { text: "月費較高，但家屬零體力負擔", warning: false },
+      cons: institutionSubsidy === 0 ? { text: "目前未達任何補助資格", warning: true } : { text: "月費較高，家屬體力負擔低", warning: false },
     },
     {
       id: "foreign-caregiver" as CareType,
       title: "外籍看護",
       icon: "users" as IconName,
-      subtitle: "一對一專屬陪伴",
+      subtitle: "全天在家一對一",
       monthlySubsidy: foreignResult.totalSubsidyMonthly,
       // 真實自付 = 長照自付 + 外看薪資等
       monthlyOutPocket: foreignResult.outOfPocketMonthly + FOREIGN_CAREGIVER_EXTRA,
@@ -106,7 +105,6 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       features: [
         "24 小時在家一對一照顧",
         "政府補助僅原本的 30%",
-        "需等待 2～4 個月媒合期",
       ],
       cons: { text: "語言溝通障礙、需自行管理", warning: false },
     },
@@ -134,24 +132,24 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
     if (incomeStatus === "low") {
       return {
         id: lowestOutPocketId ?? "home-care",
-        reason: "低收入戶以自付最低為優先，確保長期可負擔。",
+        reason: "低收入戶先看自付最低的，長期才負擔得起。",
       };
     }
     if (cmsLevel >= 6) {
       return {
         id: "institution" as CareType,
-        reason: "失能等級較高，優先考量 24 小時專業照護與安全。",
+        reason: "失能等級高，需要 24 小時有人照顧，先看機構。",
       };
     }
     if (cmsLevel >= 4) {
       return {
         id: "day-care" as CareType,
-        reason: "居家與日照的政府補助、自付額相同，差別在照顧型態：白天需要有人看顧、家屬要上班，先考慮日照；夜間照顧需求高或不便接送，再選居家。",
+        reason: "居家和日照的補助、自付一樣，差別在怎麼照顧：白天要有人看、家屬要上班，先看日照；晚上要人顧或接送不方便，再選居家。",
       };
     }
     return {
       id: "home-care" as CareType,
-      reason: "失能程度較輕，居家服務彈性高、成本相對可控。",
+      reason: "失能較輕，居家服務時段彈性，花費較好控制。",
     };
   };
 
@@ -165,7 +163,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
   const renderPathSection = (path: (typeof pathways)[number], isRecommended: boolean) => (
     <section
       key={path.id}
-      className={isRecommended ? "bg-blockgreen -mx-4 px-4 py-8" : "py-8 border-t border-hairline"}
+      className={isRecommended ? "bg-blockgreen -mx-4 px-4 py-7" : "py-7 border-t border-hairline"}
       aria-label={`${path.title} 方案`}
     >
       <div className="max-w-3xl mx-auto">
@@ -181,11 +179,11 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
           </div>
         </div>
 
-        <div className="mt-5">
+        <div className="mt-4">
           <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
             <span className="text-[15px] text-ink">
               政府每月補助
-              <span className="block text-[12px] text-ink3">{path.id === "institution" ? "住宿式機構補助" : "照顧＋交通＋喘息（攤提）合計"}</span>
+              <span className="block text-[12px] text-ink3">{path.id === "institution" ? "" : "照顧＋交通＋喘息"}</span>
             </span>
             <span className="text-[24px] font-bold text-subsidy tabular-nums">{formatMoney(path.monthlySubsidy)}</span>
           </div>
@@ -198,10 +196,10 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
           </div>
         </div>
 
-        <ul className="mt-4 space-y-1.5">
+        <ul className="mt-3 space-y-1.5">
           {path.features.map((feat, idx) => (
             <li key={idx} className="flex items-start text-[14px] text-ink2 leading-snug">
-              <span className="mr-2 text-brand shrink-0" aria-hidden="true">✓</span>
+              <span className="mr-2 text-brand shrink-0 mt-0.5" aria-hidden="true"><Icon name="check" size={14} /></span>
               <span>{feat}</span>
             </li>
           ))}
@@ -215,7 +213,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
         <button
           onClick={() => onSelectPathway(path.id)}
           aria-label={`選擇 ${path.title} 方案`}
-          className="mt-5 w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-7 rounded-full bg-brand text-white text-[16px] font-semibold hover:bg-brandstrong transition-colors"
+          className="mt-4 w-full sm:w-auto inline-flex items-center justify-center min-h-[52px] px-7 rounded-full bg-brand text-white text-[16px] font-semibold hover:bg-brandstrong transition-colors"
         >
           選擇此方案 →
         </button>
@@ -227,22 +225,21 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
   if (cmsLevel === 1) {
     return (
       <div className="w-full animation-fade-in">
-        <section className="bg-blockamber -mx-4 px-4 py-10">
+        <section className="bg-blockamber -mx-4 px-4 py-8">
           <div className="max-w-3xl mx-auto">
             <span className="text-brand"><Icon name="sparkles" size={40} /></span>
             <h2 className="text-[26px] sm:text-[30px] font-bold text-ink mt-3 mb-3">
               還不需要用到長照補助
             </h2>
-            <p className="text-[16px] text-ink2 leading-relaxed mb-6 max-w-xl">
-              CMS 第 1 級屬於「輕度失能」，目前<strong className="text-ink">尚未達到長照補助的門檻</strong>（需 CMS 2 級以上）。現在是延緩退化的好時機。
+            <p className="text-[16px] text-ink2 leading-relaxed mb-5 max-w-xl">
+              CMS 第 1 級是輕度失能，<strong className="text-ink">還沒到補助門檻</strong>（要 CMS 2 級以上）。現在可以先做這些事：
             </p>
-            <h3 className="text-[16px] font-bold text-ink mb-2">建議你現在可以做的事</h3>
             <ul>
               {[
                 "帶長輩到社區的「巷弄長照站」參加免費活動，延緩失能",
-                "評估居家環境安全（浴室防滑、走廊扶手等）",
+                "檢查家裡安不安全：浴室防滑、走廊扶手",
                 "鼓勵長輩每天走路、做簡單運動，維持肌力",
-                "若狀況轉變，隨時可撥打 1966 重新申請評估",
+                "狀況變差，隨時打 1966 重新評估",
               ].map((tip, i) => (
                 <li key={i} className="flex items-start min-h-[44px] py-2 border-b border-hairline text-[15px] text-ink leading-snug">
                   <span className="text-brand mr-2 shrink-0" aria-hidden="true">●</span>
@@ -252,9 +249,9 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
             </ul>
             <a
               href="tel:1966"
-              className="mt-6 inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full bg-brand text-white text-[16px] font-semibold hover:bg-brandstrong transition-colors"
+              className="mt-5 inline-flex items-center gap-2 min-h-[52px] px-7 rounded-full bg-brand text-white text-[16px] font-semibold hover:bg-brandstrong transition-colors"
             >
-              <Icon name="phone" size={18} /> 撥打 1966 諮詢或重新評估
+              <Icon name="phone" size={18} /> 打 1966 諮詢或重新評估
             </a>
           </div>
         </section>
@@ -266,29 +263,28 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
     <div className="w-full animation-fade-in">
       <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">03</p>
       <h2 className="text-[28px] font-bold tracking-tight text-ink mb-2">四種方式比較</h2>
-      <p className="text-[15px] text-ink2 max-w-2xl mb-10">
-        已根據 <strong className="text-ink">CMS {cmsLevel} 級</strong> 與收入身分先給建議，再讓你比較其他方案。
+      <p className="text-[15px] text-ink2 max-w-2xl mb-8">
+        以下用 <strong className="text-ink">CMS {cmsLevel} 級</strong> 和收入身分試算。先看推薦，再比其他三種。
       </p>
 
       {/* 決策推薦：色塊帶 */}
-      <section className="bg-blockgreen -mx-4 px-4 py-8 mb-4">
+      <section className="bg-blockgreen -mx-4 px-4 py-7 mb-2">
         <div className="max-w-3xl mx-auto">
-          <p className="text-[13px] font-semibold text-brand mb-1">決策推薦</p>
           <div className="flex items-center gap-2 text-[20px] font-bold text-ink">
             <Icon name={recommendedPath.icon} size={24} className="shrink-0" />
-            建議優先考量「{recommendedPath.title}」
+            建議先看「{recommendedPath.title}」
           </div>
           <p className="text-[14px] text-ink2 mt-2 leading-relaxed">{recommendation.reason}</p>
           <div className="mt-4 max-w-xs">
             <div className="flex items-baseline justify-between text-[12px] text-ink2 mb-1">
-              <span>適配指數（依失能等級與收入推估）</span>
+              <span>合適程度（依失能等級和收入估）</span>
               <span className="font-bold text-ink">{recommendedScore}</span>
             </div>
             <div className="h-[3px] bg-hairline overflow-hidden">
               <div className="h-full bg-subsidy" style={{ width: `${recommendedScore}%` }} />
             </div>
           </div>
-          <div className="mt-5">
+          <div className="mt-4">
             <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
               <span className="text-[15px] text-ink">政府補助</span>
               <span className="text-[20px] font-bold text-subsidy tabular-nums">{formatMoney(recommendedPath.monthlySubsidy)}/月</span>
@@ -308,11 +304,10 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       </section>
 
       {/* 住宿式機構資格補充：兩類特殊資格會影響補助金額 */}
-      <section className="max-w-3xl mx-auto py-6">
+      <section className="max-w-3xl mx-auto py-5">
         <p className="text-[15px] font-semibold text-ink mb-2">
-          如果長輩有下面任一情況，請勾選
+          有下面任一情況就勾選，機構補助會馬上重算。
         </p>
-        <p className="text-[13px] text-ink2 mb-2">會影響機構補助金額，勾了會即時重算。</p>
         <label className="flex items-start gap-3 cursor-pointer min-h-[56px] py-3 border-b border-hairline">
           <input
             type="checkbox"
@@ -322,7 +317,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
           />
           <span className="text-[15px] text-ink">
             長輩在 <strong>2023 年以前就住進機構</strong>，一直住到現在
-            <span className="block text-[12px] text-ink2 mt-0.5">符合「既有住民」資格：就算 CMS 未達 4 級，每月也可領 $5,000 補助；沒勾就是 $0</span>
+            <span className="block text-[12px] text-ink2 mt-0.5">這是「既有住民」資格：CMS 未達 4 級也能領每月 $5,000。沒勾選時，機構補助顯示 $0。</span>
           </span>
         </label>
         <label className="flex items-start gap-3 cursor-pointer min-h-[56px] py-3">
@@ -334,7 +329,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
           />
           <span className="text-[15px] text-ink">
             長輩有<strong>中度以上的身心障礙證明</strong>
-            <span className="block text-[12px] text-ink2 mt-0.5">就算 CMS 未達 4 級，也可領每月 $15,000 補助</span>
+            <span className="block text-[12px] text-ink2 mt-0.5">CMS 未達 4 級也能領每月 $15,000。</span>
           </span>
         </label>
       </section>
@@ -343,7 +338,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       {renderPathSection(recommendedPath, true)}
 
       {/* 其他方案快速比較：行列 */}
-      <section className="max-w-3xl mx-auto py-8">
+      <section className="max-w-3xl mx-auto py-7">
         <div className="flex items-center justify-between gap-3 mb-2">
           <h3 className="text-[20px] font-bold text-ink">其他方案快速比較</h3>
           <button
@@ -387,7 +382,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       </section>
 
       {/* 5 年總費用速覽：帳本行 */}
-      <section className="max-w-3xl mx-auto py-8 border-t border-hairline">
+      <section className="max-w-3xl mx-auto py-7 border-t border-hairline">
         <h3 className="text-[20px] font-bold text-ink mb-3">5 年（60 個月）自付總費用速覽</h3>
         <div>
           {pathways.map((path) => {
@@ -414,7 +409,6 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
       {/* 提示 */}
       <p className="max-w-3xl mx-auto text-[13px] text-ink3 leading-relaxed pb-4">
         * 外籍看護每月自付 = 薪資、就業安定費、健保費等 ${FOREIGN_CAREGIVER_EXTRA.toLocaleString()} ＋ 長照服務自付（依 CMS 等級與收入身分計算）
-        {institutionSubsidy === 0 && "　* 住宿式機構補助：CMS 4+／中度以上身障每月 $15,000；2023 年前入住的既有住民每月 $5,000"}
       </p>
     </div>
   );

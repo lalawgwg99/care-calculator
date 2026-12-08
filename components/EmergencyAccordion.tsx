@@ -7,7 +7,7 @@ export default function EmergencyAccordion() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="max-w-3xl lg:max-w-4xl mx-auto px-4">
+    <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-2">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
@@ -33,25 +33,25 @@ export default function EmergencyAccordion() {
           open ? "max-h-[900px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="bg-[rgba(196,73,59,0.06)] -mx-4 px-4 py-6">
+        <div className="bg-[rgba(196,73,59,0.06)] -mx-4 px-4 py-5">
           <div className="max-w-3xl mx-auto">
-            <p className="text-[14px] text-ink2 mb-4 leading-relaxed">
-              骨折、中風、重病出院⋯⋯突發狀況讓家屬措手不及。以下 4 步驟，協助你在最短時間安排好照顧。
+            <p className="text-[14px] text-ink2 mb-3 leading-relaxed">
+              骨折、中風、重病出院，先做這 4 步安排照顧。
             </p>
             <div>
               {[
                 {
                   num: "1",
-                  title: "立刻撥打長照專線",
-                  desc: "告知「需要緊急評估」，將優先安排到府，勿等一般預約。",
-                  cta: "撥打 1966（免費）", ctaIcon: "phone" as IconName,
+                  title: "立刻打長照專線",
+                  desc: "說「需要緊急評估」，會優先到府，不要等一般預約。",
+                  cta: "打 1966（免費）", ctaIcon: "phone" as IconName,
                   href: "tel:1966",
                   ctaClass: "bg-outOfPocket",
                 },
                 {
                   num: "2",
                   title: "請醫院社工協助出院銜接",
-                  desc: "住院中可直接請護理站協助聯繫醫務社工師，要求「出院準備銜接長照服務」。",
+                  desc: "住院中請護理站找醫務社工師，說要「出院準備銜接長照服務」。",
                   cta: null,
                   ctaIcon: null,
                   href: null,
@@ -60,7 +60,7 @@ export default function EmergencyAccordion() {
                 {
                   num: "3",
                   title: "申請緊急喘息服務",
-                  desc: "若家中長輩已有長照資格，撥 1966 申請「緊急喘息」，最快 24 小時內可安排臨時替代照顧。",
+                  desc: "長輩已有長照資格，打 1966 申請「緊急喘息」，最快 24 小時內安排替代照顧。",
                   cta: null,
                   ctaIcon: null,
                   href: null,
@@ -69,13 +69,13 @@ export default function EmergencyAccordion() {
                 {
                   num: "4",
                   title: "你也需要支持",
-                  desc: "照顧者的情緒同樣重要。任何時間都可撥打安心專線，24 小時免費心理陪伴。",
-                  cta: "撥打 1925", ctaIcon: "heart" as IconName,
+                  desc: "情緒撐不住，打安心專線，24 小時免費心理陪伴。",
+                  cta: "打 1925", ctaIcon: "heart" as IconName,
                   href: "tel:1925",
                   ctaClass: "bg-apple-blue",
                 },
               ].map((item) => (
-                <div key={item.num} className="flex items-start gap-4 py-4 border-b border-hairline last:border-b-0">
+                <div key={item.num} className="flex items-start gap-4 py-3 border-b border-hairline last:border-b-0">
                   <span className="text-[22px] font-bold text-outOfPocket leading-none shrink-0 w-6" aria-hidden="true">{item.num}</span>
                   <div className="flex-1 min-w-0">
                     <div className="text-[15px] font-semibold text-ink mb-0.5">{item.title}</div>

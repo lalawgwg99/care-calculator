@@ -15,7 +15,7 @@ interface CareTimelineProps {
 
 export default function CareTimeline({ selectedConditions: _selectedConditions, currentCmsLevel: _currentCmsLevel }: CareTimelineProps) {
   return (
-    <section className="mb-10">
+    <section className="mb-8">
       <div className="flex items-center gap-3 mb-2">
         <span className="text-brand"><Icon name="calendar" size={28} /></span>
         <div>
@@ -24,7 +24,7 @@ export default function CareTimeline({ selectedConditions: _selectedConditions, 
         </div>
       </div>
       <p className="text-[14px] text-ink2 mb-4 leading-relaxed">
-        長照需求通常會隨時間增加。以下依 CMS 等級分為三個階段，幫助家庭提前規劃財務與照顧安排。
+        分 3 段看：等級、要顧什麼、每月多少錢。
       </p>
 
       <div>
@@ -61,7 +61,7 @@ export default function CareTimeline({ selectedConditions: _selectedConditions, 
       </div>
 
       <p className="text-[13px] text-ink2 leading-relaxed mt-4">
-        <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">提醒：</strong>以上費用為估算範圍，實際費用依地區、照顧類型及個人需求而異。政府補助可降低約 30~50% 的自付費用。建議盡早透過首頁試算工具計算實際補助金額。
+        <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">提醒：</strong>上面是估算，實際看地區、照顧類型和個人需求。回首頁試算，算你實際能領多少。
       </p>
     </section>
   );

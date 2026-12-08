@@ -68,7 +68,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "balanced-home",
     name: "居家均衡包",
     icon: "A",
-    description: "日常照顧為主，搭配少量專業支持",
+    description: "居家照顧為主，加少量復健",
     targetBudget: 18000,
     suggestedConsumables: 3500,
     quantities: {
@@ -83,7 +83,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "daycare-family",
     name: "日照減壓包",
     icon: "B",
-    description: "白天托顧降低家屬白天照顧壓力",
+    description: "白天送日照，家屬白天不用顧",
     targetBudget: 22000,
     suggestedConsumables: 3000,
     quantities: {
@@ -97,7 +97,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "intensive-support",
     name: "高密度支援包",
     icon: "C",
-    description: "高頻居家照顧搭配復健與護理",
+    description: "居家照顧次數多，加護理、復健",
     targetBudget: 28000,
     suggestedConsumables: 5000,
     quantities: {
@@ -192,8 +192,8 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
         <h2 className="text-[22px] font-semibold tracking-tight text-ink mb-1 flex items-center gap-2">
           <Icon name="cart" size={24} /> 長照服務購物車
         </h2>
-        <p className="text-[15px] text-ink2 mb-6">
-          依照需求調配每月服務次數，即時查看自付額。
+        <p className="text-[15px] text-ink2 mb-5">
+          選服務、調每月次數，即時算自付額。
         </p>
         <div>
           <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
@@ -210,7 +210,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* 額度使用進度條 */}
-      <div className="mb-10">
+      <div className="mb-8">
         <div className="flex items-center justify-between text-[13px] mb-1.5">
           <span className="text-ink2">已使用額度 {subsidyUsagePercent}%</span>
           <span className="text-ink2 tabular-nums">
@@ -233,11 +233,11 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* Budget Console */}
-      <div className="mb-10">
+      <div className="mb-8">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
           <div>
             <h3 className="text-[18px] font-bold text-ink">預算控制台</h3>
-            <p className="text-[13px] text-ink2">先設定家庭可接受月支出，系統會即時提醒是否超標。</p>
+            <p className="text-[13px] text-ink2">設定每月預算上限，超支直接顯示超多少。</p>
           </div>
           <p className={`text-[15px] font-bold ${overBudgetAmount > 0 ? "text-outOfPocket" : "text-subsidy"}`}>
             {overBudgetAmount > 0
@@ -263,7 +263,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* Recommended Presets */}
-      <div className="mb-10">
+      <div className="mb-8">
         <div className="flex items-center justify-between mb-2">
           <h3 className="text-[18px] font-bold text-ink">建議服務組合</h3>
           <button
@@ -304,7 +304,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
                 <span className="block text-[13px] text-ink2 leading-relaxed">{preset.description}</span>
                 <span className="block text-[12px] text-ink3 mt-0.5">建議月預算上限 {formatMoney(preset.targetBudget)}（含耗材與自付）</span>
                 {presetOverQuota && (
-                  <span className="block text-[12px] text-outOfPocket mt-0.5">超過你的政府額度 {formatMoney(totalSubsidyMonthly)}，超出部分全額自付</span>
+                  <span className="block text-[12px] text-outOfPocket mt-0.5">超出政府額度 {formatMoney(totalSubsidyMonthly)}，超額全額自付</span>
                 )}
               </span>
               <span className="shrink-0 text-[14px] font-semibold text-ink tabular-nums">約 {formatMoney(presetServiceCost)}/月</span>
@@ -315,7 +315,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* Service Categories */}
-      <div className="mb-10">
+      <div className="mb-8">
         {SERVICE_CATEGORIES.map((category, catIdx) => {
           const isExpanded = expandedCategory === catIdx;
           const categoryItemCount = category.items.reduce(
@@ -369,7 +369,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* ====== Daily Consumables Slider ====== */}
-      <div className="bg-blockamber -mx-4 px-4 py-7 mb-10">
+      <div className="bg-blockamber -mx-4 px-4 py-7 mb-8">
         <div className="flex items-center gap-3 mb-1">
           <span className="text-brand"><Icon name="bottle" size={24} /></span>
           <h4 className="text-[18px] font-bold text-ink">日常耗材估算</h4>
@@ -428,7 +428,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
         <div>
           <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
             <span className="text-[15px] text-ink2">
-              長照服務自付（{selectedCount} 項，自付 {Math.round(baseCopayRate * 100)}%）
+              長照服務自付（共 {selectedCount} 次，自付 {Math.round(baseCopayRate * 100)}%）
             </span>
             <span className="text-[16px] text-ink tabular-nums">{formatMoney(requiredCopayForCovered)}</span>
           </div>
@@ -450,7 +450,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
           </span>
         </div>
         <p className="text-[12px] text-ink3 mt-2">
-          (僅為模擬估算，實際費用依各縣市服務單位核定)
+          僅供估算，實際費用依各縣市服務單位核定。
         </p>
       </div>
     </div>

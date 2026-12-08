@@ -17,7 +17,7 @@ const LOCAL_KB: { keys: string[]; answer: string }[] = [
   {
     keys: ["喘息"],
     answer:
-      "喘息服務是讓「照顧者」休息的服務：政府出錢安排替代人力來照顧長者，讓天天照顧的家人可以喘口氣、處理自己的事。\nCMS 2-6 級每年額度 $32,340，7-8 級 $48,510，可用於居家喘息、日間照顧或機構喘息。",
+      "喘息服務是政府出錢安排替代人力照顧長者，讓照顧者休息。\nCMS 2-6 級每年額度 $32,340，7-8 級 $48,510，可用於居家喘息、日間照顧或機構喘息。",
   },
   {
     keys: ["怎麼申請", "如何申請", "申請流程", "去哪申請"],
@@ -32,7 +32,7 @@ const LOCAL_KB: { keys: string[]; answer: string }[] = [
   {
     keys: ["外籍", "外勞", "看護工"],
     answer:
-      "聘僱外籍看護的家庭也可以申請長照，但照顧及專業服務額度只給 30%，且限用於專業服務、到宅沐浴車等。目前外籍看護每月薪資約 $20,000，另有就業安定費 $2,000。",
+      "請外籍看護的家庭也可以申請長照，但照顧及專業服務額度只給 30%，只能用在專業服務、到宅沐浴車等。目前外籍看護每月薪資約 $20,000，另有就業安定費 $2,000。",
   },
   {
     keys: ["住宿", "機構補助", "安養", "護理之家"],
@@ -72,7 +72,7 @@ export default function FloatingAssistant() {
   const [error, setError] = useState("");
   const [showHint, setShowHint] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([
-    { role: "assistant", content: "嗨，我是小伴。長照補助、CMS 分級、照顧上的問題，都可以直接問我。" },
+    { role: "assistant", content: "嗨，我是小伴。直接輸入問題，我來回答。" },
   ]);
   const msgBoxRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -147,10 +147,10 @@ export default function FloatingAssistant() {
       if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "failed");
       setMessages((prev) => [
         ...prev,
-        { role: "assistant", content: data.text || "抱歉，我現在有點忙，稍後再試一次就好。" },
+        { role: "assistant", content: data.text || "這次沒有回覆，請再送一次。" },
       ]);
     } catch {
-      setError("連線有點不穩，稍後再試一次就好。");
+      setError("連線失敗，請點「重試」。");
     } finally {
       setLoading(false);
     }

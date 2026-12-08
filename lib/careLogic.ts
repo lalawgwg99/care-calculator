@@ -253,7 +253,7 @@ export function getCareTypeName(type: CareType): string {
   const names: Record<CareType, string> = {
     'home-care': '居家照顧',
     'day-care': '日間照顧',
-    'foreign-caregiver': '聘僱外籍看護工',
+    'foreign-caregiver': '請外籍看護',
     'institution': '住宿式機構',
   };
   return names[type];

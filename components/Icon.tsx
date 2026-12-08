@@ -53,6 +53,13 @@ const PATHS: Record<string, React.ReactNode> = {
     </>
   ),
   check: <path d="M4.5 12.5l5 5 10-11" />,
+  info: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11v5.5" />
+      <circle cx="12" cy="7.8" r="0.6" fill="currentColor" stroke="none" />
+    </>
+  ),
   checkCircle: (
     <>
       <circle cx="12" cy="12" r="8.5" />
@@ -316,13 +323,6 @@ const PATHS: Record<string, React.ReactNode> = {
     <>
       <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
       <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
-    </>
-  ),
-  info: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 11v5" />
-      <path d="M12 7.5h.01" />
     </>
   ),
   search: (

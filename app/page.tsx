@@ -44,11 +44,11 @@ import CaregiverTips from "@/components/CaregiverTips";
 import EmergencyAccordion from "@/components/EmergencyAccordion";
 
 type WizardStep = 'landing' | 'pathway' | 'cart' | 'report';
-const FLOW_STEPS: Array<{ id: WizardStep; title: string; helper: string }> = [
-  { id: "landing", title: "基本設定", helper: "輸入長輩條件" },
-  { id: "pathway", title: "方案比較", helper: "先看推薦方案" },
-  { id: "cart", title: "服務配置", helper: "客製月支出" },
-  { id: "report", title: "財務報表", helper: "輸出 5 年結論" },
+const FLOW_STEPS: Array<{ id: WizardStep; title: string }> = [
+  { id: "landing", title: "基本設定" },
+  { id: "pathway", title: "方案比較" },
+  { id: "cart", title: "服務配置" },
+  { id: "report", title: "財務報表" },
 ];
 
 const formatMoney = (amount: number) =>
@@ -206,7 +206,7 @@ export default function Home() {
 
   // 進度列（非首頁步驟）：文字＋細進度線，不用卡片
   const renderProgressHeader = () => (
-    <section className="max-w-5xl mx-auto px-4 pt-8">
+    <section className="max-w-5xl mx-auto px-4 pt-6">
       <div className="flex items-baseline justify-between gap-3 mb-2">
         <p className="text-[13px] text-ink2" aria-live="polite">
           第 {currentStepIndex + 1} 步，共 {FLOW_STEPS.length} 步 · {FLOW_STEPS[currentStepIndex].title}
@@ -236,14 +236,14 @@ export default function Home() {
   const renderLandingPage = () => (
     <div className="w-full">
       {/* ====== HERO：左對齊宣言式，無框 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-12 sm:pt-16 pb-14">
-        <p className="text-[12px] tracking-[0.14em] text-ink2 mb-5">
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-10 sm:pt-14 pb-10">
+        <p className="text-[12px] tracking-[0.14em] text-ink2 mb-4">
           台灣長照 3.0 · 資料核對至 {POLICY_VERSION}
         </p>
-        <h1 className="text-[36px] sm:text-[48px] font-bold tracking-tight text-ink leading-[1.15] mb-5 animation-fade-in">
+        <h1 className="text-[36px] sm:text-[48px] font-bold tracking-tight text-ink leading-[1.15] mb-4 animation-fade-in">
           長照一個月，<br />到底要花多少錢？
         </h1>
-        <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-9 animation-fade-in">
+        <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-7 animation-fade-in">
           輸入失能等級和收入狀況，30 秒算出政府補助多少、自己要貼多少。居家、日照、機構、外看，四種方式一次比給你看。
         </p>
         <button
@@ -289,10 +289,10 @@ export default function Home() {
       )}
 
       {/* ====== 01 設定條件 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-14 pb-16" id="calculator">
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-10 pb-10" id="calculator">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">01</p>
         <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">設定條件</h2>
-        <p className="text-[15px] text-ink2 mb-8">3 個問題，約 30 秒完成。完成後直接看試算結果和四種方式比較。</p>
+        <p className="text-[15px] text-ink2 mb-6">3 個問題，答完直接看結果和四種比較。</p>
 
         <QuickWizard
           onComplete={handleQuickComplete}
@@ -304,13 +304,13 @@ export default function Home() {
         />
 
         {/* 進階設定：交通分區、輔具、疾病勾選 */}
-        <details className="mt-10 border-t border-hairline group">
+        <details className="mt-8 border-t border-hairline group">
           <summary className="cursor-pointer list-none flex items-center justify-between min-h-[56px] text-[15px] font-semibold text-ink hover:text-brand transition-colors">
             <span>進階設定：交通分區、輔具額度、疾病勾選（可不填）</span>
             <span className="text-ink3 group-open:rotate-180 transition-transform shrink-0 ml-3">▾</span>
           </summary>
           <div className="pt-4 pb-2">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <label className="block">
                 <span className="block text-[15px] font-semibold text-ink mb-2">交通接送分區</span>
                 <select
@@ -335,7 +335,7 @@ export default function Home() {
                     <option key={value} value={value}>{group.short}・3 年 {group.threeYearQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-ink2 mt-2">第二組自 2026/7/1 實施，適用資格與換組時點以核定為準。</span>
+                <span className="block text-[12px] text-ink2 mt-2">第二組 2026/7/1 上路。能不能用、何時換組，以核定為準。</span>
               </label>
             </div>
 
@@ -345,7 +345,7 @@ export default function Home() {
                 長輩的主要健康狀況 <span className="text-[14px] font-normal text-ink2">(可複選，選填)</span>
               </p>
               <p className="text-[13px] text-ink2 mb-3">
-                選填。選了會給你對應疾病的照顧建議和注意事項。
+                選了會給你對應的照顧建議和注意事項。
               </p>
               <div role="group" aria-label="長輩的主要健康狀況">
                 {CONDITION_OPTIONS.map((condition) => {
@@ -369,8 +369,8 @@ export default function Home() {
                       <span className={`flex-1 text-[15px] ${isSelected ? "font-semibold text-brand" : "text-ink"}`}>
                         {condition.name}
                       </span>
-                      <span className={`text-[18px] ${isSelected ? "text-brand" : "text-ink3"}`} aria-hidden="true">
-                        {isSelected ? "✓" : ""}
+                      <span className={`w-[18px] shrink-0 flex justify-center ${isSelected ? "text-brand" : "text-ink3"}`} aria-hidden="true">
+                        {isSelected ? <Icon name="check" size={18} /> : null}
                       </span>
                     </button>
                   );
@@ -394,7 +394,7 @@ export default function Home() {
       <CaregiverTips />
 
       {/* ====== 常用工具：行列 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-14">
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
         <h2 className="text-[24px] font-bold tracking-tight text-ink mb-4">常用工具</h2>
         <div>
           {([
@@ -427,12 +427,12 @@ export default function Home() {
 
       {/* ====== 照顧日記：整段色塊 ====== */}
       <section className="bg-blockwarm">
-        <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-12">
+        <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
           <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink mb-3">
-            不只試算，還陪你每天記錄
+            照顧日記：每天記，週末看摘要
           </h2>
           <p className="text-[16px] text-ink2 leading-relaxed max-w-xl mb-6">
-            照顧是每天的事。每天花 1 分鐘記下長輩的食慾、精神和狀況，週末 AI 幫你整理成摘要，變化不對勁會提醒你回診時跟醫生提。
+            每天花 1 分鐘記下長輩的食慾、精神和狀況。週末 AI 整理成摘要，狀況有變化會提醒你回診時跟醫生提。
           </p>
           <Link
             href="/diary"
@@ -444,9 +444,9 @@ export default function Home() {
       </section>
 
       {/* ====== TRUST / FOOTER ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-8">
         <p className="text-[13px] text-ink2 leading-relaxed">
-          政策資料最後核對：<strong className="text-ink">{POLICY_VERSION}</strong>。依據衛福部公開資料，實際補助仍以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">查看官方額度表</a>，或撥打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>。
+          政策數字最後核對：<strong className="text-ink">{POLICY_VERSION}</strong>。實際補助以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">查看官方額度表</a>，或打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>。
         </p>
       </section>
 
@@ -483,9 +483,9 @@ export default function Home() {
       </button>
 
       {/* CMS 等級切換：大數字選列 */}
-      <div className="mt-2 mb-10">
+      <div className="mt-2 mb-8">
         <p className="text-[14px] text-ink2 mb-3">
-          目前以 <strong className="text-ink">CMS {cmsLevel} 級</strong>試算。已經知道照管中心核定的等級？直接改：
+          現在用 <strong className="text-ink">CMS {cmsLevel} 級</strong>試算。知道核定等級？直接改：
         </p>
         <div className="flex items-center justify-between" role="group" aria-label="CMS 等級">
           {([1, 2, 3, 4, 5, 6, 7, 8] as CMSLevel[]).map((l) => (
@@ -506,16 +506,16 @@ export default function Home() {
 
       {/* ====== 02 試算結果：整段色塊＋焦點數字 ====== */}
       {bandResult && cmsLevel && incomeStatus && (
-        <section className="bg-blockcool -mx-4 px-4 py-10 mb-12">
+        <section className="bg-blockcool -mx-4 px-4 py-9 mb-10">
           <div className="max-w-3xl mx-auto">
             <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">02</p>
             <h2 className="text-[28px] font-bold tracking-tight text-ink mb-1">試算結果</h2>
-            <p className="text-[14px] text-ink2 mb-6">
+            <p className="text-[14px] text-ink2 mb-5">
               CMS 第 {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]} · {pathwayLabel[bandPathway]}
-              {!selectedPathway && "（先以居家照顧試算，下面可比較其他方式）"}
+              {!selectedPathway && "（先用居家照顧算，下面可換方式比）"}
             </p>
             <p className="text-[14px] text-ink2">政府每月補助</p>
-            <p className="text-[48px] leading-[1.1] font-bold text-brand tabular-nums mb-6">
+            <p className="text-[48px] leading-[1.1] font-bold text-brand tabular-nums mb-5">
               {formatMoney(bandResult.totalSubsidyMonthly)}
               <span className="text-[18px] font-medium text-ink2 ml-2">/月</span>
             </p>
@@ -550,7 +550,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-[12px] text-ink2 mt-4">
-              補助合計含照顧、交通與喘息額度攤提；實際金額以照管中心核定為準。
+              補助合計包含照顧、交通和喘息（喘息按月攤算）。實際金額以照管中心核定為準。
             </p>
           </div>
         </section>
@@ -593,7 +593,7 @@ export default function Home() {
           ← 回到方案比較
         </button>
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mt-4 mb-2">04</p>
-        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-8">客製化你的服務計畫</h2>
+        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-6">選服務，算每月自付</h2>
         <ServiceCart
           totalSubsidyMonthly={currentResult.totalSubsidyMonthly}
           baseCopayRate={baseCopayRate}
@@ -601,7 +601,7 @@ export default function Home() {
             setCartOutOfPocket(hasSelection ? monthlyOutOfPocket : null)
           }
         />
-        <div className="mt-10">
+        <div className="mt-8">
           <button
             onClick={() => { setCurrentStep('report'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
             className="w-full sm:w-auto inline-flex items-center justify-center min-h-[56px] px-10 bg-brand text-white text-[17px] font-semibold rounded-full hover:bg-brandstrong transition-colors"
@@ -619,7 +619,7 @@ export default function Home() {
     return (
       <div className="w-full max-w-3xl lg:max-w-4xl mx-auto px-4">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">05</p>
-        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-8">財務報表</h2>
+        <h2 className="text-[28px] font-bold tracking-tight text-ink mb-6">財務報表</h2>
         <FinancialReport
           careType={selectedPathway}
           monthlyGovSubsidy={currentResult.totalSubsidyMonthly}
@@ -644,7 +644,7 @@ export default function Home() {
     <main className="min-h-screen">
       {currentStep !== 'landing' && renderProgressHeader()}
 
-      <div className={currentStep === 'landing' ? '' : 'pt-6 pb-24'}>
+      <div className={currentStep === 'landing' ? '' : 'pt-5 pb-20'}>
         {currentStep === 'landing' && renderLandingPage()}
         {currentStep === 'pathway' && renderPathwayStep()}
         {currentStep === 'cart' && renderCartStep()}

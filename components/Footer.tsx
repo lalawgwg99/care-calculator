@@ -5,8 +5,8 @@ import Image from "next/image";
 export default function Footer() {
   return (
     <footer className="w-full border-t border-hairline mt-16 no-print">
-      <div className="max-w-5xl mx-auto px-4 py-10 sm:py-14">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-12 mb-10">
+      <div className="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 mb-8">
           {/* 左欄：品牌說明 */}
           <div>
             <div className="flex items-center gap-2 mb-3">
@@ -88,7 +88,7 @@ export default function Footer() {
         {/* 底部版權 */}
         <div className="pt-6 border-t border-hairline">
           <p className="text-[12px] text-ink3 leading-relaxed">
-            © 2026 CarePilot 長照領航員 · 本工具依 2026 衛福部長照 3.0 法規設計，實際補助金額以各縣市照顧管理中心核定為準。
+            © 2026 CarePilot 長照領航員 · 本工具用 2026 衛福部長照 3.0 法規試算，實際補助金額以各縣市照顧管理中心核定為準。
           </p>
         </div>
       </div>

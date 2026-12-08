@@ -121,12 +121,12 @@ export default function HomeVsInstitutionCompare() {
               ))}
             </div>
             <p className="mt-2 text-[12px] text-apple-gray-400">
-              還不知道等級？先用首頁主試算估算，或撥 1966 由照管中心評估。
+              不知道等級？用首頁主試算估，或打 1966 請照管中心評估。
             </p>
           </div>
           <div className="grid sm:grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-[13px] text-apple-gray-600">身份別（影響部分負擔）</span>
+              <span className="text-[13px] text-apple-gray-600">收入身分（影響部分負擔）</span>
               <select
                 value={incomeStatus}
                 onChange={(e) => setIncomeStatus(e.target.value as IncomeStatus)}
@@ -153,7 +153,7 @@ export default function HomeVsInstitutionCompare() {
             </label>
           </div>
           <p className="text-[12px] text-apple-gray-400 leading-relaxed">
-            註：列冊中低收入戶屬第一類、免部分負擔；第二類指領中低收入老人津貼或身障生活補助者（部分負擔 5%）。
+            註：列冊中低收入戶是第一類，免部分負擔；第二類是領中低收入老人津貼或身障生活補助的人（部分負擔 5%）。
           </p>
           <div className="grid sm:grid-cols-2 gap-2">
             <label className="flex items-start gap-2.5 bg-apple-gray-50 rounded-lg px-3 py-2.5 cursor-pointer">
@@ -208,7 +208,7 @@ export default function HomeVsInstitutionCompare() {
                 label="耗材費（尿布、看護墊、濕紙巾等）"
                 value={homeConsumables}
                 onChange={setHomeConsumables}
-                hint="無官方標準金額，預設 $3,000 為常見估算，請依實際用量修改"
+                hint="無官方標準，預設 $3,000 是常見估算，依實際用量改"
               />
               <div className="grid grid-cols-2 gap-3">
                 <label className="block">
@@ -236,7 +236,7 @@ export default function HomeVsInstitutionCompare() {
                   </div>
                 </label>
               </div>
-              <LineItem label="家人請假成本" value={leaveCost} sub="陪同就醫、照顧空窗、臨時狀況的隱形成本" />
+              <LineItem label="家人請假成本" value={leaveCost} sub="陪同就醫、照顧空窗、臨時狀況" />
               <MoneyInput label="其他自費（自費居服、送餐等）" value={homeOther} onChange={setHomeOther} />
             </div>
             <div className="mt-4 pt-4 border-t-2 border-teal-100 flex items-baseline justify-between">
@@ -266,7 +266,7 @@ export default function HomeVsInstitutionCompare() {
                 label="機構月費（照護費＋住房＋膳食）"
                 value={facilityFee}
                 onChange={setFacilityFee}
-                hint="預設 $45,000 為本站既有估算（全國平均），各機構與房型差異大，請依實際報價修改；官方核定上限見「機構費用行情」頁"
+                hint="預設 $45,000 是全國平均估算，各機構與房型差異大，依實際報價改；官方核定上限見「機構費用行情」頁"
               />
               <LineItem
                 label="住宿式機構補助（每月）"
@@ -274,14 +274,14 @@ export default function HomeVsInstitutionCompare() {
                 sub={
                   institution.totalSubsidyMonthly > 0
                     ? `每月最高 $${fmt(institution.totalSubsidyMonthly)}，按月認列；以實際自付住宿費為上限`
-                    : "目前條件未符合補助資格（需 CMS 4 級以上、中度以上身障證明，或既有住民）"
+                    : "不符合補助資格（需 CMS 4 級以上、中度以上身障證明，或既有住民）"
                 }
               />
               <MoneyInput
                 label="機構另計自費（耗材、管路照護等）"
                 value={facilityExtras}
                 onChange={setFacilityExtras}
-                hint="不少機構將尿布、管路耗材、特殊護理另計，簽約前請要求書面明細；預設 $2,000 為估算"
+                hint="簽約前要求書面明細；預設 $2,000 是估算，依實際改"
               />
             </div>
             <div className="mt-4 pt-4 border-t-2 border-indigo-100 flex items-baseline justify-between">
@@ -289,7 +289,7 @@ export default function HomeVsInstitutionCompare() {
               <span className="text-[26px] font-bold text-indigo-700 tabular-nums">${fmt(facilityTotal)}</span>
             </div>
             <p className="mt-2 text-[12px] text-apple-gray-400 leading-snug">
-              住宿補助一年分 2 期撥付，是事後補助款；上表以每月攤算方便比較，實際現金流請留意撥款時間。
+              住宿補助一年分 2 期事後撥付，上表按月攤算方便比較；注意現金流，錢不是每月進來。
             </p>
           </div>
         </section>
@@ -309,13 +309,13 @@ export default function HomeVsInstitutionCompare() {
           <span className="text-[15px] font-semibold text-apple-gray-500">（每年約 ${fmt(Math.abs(diff) * 12)}）</span>
         </div>
         <p className="mt-2 text-[13px] text-apple-gray-500 leading-relaxed max-w-2xl mx-auto">
-          這張表只比「錢」。夜間是否有人能即時處理、長輩的失能進程、家人能持續照顧多久，同樣影響決定；差距在
-          $5,000 以內時，建議把照顧品質與家人負荷一起納入考量。
+          這張表只比錢。夜間有沒有人能即時處理、長輩失能進程、家人能照顧多久，也要一起看；差距在
+          $5,000 以內時，把照顧品質與家人負荷算進去。
         </p>
       </section>
 
       <p className="text-[12px] text-apple-gray-400 leading-relaxed">
-        試算假設：在宅長照服務使用至核定額度上限。實際金額以照管中心核定計畫、機構契約為準。政策資料版本：{POLICY_VERSION}。
+        實際金額以照管中心核定計畫、機構契約為準。政策資料版本：{POLICY_VERSION}。
       </p>
     </div>
   );

@@ -159,7 +159,7 @@ export function barthelBand(score: number): BarthelBand {
       range: "100 分",
       title: "完全獨立",
       plain:
-        "日常生活十項都能自己完成，不需要別人動手幫忙。這不代表所有生活面向都不需要支持——外出、理財、就醫安排等仍可能需要家人協助。",
+        "十項都能自己做，不用別人幫忙。外出、理財、安排就醫，還是可能需要家人幫忙。",
     };
   }
   if (score >= 91) {
@@ -175,7 +175,7 @@ export function barthelBand(score: number): BarthelBand {
       range: "61–90 分",
       title: "中度依賴",
       plain:
-        "多數項目能自己來，但有幾項需要協助，照顧人力要排進日常作息。建議把需要協助的項目列出來，和家人或照顧服務討論分工。",
+        "多數能自己做，幾項需要幫忙。把需要幫忙的項目列出來，和家人或照顧服務談好誰來做、何時做。",
     };
   }
   if (score >= 21) {
@@ -183,14 +183,14 @@ export function barthelBand(score: number): BarthelBand {
       range: "21–60 分",
       title: "嚴重依賴",
       plain:
-        "大多數項目都需要大量協助，幾乎離不開照顧者。建議儘早撥 1966 請照管中心評估，討論居家服務、日間照顧或機構等安排。",
+        "大多數項目都需要大量協助，幾乎離不開照顧者。盡快打 1966 請照管中心評估，討論居家服務、日間照顧或機構等安排。",
     };
   }
   return {
     range: "0–20 分",
     title: "完全依賴",
     plain:
-      "幾乎所有日常生活都需要別人全程協助。照顧負荷最重，建議儘早尋求專業評估與支持資源，不要一個人硬撐。",
+      "幾乎每件事都要別人幫忙。照顧負擔最重，盡快請專業人員評估、找支援，不要一個人硬撐。",
   };
 }
 
@@ -213,11 +213,11 @@ export default function BarthelSelfCheck() {
   return (
     <div className="space-y-5">
       <section className="bg-amber-50 border border-amber-200 rounded-[14px] p-5">
-        <h2 className="font-bold text-[15px] text-amber-900 mb-2">⚠️ 先說清楚：這是自評，不是正式評估</h2>
+        <h2 className="font-bold text-[15px] text-amber-900 mb-2">先說清楚：這是自評，不是正式評估</h2>
         <ul className="space-y-1.5 text-[13px] text-amber-800 leading-relaxed list-disc pl-5">
-          <li>本頁幫你把長輩「現在做得到」的狀態換算成巴氏量表分數，方便和家人、醫療團隊溝通；它不能診斷疾病，也不能取代專業評估。</li>
-          <li>台灣各項申請（例如外籍看護、機構補助）的實際門檻分數尚未在本頁核實，本頁<strong>不會</strong>告訴你「符合／不符合申請資格」；申請資格以照管中心／相關單位核定為準。</li>
-          <li>分數會隨身體狀況變化；若長輩狀況突然變差，請先就醫檢查身體原因（感染、脫水、藥物副作用等），不要只看分數。</li>
+          <li>依長輩今天實際做得到的程度點選。這頁把結果換成巴氏量表分數，方便你和家人、醫療團隊談；它不能診斷，也不能代替專業評估。</li>
+          <li>分數不等於申請資格：低分不代表一定申請得到，高分也不代表申請不到。這頁不判斷符合或不符合，資格以照管中心和相關單位核定為準。</li>
+          <li>不要填「希望他做到」或「以前做得到」。狀況突然變差時，先就醫檢查身體原因，不要只看分數。</li>
         </ul>
       </section>
 
@@ -279,7 +279,7 @@ export default function BarthelSelfCheck() {
           <div className="text-[15px] text-apple-gray-500 pb-1">／ 100 分</div>
           {!complete && (
             <div className="text-[13px] text-amber-700 pb-1">
-              目前加總（未填項目以 0 計）；完成 10 項後顯示分數區間。
+              未填的先算 0 分。填完 10 項才顯示區間。
             </div>
           )}
         </div>
@@ -290,12 +290,12 @@ export default function BarthelSelfCheck() {
             </div>
             <p className="text-[14px] text-teal-800 leading-relaxed mt-1.5">{band.plain}</p>
             <p className="text-[13px] text-teal-700 leading-relaxed mt-2">
-              下一步建議：把這張自評結果帶去和醫療團隊或照管中心（1966）討論；正式評估與任何申請資格，都以專業人員與相關單位的核定為準，本頁分數不等於核定結果。
+              下一步：把結果帶去和醫療團隊或照管中心（1966）談。分數只是參考，正式評估和資格以他們核定為準。
             </p>
           </div>
         ) : (
           <div className="mt-4 bg-apple-gray-50 rounded-[12px] p-4 text-[13px] text-apple-gray-600 leading-relaxed">
-            還差 {BARTHEL_ITEMS.length - answered} 項沒填。全部填完後，這裡會顯示分數代表的依賴程度與白話說明。
+            還差 {BARTHEL_ITEMS.length - answered} 項，填完就顯示結果說明。
           </div>
         )}
         <div className="mt-4 overflow-x-auto">

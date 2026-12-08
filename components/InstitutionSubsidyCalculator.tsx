@@ -69,7 +69,7 @@ export function calcInstitutionSubsidy(input: SubsidyInput): SubsidyResult {
     return {
       eligible: false,
       ineligibleReason:
-        "你選的機構類型不在 115 年度方案列出的指定機構範圍內（例如安養床）。本方案只補助入住指定 7 類機構的住民，請先確認機構類型，或洽 1966 詢問。",
+        "你選的機構不在 115 年度方案指定的 7 類機構內（例如安養床），本方案不補助。先確認機構類型，或洽 1966 詢問。",
       monthlySubsidy: 0,
       annualSubsidy: 0,
       monthlyGap: fee,
@@ -83,7 +83,7 @@ export function calcInstitutionSubsidy(input: SubsidyInput): SubsidyResult {
     return {
       eligible: false,
       ineligibleReason:
-        "三類資格都不符合：未達 CMS 第 4 級、未持有中度以上身心障礙證明，也不是 112 年 1 月 1 日前已入住的既有住民。本方案無法補助，建議先撥 1966 做長照需要評估。",
+        "三類資格都不符合。建議先打 1966 做長照需要評估。",
       monthlySubsidy: 0,
       annualSubsidy: 0,
       monthlyGap: fee,
@@ -138,9 +138,9 @@ const INSTITUTIONS: { value: InstitutionType; label: string }[] = [
 ];
 
 const QUALIFIES: { value: QualifyType; label: string; hint: string }[] = [
-  { value: "cms4", label: "CMS 第 4 級以上", hint: "經照管中心評估達長照需要等級 4 級以上" },
-  { value: "disability", label: "身障證明中度以上", hint: "持有中度以上身心障礙證明" },
-  { value: "existing", label: "既有住民", hint: "112 年 1 月 1 日前已入住，且未達 4 級；若已達 4 級或持有身障證明，請改選前兩項（補助較高）" },
+  { value: "cms4", label: "CMS 第 4 級以上", hint: "經照管中心評估達 4 級以上" },
+  { value: "disability", label: "身障證明中度以上", hint: "中度以上身心障礙證明" },
+  { value: "existing", label: "既有住民", hint: "112 年 1 月 1 日前已入住、未達 4 級；已達 4 級或有身障證明，改選前兩項（補助較高）" },
   { value: "none", label: "以上皆非", hint: "未評估、未達 4 級、也無身障證明" },
 ];
 
@@ -232,7 +232,7 @@ export default function InstitutionSubsidyCalculator() {
       </section>
 
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5">
-        <h2 className="font-bold text-[16px] text-apple-gray-900 mb-4">3. 所得身分（不影響本方案金額，請誠實點選看提醒）</h2>
+        <h2 className="font-bold text-[16px] text-apple-gray-900 mb-4">3. 所得身分（點你的身分看提醒）</h2>
         <div className="flex flex-wrap gap-2">
           {INCOMES.map((item) => (
             <button
@@ -250,10 +250,10 @@ export default function InstitutionSubsidyCalculator() {
           ))}
         </div>
         <p className="text-[13px] text-apple-gray-600 leading-relaxed mt-3">
-          本方案自 112 年起<strong className="text-apple-gray-900">取消排富規定</strong>，一般戶與中低、低收入戶在本方案的補助金額相同。
+          所得身分不影響這筆補助的金額。
           {income !== "general" && (
             <>
-              {" "}提醒：若你已領取「失能老人機構公費安置費補助」，同一月份不得與本方案重複領取，須擇一；縣市安置補助的金額依各縣市規定，請洽戶籍地區公所，本頁不另試算。
+              {" "}提醒：中低、低收入戶另有縣市安置補助；若已領「失能老人機構公費安置費補助」，同一月份只能擇一領，請洽戶籍地區公所。
             </>
           )}
         </p>
@@ -275,7 +275,7 @@ export default function InstitutionSubsidyCalculator() {
               className="mt-1.5 w-full rounded-[10px] border border-apple-gray-200/80 px-3 py-2.5 text-[15px] outline-none focus:border-teal-600"
             />
             <span className="text-[12px] text-apple-gray-400">
-              預設 45,000 元為本站整理之平均參考值，請依契約上的自付金額修改。補助以實際自付額為上限，月費低於補助時只補到月費。
+              預設 45,000 元是平均參考值，依契約自付金額改。補助以實際自付額為上限，月費低於補助時只補到月費。
             </span>
           </label>
           <label className="block">
@@ -291,7 +291,7 @@ export default function InstitutionSubsidyCalculator() {
               className="mt-1.5 w-full rounded-[10px] border border-apple-gray-200/80 px-3 py-2.5 text-[15px] outline-none focus:border-teal-600"
             />
             <span className="text-[12px] text-apple-gray-400">
-              按月認列：當月入住達當月日曆天數二分之一以上認列 1 個月，未滿不認列；住院保留床位原則視為持續入住，但當月住院達二分之一以上者該月不列入。
+              按月認列：當月入住達該月天數二分之一以上算 1 個月，未滿不算；住院保留床位原則上算持續入住，但當月住院達二分之一以上，該月不算。
             </span>
           </label>
         </div>
@@ -305,14 +305,14 @@ export default function InstitutionSubsidyCalculator() {
             />
             <span className="text-[13px] text-apple-gray-600 leading-relaxed">
               <strong className="text-apple-gray-900">符合 115 年度過渡保障：</strong>
-              114 年度曾核定領取 12 萬元，且 115 年 1–8 月期間實際入住累計達 180 日。
-              勾選後，1–8 月期間補助保障 12 萬元，9 月起按月認列（全年仍以 18 萬元為上限）。
+              114 年度曾核定領取 12 萬元，且 115 年 1–8 月實際入住累計達 180 日。
+              1–8 月保障 12 萬元，9 月起按月認列（全年上限 18 萬元）。
             </span>
           </label>
         )}
         {transition && qualify !== "existing" && monthsNum < 8 && (
           <p className="mt-3 rounded-[10px] bg-amber-50 border border-amber-200 px-3 py-2 text-[13px] text-amber-900 leading-relaxed">
-            提醒：過渡保障須 115 年 1–8 月累計入住達 180 日才適用；認列月數未滿 8 個月時，本試算按實際月數計算（每月 15,000 元），不直接以 12 萬元計。
+            提醒：過渡保障要 115 年 1–8 月累計入住達 180 日才適用。認列未滿 8 個月時按實際月數計（每月 15,000 元），不直接算 12 萬元。
           </p>
         )}
       </section>
@@ -351,11 +351,11 @@ export default function InstitutionSubsidyCalculator() {
             </div>
             {transition && qualify !== "existing" && (
               <p className="text-[13px] text-apple-gray-600 leading-relaxed mt-3">
-                已套用 115 年度過渡保障：1–8 月期間保障 {fmt(TRANSITION_GUARANTEE)}（須累計入住達 180 日；未滿 8 個月按實際月數計），9 月起按月認列；全年仍以 {fmt(ANNUAL_CAP_SEVERE)} 為上限，並以實際自付總額為上限。
+                已套用過渡保障：1–8 月保障 {fmt(TRANSITION_GUARANTEE)}，9 月起按月認列，全年上限 {fmt(ANNUAL_CAP_SEVERE)}，最多補到實際自付總額。
               </p>
             )}
             <p className="text-[13px] text-apple-gray-600 leading-relaxed mt-3">
-              提醒：身心障礙者若已依身障辦法領有住宿式照顧費用補助，另可申請每月 5,000 元加碼補助，但同一月份不得與本方案重複領取（擇一），因此加碼金額不併入本試算總額。
+              提醒：身心障礙者若已領身障住宿式照顧費用補助，可另申請每月 5,000 元加碼；同一月份只能擇一領，加碼不併入本試算。
             </p>
           </>
         )}

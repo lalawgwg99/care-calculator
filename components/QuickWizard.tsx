@@ -30,7 +30,7 @@ const CMS_OPTIONS: Option<CMSLevel>[] = [
 
 const INCOME_OPTIONS: Option<IncomeStatus>[] = [
   { value: "general", title: "一般家庭", desc: "沒有中低收、低收證明" },
-  { value: "mid-low", title: "長照中低收入戶（第二類）", desc: "領中低收入老人津貼或身障生活補助；列冊中低收入戶屬第一類、免自付" },
+  { value: "mid-low", title: "長照中低收入戶（第二類）", desc: "領中低收入老人津貼或身障生活補助。列冊中低收入戶算第一類，免自付。" },
   { value: "low", title: "低收入戶", desc: "有縣市政府核定的證明" },
 ];
 
@@ -134,14 +134,14 @@ export default function QuickWizard({
           </button>
         )}
       </div>
-      <div className="h-[3px] bg-hairline overflow-hidden mb-7" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={3}>
+      <div className="h-[3px] bg-hairline overflow-hidden mb-6" role="progressbar" aria-valuenow={step + 1} aria-valuemin={1} aria-valuemax={3}>
         <div
           className="h-full bg-brand transition-all duration-300"
           style={{ width: `${((step + 1) / 3) * 100}%` }}
         />
       </div>
 
-      <h3 className="text-[22px] sm:text-[24px] font-bold text-ink tracking-tight mb-4">
+      <h3 className="text-[22px] sm:text-[24px] font-bold text-ink tracking-tight mb-3">
         {QUESTIONS[step]}
       </h3>
 
@@ -193,7 +193,7 @@ export default function QuickWizard({
             onClick={onOpenEstimator}
             className="inline-flex items-center min-h-[44px] text-[15px] font-medium text-brand hover:underline underline-offset-4"
           >
-            不確定？30 秒幫你快速評估 →
+            不確定？花 30 秒評估 →
           </button>
           <p className="text-[12px] text-ink3 mt-1">
             這是粗估，實際等級以照管中心評估為準。

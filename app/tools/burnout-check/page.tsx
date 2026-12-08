@@ -37,7 +37,7 @@ const RESULT_LEVELS = [
     icon: "heart" as IconName,
     color: "text-apple-green",
     bg: "bg-green-50",
-    message: "你目前的壓力在可控範圍內。繼續保持，也別忘了定期給自己充電。",
+    message: "目前壓力還在可控範圍。維持現在的休息節奏，定期再測一次。",
   },
   {
     min: 11,
@@ -47,7 +47,7 @@ const RESULT_LEVELS = [
     icon: "heart" as IconName,
     color: "text-amber-600",
     bg: "bg-amber-50",
-    message: "你已經承受了不少壓力。建議開始使用喘息服務，讓自己有固定的休息時間。照顧者也需要被照顧。",
+    message: "壓力已經累積了。先排固定的喘息時間，讓自己有休息；打 1966 就能申請。",
   },
   {
     min: 19,
@@ -57,17 +57,17 @@ const RESULT_LEVELS = [
     icon: "heart" as IconName,
     color: "text-apple-orange",
     bg: "bg-orange-50",
-    message: "你的壓力指數偏高。這不是你不夠堅強，而是照顧的負擔本來就不該一個人扛。請務必善用喘息服務、聯繫家屬支持團體。",
+    message: "壓力指數偏高。先做兩件事：打 0800-507-272 講講現況；打 1966 申請喘息，把下週先排兩段空檔。",
   },
   {
     min: 25,
     max: 30,
     level: "critical" as const,
-    title: "燃盡警報，請立即求助",
+    title: "壓力已到警戒，先求助",
     icon: "heart" as IconName,
     color: "text-apple-red",
     bg: "bg-red-50",
-    message: "你的身心已經處於高度透支狀態。這不是你的錯。請立刻撥打照顧者專線 0800-507-272，或聯繫鄰近的家庭照顧者支持中心。你值得被幫助。",
+    message: "身心已經高度透支。現在就打照顧者專線 0800-507-272，或聯繫鄰近的家庭照顧者支持中心，不要等。",
   },
 ];
 
@@ -135,7 +135,7 @@ export default function BurnoutCheckPage() {
               </div>
               <div className="p-6">
                 <p className="text-[13px] text-apple-gray-500 leading-relaxed text-center">
-                  改編自國際照顧者負荷量表 (ZBI)。此量表僅供自我覺察參考，不能取代專業診斷。
+                  改編自國際照顧者負荷量表 (ZBI)。這是自我覺察工具，不能取代專業診斷。
                 </p>
               </div>
             </div>
@@ -236,14 +236,14 @@ export default function BurnoutCheckPage() {
               <span className="text-green-700"><Icon name="hospital" size={24} /></span>
               <div>
                 <p className="text-[14px] font-semibold text-green-900">申請喘息服務</p>
-                <p className="text-[13px] text-green-700/70">撥打 1966 長照專線</p>
+                <p className="text-[13px] text-green-700/70">打 1966 長照專線</p>
               </div>
             </a>
             <div className="flex items-center gap-3 p-4 rounded-[14px] bg-blue-50/60 border border-blue-100/50">
               <span className="text-blue-700"><Icon name="users" size={24} /></span>
               <div>
                 <p className="text-[14px] font-semibold text-blue-900">家屬支持團體</p>
-                <p className="text-[13px] text-blue-700/70">各縣市家庭照顧者支持中心，定期舉辦紓壓活動</p>
+                <p className="text-[13px] text-blue-700/70">各縣市家庭照顧者支持中心有團體活動可參加</p>
               </div>
             </div>
           </div>

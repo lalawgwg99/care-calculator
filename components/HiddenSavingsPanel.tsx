@@ -101,7 +101,7 @@ export default function HiddenSavingsPanel({
               年齡減免與身障減免取較高者計算，每年可省 {formatMoney(savings.nhiTotalYearly)}
             </p>
           ) : (
-            <p className="text-[13px] text-ink2 py-2">健保補助須依投保類別、眷口與地方資格核定，本試算不以單一固定金額自動計入。</p>
+            <p className="text-[13px] text-ink2 py-2">健保補助要看投保類別、眷口和地方資格，這裡不算固定金額。</p>
           )}
         </div>
       ),
@@ -117,8 +117,7 @@ export default function HiddenSavingsPanel({
           )}
           {savings.laborDisabilityBenefitAlert && (
             <p className="text-[14px] text-outOfPocket font-medium py-3 leading-relaxed">
-              <Icon name="alert" size={15} className="inline-block mr-1 align-[-2px]" /> 長輩發生失能當下仍在勞保加保期間！請務必評估申請「勞保失能給付」（一次金或年金），
-              這可能是一筆數十萬元的隱藏現金。
+              <Icon name="alert" size={15} className="inline-block mr-1 align-[-2px]" /> 長輩失能時還在勞保加保期間，先看看能不能申請「勞保失能給付」（一次金或年金），可能有數十萬元。
             </p>
           )}
           {savings.laborInsuranceTotalYearly === 0 && !savings.laborDisabilityBenefitAlert && (
@@ -146,19 +145,19 @@ export default function HiddenSavingsPanel({
             <>
               <LedgerRow label="扣除總額" value={formatMoney(savings.taxTotalDeduction)} strong />
               <p className="text-[13px] text-ink2 pt-3">
-                以所選稅率單純估算，可能減少的稅額上限為{" "}
+                用你選的稅率估算，最多可少繳{" "}
                 <strong className="text-brand">{formatMoney(savings.taxActualSaving)}</strong>
               </p>
             </>
           )}
           {savings.taxTotalDeduction === 0 && (
-            <p className="text-[13px] text-ink2 py-2">請勾選「列報扶養」以計算稅務減免</p>
+            <p className="text-[13px] text-ink2 py-2">勾選「子女有列報扶養長輩」後，才會算稅務減免</p>
           )}
           {hasLongTermCareQualification && taxBracket >= 0.2 && (
             <p className="text-[12px] text-ink2 pt-2">適用稅率達 20% 時，長照特別扣除額受排富條款限制，本試算已不計入該 18 萬元。</p>
           )}
           {hasLongTermCareQualification && taxBracket < 0.2 && (
-            <p className="text-[12px] text-ink2 pt-2">若選擇股利 28% 分開計稅或基本所得額超過法定門檻，也可能無法適用長照扣除額；本工具未蒐集這兩項資料。</p>
+            <p className="text-[12px] text-ink2 pt-2">選股利 28% 分開計稅，或基本所得額超過法定門檻，也可能用不到長照扣除額；這兩項這裡沒問。</p>
           )}
         </div>
       ),
@@ -180,7 +179,7 @@ export default function HiddenSavingsPanel({
           )}
           {savings.parkingBenefit && (
             <p className="flex items-start gap-2 text-[14px] text-ink py-2">
-              <span className="text-brand" aria-hidden="true">✓</span>
+              <span className="text-brand shrink-0 mt-0.5" aria-hidden="true"><Icon name="check" size={16} /></span>
               <span>身障停車位識別證（公有停車場前幾小時免費或半價）</span>
             </p>
           )}
@@ -188,7 +187,7 @@ export default function HiddenSavingsPanel({
             <LedgerRow label="輔具及無障礙修繕" value={`${formatMoney(savings.assistiveDeviceQuota)}/3年`} />
           )}
           {savings.vehicleTaxSavingsYearly === 0 && savings.seniorCardMonthly === 0 && !savings.parkingBenefit && savings.assistiveDeviceQuota === 0 && (
-            <p className="text-[13px] text-ink2 py-2">敬老卡、健保與牌照稅另有地方及個案資格，本試算不把未確認的金額列入省下總額。</p>
+            <p className="text-[13px] text-ink2 py-2">敬老卡、健保和牌照稅要看地方和個案資格，沒確認的金額不算進省下總額。</p>
           )}
         </div>
       ),
@@ -196,7 +195,7 @@ export default function HiddenSavingsPanel({
   ];
 
   return (
-    <section className="bg-blockgreen -mx-4 px-4 py-8 mb-10">
+    <section className="bg-blockgreen -mx-4 px-4 py-7 mb-8">
       <div className="max-w-3xl mx-auto">
         {/* ====== HEADER ====== */}
         <div className="flex items-center gap-3 mb-2">
@@ -206,7 +205,7 @@ export default function HiddenSavingsPanel({
           </h3>
         </div>
         <p className="text-[15px] text-ink2 mb-6">
-          除了長照補助，你的家庭可能還有這些「看不見的省錢」正在等你領取。
+          輸入長輩年齡、縣市和稅率，算出健保、勞保、報稅和日常減免每年能省多少。
         </p>
 
         {/* ====== 總金額預覽 ====== */}
@@ -237,7 +236,7 @@ export default function HiddenSavingsPanel({
                   </span>
                 </div>
                 <p className="text-[12px] text-ink2 mt-2">
-                  這是把一整年的減免平均攤到每個月的估算，不是每月實際付的現金。每月現金支出仍是 {formatMoney(monthlyOutOfPocket)}；其中長照特別扣除額等稅務減免，要到隔年 5 月報稅時才會反映。
+                  這是全年減免平均攤到每月的估算，不是每月實付現金；每月實付仍是 {formatMoney(monthlyOutOfPocket)}。稅務減免要到隔年 5 月報稅時才反映。
                 </p>
               </>
             )}
@@ -264,7 +263,7 @@ export default function HiddenSavingsPanel({
           </button>
 
           <div className={`overflow-hidden transition-all duration-300 ${isFormExpanded ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"}`}>
-            <div className="pt-5 space-y-5">
+            <div className="pt-4 space-y-4">
               {/* 第一列：年齡 + 縣市 */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
@@ -333,7 +332,7 @@ export default function HiddenSavingsPanel({
                     onChange={(e) => setIsIndigenous(e.target.checked)}
                     className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-ink">長輩為原住民（僅作資格提醒，不自動估健保金額）</span>
+                  <span className="text-[14px] text-ink">長輩是原住民（只提醒資格，不算健保金額）</span>
                 </label>
 
                 <label className="flex items-center gap-3 cursor-pointer min-h-[52px] border-b border-hairline">
@@ -363,7 +362,7 @@ export default function HiddenSavingsPanel({
                     onChange={(e) => setHasVehicle(e.target.checked)}
                     className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-ink">同戶有 2400cc 以下汽車（仍須確認車主、駕照與同戶條件；不列入金額）</span>
+                  <span className="text-[14px] text-ink">同戶有 2400cc 以下汽車（還要確認車主、駕照和同戶條件；不算金額）</span>
                 </label>
               </div>
             </div>
@@ -408,8 +407,8 @@ export default function HiddenSavingsPanel({
 
         {/* ====== 提醒文字 ====== */}
         <p className="text-[12px] text-ink2 leading-relaxed mt-5">
-          * 稅務與國保採 2026 年可核對的中央標準；地方健保、敬老卡、停車與牌照稅因資格條件不足，不列入省下總額。
-          實際節稅金額仍以綜合所得稅申報及國稅局核定為準。
+          * 稅務和國保用 2026 年中央標準；地方健保、敬老卡、停車和牌照稅資格沒確認，不算進省下總額。
+          實際少繳多少，以綜合所得稅申報和國稅局核定為準。
         </p>
       </div>
     </section>

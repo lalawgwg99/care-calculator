@@ -56,12 +56,12 @@ export default function InsuranceAddon({
   const maxBar = Math.max(...bars.map((b) => b.value), 1);
 
   return (
-    <section className="mb-10">
+    <section className="mb-8">
       <div className="flex items-center gap-3 mb-6">
         <span className="text-brand"><Icon name="shield" size={28} /></span>
         <div>
           <h2 className="text-[20px] font-bold text-ink">保險補充計算</h2>
-          <p className="text-[13px] text-ink2">估算私人保險能填補多少長照缺口</p>
+          <p className="text-[13px] text-ink2">選失能等級、收入身分和每月保險給付，算出還差多少自付缺口。</p>
         </div>
       </div>
 
@@ -87,8 +87,8 @@ export default function InsuranceAddon({
 
       {/* Income：文字分頁 */}
       <div className="mb-6">
-        <p className="text-[15px] font-semibold text-ink mb-1">收入身份</p>
-        <div className="flex gap-6 border-b border-hairline" role="tablist" aria-label="收入身份">
+        <p className="text-[15px] font-semibold text-ink mb-1">收入身分</p>
+        <div className="flex gap-6 border-b border-hairline" role="tablist" aria-label="收入身分">
           {(["general", "mid-low", "low"] as const).map((t) => (
             <button
               key={t}
@@ -155,7 +155,7 @@ export default function InsuranceAddon({
             {coverRate}%
           </span>
           <span className="text-[15px] text-ink2">
-            {verdict === "ok" ? "保障充足 ✓" : verdict === "warn" ? "尚有缺口" : "缺口偏大，建議規劃"}
+            {verdict === "ok" ? <span className="inline-flex items-center gap-1.5"><Icon name="check" size={16} />保障充足</span> : verdict === "warn" ? "尚有缺口" : "缺口偏大"}
           </span>
         </div>
       </div>
@@ -167,20 +167,20 @@ export default function InsuranceAddon({
             填補缺口：你還差 <span className="text-brand">{fmt(gap)} / 月</span>
           </p>
           <p className="text-[14px] text-ink2 leading-relaxed mb-4">
-            現有保障不足以覆蓋自付費用。先搞懂兩種保單的差別，再去問業務員：
+            先分清兩種保單，再去問業務員：
           </p>
 
           <div className="mb-5">
             <div className="py-3 border-b border-hairline">
               <p className="text-[15px] font-semibold text-ink mb-0.5">長照險</p>
               <p className="text-[14px] text-ink2 leading-relaxed">
-                符合保單條款的「長期照顧狀態」才理賠，多為分期給付，適合補每月的照顧缺口。
+                要符合保單條款的「長期照顧狀態」才理賠，多為分期給付。
               </p>
             </div>
             <div className="py-3 border-b border-hairline">
               <p className="text-[15px] font-semibold text-ink mb-0.5">失能險</p>
               <p className="text-[14px] text-ink2 leading-relaxed">
-                按失能等級表理賠；舊式終身型多已停售，現售多為一年期附約，買前先問保費會不會隨年齡調漲。
+                按失能等級表理賠；舊式終身型多已停售，現售多為一年期附約。
               </p>
             </div>
           </div>

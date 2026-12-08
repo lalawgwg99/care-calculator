@@ -20,7 +20,7 @@ const LEGAL_ITEMS: LegalItem[] = [
     id: "guardianship",
     icon: "landmark",
     title: "監護宣告",
-    subtitle: "保護失能長輩的法律權益",
+    subtitle: "長輩無法做決定時，向法院聲請",
     color: "text-indigo-700",
     bgColor: "bg-indigo-50 border-indigo-100",
     steps: [
@@ -42,7 +42,7 @@ const LEGAL_ITEMS: LegalItem[] = [
     id: "trust",
     icon: "shield",
     title: "安養信託",
-    subtitle: "確保照顧費用安全且專款專用",
+    subtitle: "把錢交給銀行，按月付照顧費用",
     color: "text-emerald-700",
     bgColor: "bg-emerald-50 border-emerald-100",
     steps: [
@@ -56,15 +56,15 @@ const LEGAL_ITEMS: LegalItem[] = [
       "決定信託受益人（通常為本人）",
       "指定信託監察人（子女或律師）",
       "了解信託管理費（約每年 0.3~0.5%）",
-      "與家人討論信託條件與變更機制",
+      "和家人討論信託條件和之後怎麼改",
     ],
-    note: "安養信託可搭配「意定監護」，在長輩仍有行為能力時預先規劃，比法院指定更有彈性。",
+    note: "安養信託可搭配「意定監護」：長輩還有行為能力時先選好監護人，比等法院指定更有彈性。",
   },
   {
     id: "will",
     icon: "scroll",
     title: "遺囑規劃",
-    subtitle: "預先安排財產與照顧意願",
+    subtitle: "先寫好財產怎麼分",
     color: "text-amber-700",
     bgColor: "bg-amber-50 border-amber-100",
     steps: [
@@ -75,7 +75,7 @@ const LEGAL_ITEMS: LegalItem[] = [
     ],
     checklist: [
       "自書遺囑：全文親筆書寫、簽名、日期",
-      "公證遺囑：攜帶身份證，至法院或民間公證人辦理",
+      "公證遺囑：攜帶身分證，至法院或民間公證人辦理",
       "確認不動產、金融資產均納入遺囑",
       "考慮是否指定安葬方式",
       "每 3~5 年或重大事件後重新確認內容",
@@ -86,13 +86,13 @@ const LEGAL_ITEMS: LegalItem[] = [
     id: "assets",
     icon: "coins",
     title: "財產管理",
-    subtitle: "整理並保障長輩名下財產",
+    subtitle: "先盤點不動產、存款、股票和保單",
     color: "text-rose-700",
     bgColor: "bg-rose-50 border-rose-100",
     steps: [
       "盤點長輩名下不動產（地政事務所查詢）、存款、股票等資產",
       "申請財產清查（向戶政事務所申請財產歸戶清單）",
-      "與家人達成共識，建立透明管理機制",
+      "和家人談好誰管錢、帳目怎麼公開",
       "必要時委任律師或信託機構協助管理",
     ],
     checklist: [
@@ -102,7 +102,7 @@ const LEGAL_ITEMS: LegalItem[] = [
       "取得長輩同意後辦理財產代管或授權書",
       "保存所有文件於安全地點並備份",
     ],
-    note: "若長輩仍有行為能力，建議以「授權書」（特別授權或一般授權）方式處理，不需進行監護宣告。",
+    note: "長輩還有行為能力時，用「授權書」（特別授權或一般授權）處理就好，不必辦監護宣告。",
   },
 ];
 
@@ -118,12 +118,12 @@ export default function LegalNavigator({ elderlyAssets: _elderlyAssets }: LegalN
   const toggleCheck = (key: string) => setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
-    <section className="mb-10">
+    <section className="mb-0">
       <div className="flex items-center gap-3 mb-4">
         <span className="text-brand shrink-0"><Icon name="scale" size={28} /></span>
         <div>
           <h2 className="text-[20px] font-bold text-ink">法律事項引導</h2>
-          <p className="text-[13px] text-ink2">為長輩的未來做好法律準備</p>
+          <p className="text-[13px] text-ink2">點開看流程和準備清單</p>
         </div>
       </div>
 

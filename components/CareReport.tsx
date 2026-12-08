@@ -101,19 +101,6 @@ export default function CareReport() {
 
   return (
     <div className="space-y-5">
-      {/* 免費說明 */}
-      <section className="rounded-[14px] border border-teal-100 bg-teal-50 p-5">
-        <div className="flex items-start gap-3">
-          <Icon name="check" size={20} />
-          <div>
-            <div className="font-bold text-[15px] text-apple-gray-900">完全免費，不收費、不需註冊、不需兌換碼</div>
-            <p className="text-[13px] text-apple-gray-600 mt-1 leading-relaxed">
-              這頁看到的全部資訊都已包含在免費版中，沒有任何功能被鎖住。這份報告書只是把待辦時程、成本對照、應備文件整理成一頁，
-              方便你免費列印成 PDF，帶去醫院或照管中心。
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* 輸入區（螢幕專用，不列印） */}
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 print:hidden">
@@ -155,11 +142,11 @@ export default function CareReport() {
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-[12px] text-apple-gray-400">還不知道等級？先用首頁主試算估算，或撥 1966 由照管中心評估。</p>
+            <p className="mt-2 text-[12px] text-apple-gray-400">還不知道等級？先用首頁主試算估，或打 1966 請照管中心評估。</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <label className="block">
-              <span className="text-[13px] text-apple-gray-600">身份別</span>
+              <span className="text-[13px] text-apple-gray-600">收入身分</span>
               <select
                 value={incomeStatus}
                 onChange={(e) => setIncomeStatus(e.target.value as IncomeStatus)}
@@ -199,7 +186,7 @@ export default function CareReport() {
               />
               <span className="text-apple-gray-400 text-[13px] shrink-0">/月</span>
             </div>
-            <span className="block mt-1 text-[12px] text-apple-gray-400">預設 $45,000 為本站既有全國平均估算，請依實際報價修改</span>
+            <span className="block mt-1 text-[12px] text-apple-gray-400">預設 $45,000 是平均參考值，可改成實際報價</span>
           </label>
           <label className="block">
             <span className="text-[13px] text-apple-gray-600">在宅耗材費（尿布、看護墊等，可修改）</span>
@@ -214,7 +201,7 @@ export default function CareReport() {
               />
               <span className="text-apple-gray-400 text-[13px] shrink-0">/月</span>
             </div>
-            <span className="block mt-1 text-[12px] text-apple-gray-400">無官方標準金額，預設 $3,000 為常見估算</span>
+            <span className="block mt-1 text-[12px] text-apple-gray-400">沒有官方標準金額，預設 $3,000 只是估算，可改</span>
           </label>
           <div className="grid grid-cols-2 gap-4">
             <label className="block">
@@ -227,7 +214,7 @@ export default function CareReport() {
                 onChange={(e) => setLeaveDays(Math.max(0, Math.min(31, Math.floor(Number(e.target.value) || 0))))}
                 className="mt-1 w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
               />
-              <span className="block mt-1 text-[12px] text-apple-gray-400">陪同就醫、照顧空窗的隱形成本</span>
+              <span className="block mt-1 text-[12px] text-apple-gray-400">陪同就醫或照顧空窗時，請假的成本</span>
             </label>
             <label className="block">
               <span className="text-[13px] text-apple-gray-600">請假一天的薪資損失</span>
@@ -261,16 +248,16 @@ export default function CareReport() {
             className="inline-flex items-center gap-2 bg-teal-600 hover:bg-teal-700 text-white font-semibold text-[14px] px-5 py-2.5 rounded-full transition-colors"
           >
             <Icon name="printer" size={16} />
-            免費下載 PDF（列印）
+            列印／下載 PDF
           </button>
-          <span className="text-[12px] text-apple-gray-500">在列印對話框選擇「另存為 PDF」即可存檔；不用註冊、不用付費。</span>
+          <span className="text-[12px] text-apple-gray-500">在列印視窗選「另存為 PDF」就能存檔。</span>
         </div>
       </section>
 
       {/* ===== 報告書本體（列印範圍） ===== */}
       <div className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 sm:p-7 print:shadow-none print:border-0 print:p-0">
         <div className="text-center border-b border-apple-gray-200 pb-4">
-          <div className="text-[13px] font-semibold text-teal-700">CarePilot 長照領航員・免費照顧報告書</div>
+          <div className="text-[13px] font-semibold text-teal-700">CarePilot 長照領航員</div>
           <h2 className="text-[22px] font-bold text-apple-gray-900 mt-1">
             {elderName ? `${elderName}的照顧報告書` : "照顧報告書"}
           </h2>
@@ -280,7 +267,6 @@ export default function CareReport() {
             {cmsLevel ? `・CMS ${cmsLevel} 級（${getCMSLevelName(cmsLevel)}）・${getIncomeStatusName(incomeStatus)}` : "・CMS 等級未評估"}
             {`・目前傾向：${carePlanLabel}`}
           </p>
-          <p className="text-[12px] text-teal-700 mt-1">本報告書完全免費；頁面全部資訊皆已包含在免費版中。</p>
         </div>
 
         {/* 一、待辦時程 */}
@@ -334,7 +320,7 @@ export default function CareReport() {
           <h3 className="font-bold text-[16px] text-apple-gray-900">二、在宅 vs 機構每月成本對照</h3>
           {cmsLevel === null || home === null || institution === null || homeTotal === null || facilityTotal === null || diff === null ? (
             <p className="mt-2 text-[13px] text-apple-gray-500 leading-relaxed">
-              請先在上方選擇 CMS 等級，成本對照表才會顯示試算。還不知道等級，可用首頁主試算估算，或撥 1966 由照管中心評估。
+              先在上方選 CMS 等級，才會顯示成本對照。
             </p>
           ) : (
             <>
@@ -424,12 +410,12 @@ export default function CareReport() {
           <h3 className="font-bold text-[14px] text-apple-gray-900">免責聲明</h3>
           <p className="mt-1.5 text-[12px] text-apple-gray-500 leading-relaxed">{DISCHARGE_DISCLAIMER}</p>
           <p className="mt-1.5 text-[12px] text-apple-gray-500 leading-relaxed">
-            本報告書僅供一般資訊參考，不是醫療建議；輸入的資料僅存在你的瀏覽器，不會上傳本站伺服器。補助金額與政策以衛福部最新公告為準
-            （政策資料版本 {POLICY_VERSION}）。出院準備銜接長照服務說明見{" "}
+            這份報告書只供參考，不是醫療建議。你輸入的資料只存在你的瀏覽器，不會上傳。金額和政策以衛福部最新公告為準
+            （政策資料版本 {POLICY_VERSION}）。出院後怎麼接長照，看{" "}
             <a href={DISCHARGE_SOURCES.dischargePlan} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
               1966 長照專區
             </a>
-            ，或撥打長照專線 1966。
+            ，或打 1966。
           </p>
         </section>
       </div>
@@ -438,7 +424,7 @@ export default function CareReport() {
       <section className="mt-5 grid sm:grid-cols-2 gap-3 print:hidden">
         <Link href="/tools/discharge-checklist" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">出院準備倒數待辦清單</div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">出院前 7 天到出院後 3 天，逐項勾完就安心</div>
+          <div className="text-[12px] text-apple-gray-500 mt-1">出院前 7 天到出院後 3 天的待辦，逐項打勾</div>
         </Link>
         <Link href="/tools/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">在宅 vs 機構總成本比較</div>

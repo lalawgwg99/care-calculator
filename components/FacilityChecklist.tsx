@@ -28,7 +28,7 @@ export default function FacilityChecklist({ selectedConditions: _selectedConditi
       : { label: "建議謹慎", color: "text-outOfPocket", bar: "bg-outOfPocket" };
 
   return (
-    <section className="mb-10">
+    <section className="mb-0">
       <div className="flex items-start justify-between gap-4 mb-2">
         <div className="flex items-center gap-3">
           <span className="text-brand"><Icon name="clipboard" size={28} /></span>
@@ -98,22 +98,22 @@ export default function FacilityChecklist({ selectedConditions: _selectedConditi
         {checkedCount > 0 && (
           <div className="py-4 border-t border-hairline">
             <div className={`font-bold text-[16px] ${scoreInfo.color} mb-1`}>
-              評估結果：{scoreInfo.label}（{score}%）
+              下一步
             </div>
             <p className="text-[14px] text-ink2 leading-relaxed">
               {score >= 80
-                ? "這間機構在各項指標表現良好，可以進一步了解費用與入住條件。"
+                ? "大多過關。下一步問清費用和入住條件。"
                 : score >= 60
-                ? "整體尚可，但建議針對未勾選項目進一步追問，確認是否符合長輩需求。"
+                ? "大致過關。沒勾到的逐項問清，合不合長輩需求再決定。"
                 : score >= 40
-                ? "有幾個重要面向需要確認，建議多參觀幾間機構再做比較。"
-                : "目前勾選項目較少，建議多詢問未確認的項目，不要操之過急。"}
+                ? "還缺幾項沒確認。多看幾間，比較完再選。"
+                : "確認的還太少。沒勾到的先問清，先別定這間。"}
             </p>
           </div>
         )}
 
         <p className="text-[12px] text-ink3 mt-4">
-          此清單僅供參考，建議親自參觀並與家人討論後再做決定
+          清單幫你記，決定前親自看過、和家人談過。
         </p>
       </div>
     </section>

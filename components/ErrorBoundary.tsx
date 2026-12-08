@@ -111,20 +111,20 @@ export class ErrorBoundary extends Component<Props, State> {
                 onClick={this.handleReset}
                 className="w-full bg-gradient-to-r from-teal-500 to-teal-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-teal-600 hover:to-teal-700 transition-all shadow-md hover:shadow-lg"
               >
-                重新嘗試
+                直接再試（不重新整理）
               </button>
               
               <button
                 onClick={this.handleReload}
                 className="w-full bg-gray-100 text-gray-700 px-6 py-3 rounded-lg font-semibold hover:bg-gray-200 transition-colors"
               >
-                重新載入頁面
+                重新整理頁面
               </button>
             </div>
 
             {/* 客服資訊 */}
             <p className="text-xs text-gray-500 text-center mt-6">
-              如果問題持續發生，請聯絡客服
+              還是失敗的話，稍後再回來試一次。
             </p>
           </div>
         </div>

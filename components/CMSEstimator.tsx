@@ -46,7 +46,7 @@ const QUESTIONS: Question[] = [
     id: "cognition",
     title: "4. 意識與情緒",
     options: [
-      { label: "意識清楚", description: "對答如流，沒有情緒失控", points: 0 },
+      { label: "意識清楚", description: "問答正常，情緒穩定", points: 0 },
       { label: "偶爾混亂", description: "有時會忘記事情，或輕微妄想", points: 3 },
       { label: "嚴重失智", description: "認不得家人、日夜顛倒或有攻擊行為", points: 5 },
     ],
@@ -99,7 +99,7 @@ export default function CMSEstimator({ onComplete, onCancel }: CMSEstimatorProps
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-4 border-b border-hairline">
           <div className="text-[14px] font-semibold text-ink2">
-            失能等級評估（{currentStep + 1}/{QUESTIONS.length}）
+            粗估失能等級（{currentStep + 1}/{QUESTIONS.length}）
           </div>
           <button
             onClick={onCancel}
@@ -141,7 +141,7 @@ export default function CMSEstimator({ onComplete, onCancel }: CMSEstimatorProps
               </button>
             ))}
           </div>
-          <p className="text-[12px] text-ink3 mt-4">這是粗估，實際等級以照管中心評估為準。</p>
+          <p className="text-[12px] text-ink3 mt-4">實際等級以照管中心評估為準。</p>
         </div>
       </div>
     </div>

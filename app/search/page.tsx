@@ -5,11 +5,11 @@ import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "資源搜尋 | CarePilot 長照領航員",
-  description: "搜尋台灣各縣市長照資源，包含政府服務、民間機構、支持團體、法律資源與教育資源。",
+  description: "選縣市或打關鍵字，找政府服務、機構、支持團體與法律資源的電話和官網。",
   alternates: pageAlternates("/search"),
   openGraph: {
     title: "台灣長照資源搜尋 | CarePilot 長照領航員",
-    description: "搜尋各縣市政府服務、支持團體、法律與教育資源。",
+    description: "用縣市或關鍵字找長照資源的聯絡方式。",
     type: "website",
     url: absoluteUrl("/search"),
   },
@@ -28,7 +28,7 @@ export default function SearchPage() {
           台灣長照資源搜尋
         </h1>
         <p className="text-[15px] text-apple-gray-500 max-w-md mx-auto">
-          找到你需要的政府服務、民間機構、支持團體與法律資源
+          選縣市或打關鍵字（例：喘息、失智、輔具），找政府服務、機構與支持團體的電話和官網。
         </p>
       </div>
 
@@ -37,7 +37,7 @@ export default function SearchPage() {
       {/* Footer note */}
       <div className="mt-8 bg-amber-50 border border-amber-100 rounded-[14px] p-4 text-center">
         <p className="text-[13px] text-amber-800">
-          <Icon name="megaphone" size={15} className="inline-block align-[-2px] mr-1" />資源如有異動，以各單位官網最新公告為準。若需完整服務清單，請撥打 <strong>1966</strong> 長照專線。
+          <Icon name="megaphone" size={15} className="inline-block align-[-2px] mr-1" />資源如有異動，以各單位官網為準。要完整服務清單，打 <strong>1966</strong> 長照專線。
         </p>
       </div>
     </main>
