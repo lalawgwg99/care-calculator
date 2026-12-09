@@ -7,12 +7,12 @@ import { absoluteUrl, pageAlternates } from "@/lib/site";
 export const metadata: Metadata = {
   title: "長照知識庫｜費用試算、補助申請、照顧攻略 | CarePilot 長照領航員",
   description:
-    "Taiwan elder care articles: 外籍看護費用試算、長照四包錢說明、機構 vs 居家比較、失智症補助攻略、喘息服務申請、CMS 評估全解析。",
+    "外籍看護費用試算、長照四包錢說明、機構與居家比較、失智症補助、喘息服務申請、CMS 評估——把長照制度講清楚。",
   keywords: ["長照知識", "長照補助說明", "照顧資源", "長照文章", "台灣長照3.0"],
   alternates: pageAlternates("/blog"),
   openGraph: {
     title: "長照知識庫 | CarePilot 長照領航員",
-    description: "外籍看護費用、四包錢補助、機構選擇、失智症照顧——全系列深度文章",
+    description: "外籍看護費用、四包錢補助、機構選擇、失智症照顧，一篇一篇講清楚。",
     locale: "zh_TW",
     type: "website",
     url: absoluteUrl("/blog"),
@@ -27,25 +27,25 @@ const CATEGORY_COLORS: Record<string, string> = {
 
 export default function BlogListPage() {
   return (
-    <main className="min-h-screen bg-apple-gray-50 pb-20">
+    <main className="min-h-screen bg-apple-gray-50 pb-16">
       {/* Header */}
-      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-14 pb-16 text-center border-b border-orange-100/50">
+      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-10 pb-10 text-center border-b border-orange-100/50">
         <div className="max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-6 border border-orange-100 text-[13px] font-semibold text-amber-800">
+          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
             長照知識庫
           </div>
-          <h1 className="text-[32px] sm:text-[40px] font-bold tracking-tight text-apple-gray-900 mb-4 leading-tight">
+          <h1 className="text-[32px] sm:text-[40px] font-bold tracking-tight text-apple-gray-900 mb-3 leading-tight">
             把複雜的長照制度<br />說清楚、算明白
           </h1>
           <p className="text-[16px] text-amber-900/70 leading-relaxed">
-            依據主管機關公開資料逐一核對，並標示文章更新日期；實際資格仍以主管機關核定為準。
+            每篇都標更新日期，數字對過主管機關公開資料。
           </p>
         </div>
       </section>
 
       {/* Article Grid */}
-      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 pt-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 pt-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.slug}
@@ -59,8 +59,8 @@ export default function BlogListPage() {
                 "bg-gradient-to-r from-apple-pink to-rose-400"
               }`} />
 
-              <div className="p-6">
-                <div className="flex items-center gap-2 mb-3">
+              <div className="p-5 sm:p-6">
+                <div className="flex items-center gap-2 mb-2">
                   <span className={`text-[11px] font-semibold px-2.5 py-1 rounded-full ${CATEGORY_COLORS[post.category] ?? "bg-gray-100 text-gray-600"}`}>
                     {post.category}
                   </span>
@@ -72,7 +72,7 @@ export default function BlogListPage() {
                 <h2 className="text-[16px] font-bold text-apple-gray-900 mb-2 leading-snug group-hover:text-amber-800 transition-colors line-clamp-2">
                   {post.title}
                 </h2>
-                <p className="text-[13px] text-apple-gray-500 leading-relaxed line-clamp-3 mb-4">
+                <p className="text-[13px] text-apple-gray-500 leading-relaxed line-clamp-3 mb-3">
                   {post.description}
                 </p>
 
@@ -94,15 +94,15 @@ export default function BlogListPage() {
         </div>
 
         {/* CTA */}
-        <div className="mt-14 bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-8 border border-orange-100/60 text-center">
-          <p className="text-[15px] text-amber-900/70 mb-4">看完文章，直接試算你的情況</p>
+        <div className="mt-8 bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-6 sm:p-8 border border-orange-100/60 text-center">
+          <p className="text-[15px] text-amber-900/70 mb-3">直接算你家的數字</p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-bold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
           >
-            <Icon name="calculator" size={20} />立即免費試算補助金額
+            <Icon name="calculator" size={20} />開始試算
           </Link>
-          <p className="text-[12px] text-amber-800/50 mt-3">30 秒完成，不需要註冊</p>
+          <p className="text-[12px] text-amber-800/50 mt-3">約 30 秒，不用註冊</p>
         </div>
       </section>
     </main>

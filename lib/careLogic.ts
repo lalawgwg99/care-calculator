@@ -53,13 +53,13 @@ const CMS_QUOTAS: Record<CMSLevel, number> = CMS_CARE_QUOTAS;
  * 身份自負額比例
  * 
  * base: 第一包（照顧服務）與第四包（喘息服務）的自負比例
- * transport: 第二包（交通接送）的自負比例（注意：實際計算已改吃 TRANSPORT_REGIONS 各區 copayGeneral/copayMidLow，此欄僅供 constants/careData.ts 顯示用）
+ * 第二包（交通接送）自負比例依 TRANSPORT_REGIONS 各區 copayGeneral/copayMidLow 計算，不在此表。
  * device: 第三包（輔具及無障礙改造）的自負比例
  */
-const CARE_CO_PAY_RATES: Record<IncomeStatus, { base: number; transport: number; device: number }> = {
-  'general': { base: CO_PAY_RATES.general.care, transport: CO_PAY_RATES.general.transport, device: CO_PAY_RATES.general.device },
-  'mid-low': { base: CO_PAY_RATES.midLow.care, transport: CO_PAY_RATES.midLow.transport, device: CO_PAY_RATES.midLow.device },
-  'low': { base: CO_PAY_RATES.low.care, transport: CO_PAY_RATES.low.transport, device: CO_PAY_RATES.low.device },
+const CARE_CO_PAY_RATES: Record<IncomeStatus, { base: number; device: number }> = {
+  'general': { base: CO_PAY_RATES.general.care, device: CO_PAY_RATES.general.device },
+  'mid-low': { base: CO_PAY_RATES.midLow.care, device: CO_PAY_RATES.midLow.device },
+  'low': { base: CO_PAY_RATES.low.care, device: CO_PAY_RATES.low.device },
 };
 
 /**
@@ -132,9 +132,14 @@ export function calculateCareBudget(
     baseQuota = baseQuota * 0.3;
   }
 
+  // 部分負擔捨入：依《長期照顧服務申請及給付辦法》附表五備註「小數點後無條件捨去」，
+  // 逐包捨去自付額，補助＝額度－自付（不用四捨五入，避免與官方結算差 1 元）
+  const copayOf = (quota: number, rate: number) => Math.floor(quota * rate);
+  const subsidyOf = (quota: number, rate: number) => quota - copayOf(quota, rate);
+
   // 計算第一包錢的補助與自付額
-  const subsidyCare = baseQuota * (1 - rates.base);
-  const outOfPocketCare = baseQuota * rates.base;
+  const subsidyCare = subsidyOf(baseQuota, rates.base);
+  const outOfPocketCare = copayOf(baseQuota, rates.base);
 
   // ========================================================================
   // 第二包：交通接送服務 (每月額度)
@@ -147,8 +152,8 @@ export function calculateCareBudget(
 
   if (hasTransport) {
     const transportQuota = transportQuotaMonthly;
-    subsidyTransport = transportQuota * (1 - transportCopayRate);
-    outOfPocketTransport = transportQuota * transportCopayRate;
+    subsidyTransport = subsidyOf(transportQuota, transportCopayRate);
+    outOfPocketTransport = copayOf(transportQuota, transportCopayRate);
   }
 
   // ========================================================================
@@ -159,18 +164,17 @@ export function calculateCareBudget(
   const respiteQuotaYearly = getRespiteYearlyQuota(cmsLevel);
 
   const respiteQuotaMonthly = respiteQuotaYearly / 12;
-  const subsidyRespite = respiteQuotaMonthly * (1 - rates.base);
-  const outOfPocketRespite = respiteQuotaMonthly * rates.base;
+  const subsidyRespite = subsidyOf(respiteQuotaMonthly, rates.base);
+  const outOfPocketRespite = copayOf(respiteQuotaMonthly, rates.base);
 
   // ========================================================================
-  // 總結每月費用
+  // 總結每月費用（自付逐包捨去後加總；補助加總後捨去小數，維持整數元）
   // ========================================================================
-  const totalSubsidyMonthly = Math.round(
+  const totalSubsidyMonthly = Math.floor(
     subsidyCare + subsidyTransport + subsidyRespite
   );
-  const outOfPocketMonthly = Math.round(
-    outOfPocketCare + outOfPocketTransport + outOfPocketRespite
-  );
+  const outOfPocketMonthly =
+    outOfPocketCare + outOfPocketTransport + outOfPocketRespite;
 
   // ========================================================================
   // 第三包：輔具及居家無障礙環境改善 (三年額度)
@@ -219,7 +223,7 @@ export function isValidCareType(type: string): type is CareType {
  */
 export function getCMSLevelName(level: CMSLevel): string {
   const names: Record<CMSLevel, string> = {
-    1: '輕度失能',
+    1: '未失能',
     2: '輕度失能',
     3: '中度失能',
     4: '中度失能',
@@ -236,12 +240,12 @@ export function getCMSLevelName(level: CMSLevel): string {
  */
 export function getIncomeStatusName(status: IncomeStatus): string {
   const names: Record<IncomeStatus, string> = {
-    'general': '一般戶',
-    // 給付辦法第 14 條：5% 的是第二類「長照中低收入戶」（領中低收入老人
-    // 津貼第 2 款或身障生活補助者）；列冊中低收入戶屬第一類、免部分負擔。
-    // 舊稱「中低收入戶」易誤導，2026-11-09 稽核改稱第二類。
-    'mid-low': '長照中低收入戶（第二類）',
-    'low': '低收入戶',
+    // 給付辦法第 14 條長照身分別：第一類＝列冊低收入戶、中低收入戶或領
+    // 中低收入老人生活津貼第 1 款者（免部分負擔）；第二類＝領中低收入
+    // 老人生活津貼第 2 款或身心障礙者生活補助者；第三類＝其他（一般戶）。
+    'general': '第三類（一般戶）',
+    'mid-low': '第二類（中低老人津貼／身障生活補助）',
+    'low': '第一類（列冊低收、中低收）',
   };
   return names[status];
 }
@@ -253,7 +257,7 @@ export function getCareTypeName(type: CareType): string {
   const names: Record<CareType, string> = {
     'home-care': '居家照顧',
     'day-care': '日間照顧',
-    'foreign-caregiver': '聘僱外籍看護工',
+    'foreign-caregiver': '請外籍看護',
     'institution': '住宿式機構',
   };
   return names[type];

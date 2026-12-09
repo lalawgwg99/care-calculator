@@ -109,14 +109,14 @@ describe('calculateHiddenSavings', () => {
   });
 
   describe('三、稅務扣除額', () => {
-    test('70 歲以上扶養免稅額 $145,500', () => {
+    test('70 歲以上扶養免稅額 $151,500', () => {
       const result = calculateHiddenSavings(makeInput({ age: 70, isClaiming: true }));
-      expect(result.taxDependentExemption).toBe(145500);
+      expect(result.taxDependentExemption).toBe(151500);
     });
 
-    test('70 歲以下扶養免稅額 $97,000', () => {
+    test('70 歲以下扶養免稅額 $101,000', () => {
       const result = calculateHiddenSavings(makeInput({ age: 69, isClaiming: true }));
-      expect(result.taxDependentExemption).toBe(97000);
+      expect(result.taxDependentExemption).toBe(101000);
     });
 
     test('不列報扶養則免稅額為 0', () => {
@@ -124,9 +124,9 @@ describe('calculateHiddenSavings', () => {
       expect(result.taxDependentExemption).toBe(0);
     });
 
-    test('有身障證明 + 列報扶養 → 身障特別扣除 $218,000', () => {
+    test('有身障證明 + 列報扶養 → 身障特別扣除 $227,000', () => {
       const result = calculateHiddenSavings(makeInput({ disabilityLevel: 'mild', isClaiming: true }));
-      expect(result.taxDisabilityDeduction).toBe(218000);
+      expect(result.taxDisabilityDeduction).toBe(227000);
     });
 
     test('無身障證明 → 身障扣除為 0', () => {
@@ -152,18 +152,18 @@ describe('calculateHiddenSavings', () => {
       expect(result.taxLongTermCareDeduction).toBe(0);
     });
 
-    test('完整扣除總額計算：70+ 歲 + 身障 + 長照 = $543,500', () => {
+    test('完整扣除總額計算：70+ 歲 + 身障 + 長照 = $558,500', () => {
       const result = calculateHiddenSavings(makeInput({
         age: 75,
         disabilityLevel: 'moderate',
         hasLongTermCareQualification: true,
         isClaiming: true,
       }));
-      expect(result.taxTotalDeduction).toBe(145500 + 218000 + 180000);
-      expect(result.taxTotalDeduction).toBe(543500);
+      expect(result.taxTotalDeduction).toBe(151500 + 227000 + 180000);
+      expect(result.taxTotalDeduction).toBe(558500);
     });
 
-    test('稅率 12% 實際省稅 = $543,500 × 12% = $65,220', () => {
+    test('稅率 12% 實際省稅 = $558,500 × 12% = $67,020', () => {
       const result = calculateHiddenSavings(makeInput({
         age: 75,
         disabilityLevel: 'moderate',
@@ -171,8 +171,8 @@ describe('calculateHiddenSavings', () => {
         isClaiming: true,
         taxBracket: 0.12,
       }));
-      expect(result.taxActualSaving).toBe(Math.round(543500 * 0.12));
-      expect(result.taxActualSaving).toBe(65220);
+      expect(result.taxActualSaving).toBe(Math.round(558500 * 0.12));
+      expect(result.taxActualSaving).toBe(67020);
     });
 
     test('稅率 20% 觸及長照扣除額排富條件', () => {
@@ -184,7 +184,7 @@ describe('calculateHiddenSavings', () => {
         taxBracket: 0.20,
       }));
       expect(result.taxLongTermCareDeduction).toBe(0);
-      expect(result.taxActualSaving).toBe(Math.round((145500 + 218000) * 0.20));
+      expect(result.taxActualSaving).toBe(Math.round((151500 + 227000) * 0.20));
     });
   });
 
@@ -304,7 +304,7 @@ describe('calculateHiddenSavings', () => {
       expect(result.nhiTotalYearly).toBe(0);
       expect(result.vehicleTaxSavingsYearly).toBe(0);
       expect(result.seniorCardMonthly).toBe(0);
-      expect(result.totalYearlySavings).toBe(94013);
+      expect(result.totalYearlySavings).toBe(97013);
     });
   });
 });

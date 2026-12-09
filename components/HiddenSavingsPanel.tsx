@@ -29,6 +29,15 @@ function formatMoney(amount: number) {
   }).format(Math.round(amount));
 }
 
+function LedgerRow({ label, value, strong }: { label: React.ReactNode; value: string; strong?: boolean }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 min-h-[44px] border-b border-hairline">
+      <span className="text-[14px] text-ink">{label}</span>
+      <span className={`tabular-nums whitespace-nowrap ${strong ? "text-[17px] font-bold text-ink" : "text-[15px] font-semibold text-subsidy"}`}>{value}</span>
+    </div>
+  );
+}
+
 export default function HiddenSavingsPanel({
   hasLongTermCareQualification,
   monthlyOutOfPocket,
@@ -79,27 +88,20 @@ export default function HiddenSavingsPanel({
       icon: "hospital" as IconName,
       title: "健保費減免",
       yearlyAmount: savings.nhiTotalYearly,
-      color: "emerald",
       details: (
-        <div className="space-y-3">
+        <div>
           {savings.nhiAgeSavingsMonthly > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-emerald-800">年齡減免（{city}地方政府補助）</span>
-              <span className="font-mono font-bold text-emerald-700">{formatMoney(savings.nhiAgeSavingsMonthly)}/月</span>
-            </div>
+            <LedgerRow label={`年齡減免（${city}地方政府補助）`} value={`${formatMoney(savings.nhiAgeSavingsMonthly)}/月`} />
           )}
           {savings.nhiDisabilitySavingsMonthly > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-emerald-800">身障減免（中央政府補助）</span>
-              <span className="font-mono font-bold text-emerald-700">{formatMoney(savings.nhiDisabilitySavingsMonthly)}/月</span>
-            </div>
+            <LedgerRow label="身障減免（中央政府補助）" value={`${formatMoney(savings.nhiDisabilitySavingsMonthly)}/月`} />
           )}
           {savings.nhiTotalYearly > 0 ? (
-            <p className="text-[12px] text-emerald-600/70 pt-2 border-t border-emerald-100">
+            <p className="text-[12px] text-ink2 pt-3">
               年齡減免與身障減免取較高者計算，每年可省 {formatMoney(savings.nhiTotalYearly)}
             </p>
           ) : (
-            <p className="text-[13px] text-apple-gray-500">健保補助須依投保類別、眷口與地方資格核定，本試算不以單一固定金額自動計入。</p>
+            <p className="text-[13px] text-ink2 py-2">健保補助要看投保類別、眷口和地方資格，這裡不算固定金額。</p>
           )}
         </div>
       ),
@@ -108,25 +110,18 @@ export default function HiddenSavingsPanel({
       icon: "briefcase" as IconName,
       title: "勞保/國保減免",
       yearlyAmount: savings.laborInsuranceTotalYearly,
-      color: "blue",
       details: (
-        <div className="space-y-3">
+        <div>
           {savings.laborInsuranceSavingsMonthly > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-blue-800">國民年金保費減免</span>
-              <span className="font-mono font-bold text-blue-700">{formatMoney(savings.laborInsuranceSavingsMonthly)}/月</span>
-            </div>
+            <LedgerRow label="國民年金保費減免" value={`${formatMoney(savings.laborInsuranceSavingsMonthly)}/月`} />
           )}
           {savings.laborDisabilityBenefitAlert && (
-            <div className="bg-red-50 rounded-[12px] p-3 border border-red-200/50">
-              <p className="text-[13px] text-red-800 font-medium">
-                <Icon name="alert" size={14} /> 長輩發生失能當下仍在勞保加保期間！請務必評估申請「勞保失能給付」（一次金或年金），
-                這可能是一筆數十萬元的隱藏現金。
-              </p>
-            </div>
+            <p className="text-[14px] text-outOfPocket font-medium py-3 leading-relaxed">
+              <Icon name="alert" size={15} className="inline-block mr-1 align-[-2px]" /> 長輩失能時還在勞保加保期間，先看看能不能申請「勞保失能給付」（一次金或年金），可能有數十萬元。
+            </p>
           )}
           {savings.laborInsuranceTotalYearly === 0 && !savings.laborDisabilityBenefitAlert && (
-            <p className="text-[13px] text-apple-gray-500">長輩無身障證明，不適用保費減免</p>
+            <p className="text-[13px] text-ink2 py-2">長輩無身障證明，不適用保費減免</p>
           )}
         </div>
       ),
@@ -135,51 +130,35 @@ export default function HiddenSavingsPanel({
       icon: "chart" as IconName,
       title: "報稅扣除額",
       yearlyAmount: savings.taxActualSaving,
-      color: "orange",
       details: (
-        <div className="space-y-3">
+        <div>
           {savings.taxDependentExemption > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-orange-800">
-                扶養親屬免稅額{age >= 70 ? "（70歲以上加碼）" : ""}
-              </span>
-              <span className="font-mono font-bold text-orange-700">{formatMoney(savings.taxDependentExemption)}</span>
-            </div>
+            <LedgerRow label={`扶養親屬免稅額${age >= 70 ? "（70歲以上加碼）" : ""}`} value={formatMoney(savings.taxDependentExemption)} />
           )}
           {savings.taxDisabilityDeduction > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-orange-800">身心障礙特別扣除額</span>
-              <span className="font-mono font-bold text-orange-700">{formatMoney(savings.taxDisabilityDeduction)}</span>
-            </div>
+            <LedgerRow label="身心障礙特別扣除額" value={formatMoney(savings.taxDisabilityDeduction)} />
           )}
           {savings.taxLongTermCareDeduction > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-orange-800">長期照顧特別扣除額</span>
-              <span className="font-mono font-bold text-orange-700">{formatMoney(savings.taxLongTermCareDeduction)}</span>
-            </div>
+            <LedgerRow label="長期照顧特別扣除額" value={formatMoney(savings.taxLongTermCareDeduction)} />
           )}
           {savings.taxTotalDeduction > 0 && (
             <>
-              <div className="flex items-center justify-between pt-3 border-t border-orange-200/60 text-[15px] font-bold">
-                <span className="text-orange-900">扣除總額</span>
-                <span className="font-mono text-orange-800">{formatMoney(savings.taxTotalDeduction)}</span>
-              </div>
-              <div className="bg-orange-50 rounded-[12px] p-3 border border-orange-200/50">
-                <p className="text-[13px] text-orange-800">
-                  以所選稅率單純估算，可能減少的稅額上限為{" "}
-                  <strong className="text-apple-orange">{formatMoney(savings.taxActualSaving)}</strong>
-                </p>
-              </div>
+              <LedgerRow label="扣除總額" value={formatMoney(savings.taxTotalDeduction)} strong />
+              <p className="text-[13px] text-ink2 pt-3">
+                用你選的稅率估算，最多可少繳{" "}
+                <strong className="text-brand">{formatMoney(savings.taxActualSaving)}</strong>
+              </p>
             </>
           )}
           {savings.taxTotalDeduction === 0 && (
-            <p className="text-[13px] text-apple-gray-500">請勾選「列報扶養」以計算稅務減免</p>
+            <p className="text-[13px] text-ink2 py-2">勾選「子女有列報扶養長輩」後，才會算稅務減免</p>
           )}
+          <p className="text-[12px] text-ink2 pt-2">免稅額與扣除額用 115 年度（2026 年所得）標準：免稅額 101,000 元，滿 70 歲加碼至 151,500 元僅限本人、配偶及受扶養直系尊親屬；身心障礙特別扣除額 227,000 元。</p>
           {hasLongTermCareQualification && taxBracket >= 0.2 && (
-            <p className="text-[12px] text-orange-700">適用稅率達 20% 時，長照特別扣除額受排富條款限制，本試算已不計入該 18 萬元。</p>
+            <p className="text-[12px] text-ink2 pt-2">適用稅率達 20% 時，長照特別扣除額受排富條款限制，本試算已不計入該 18 萬元。</p>
           )}
           {hasLongTermCareQualification && taxBracket < 0.2 && (
-            <p className="text-[12px] text-orange-700">若選擇股利 28% 分開計稅或基本所得額超過法定門檻，也可能無法適用長照扣除額；本工具未蒐集這兩項資料。</p>
+            <p className="text-[12px] text-ink2 pt-2">選股利 28% 分開計稅，或基本所得額超過法定門檻，也可能用不到長照扣除額；這兩項這裡沒問。</p>
           )}
         </div>
       ),
@@ -191,140 +170,120 @@ export default function HiddenSavingsPanel({
         savings.vehicleTaxSavingsYearly +
         savings.seniorCardMonthly * 12 +
         Math.round(savings.assistiveDeviceQuota / 3),
-      color: "violet",
       details: (
-        <div className="space-y-2.5">
+        <div>
           {savings.vehicleTaxSavingsYearly > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-violet-800">汽車牌照稅免徵（2400cc 以下）</span>
-              <span className="font-mono font-bold text-violet-700">{formatMoney(savings.vehicleTaxSavingsYearly)}/年</span>
-            </div>
+            <LedgerRow label="汽車牌照稅免徵（2400cc 以下）" value={`${formatMoney(savings.vehicleTaxSavingsYearly)}/年`} />
           )}
           {savings.seniorCardMonthly > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-violet-800">敬老卡/愛心卡（{city}）</span>
-              <span className="font-mono font-bold text-violet-700">{formatMoney(savings.seniorCardMonthly)}/月</span>
-            </div>
+            <LedgerRow label={`敬老卡/愛心卡（${city}）`} value={`${formatMoney(savings.seniorCardMonthly)}/月`} />
           )}
           {savings.parkingBenefit && (
-            <div className="flex items-center gap-2 text-[13px] text-violet-700">
-              <span>✓</span>
+            <p className="flex items-start gap-2 text-[14px] text-ink py-2">
+              <span className="text-brand shrink-0 mt-0.5" aria-hidden="true"><Icon name="check" size={16} /></span>
               <span>身障停車位識別證（公有停車場前幾小時免費或半價）</span>
-            </div>
+            </p>
           )}
           {savings.assistiveDeviceQuota > 0 && (
-            <div className="flex items-center justify-between text-[14px]">
-              <span className="text-violet-800">輔具及無障礙修繕</span>
-              <span className="font-mono font-bold text-violet-700">{formatMoney(savings.assistiveDeviceQuota)}/3年</span>
-            </div>
+            <LedgerRow label="輔具及無障礙修繕" value={`${formatMoney(savings.assistiveDeviceQuota)}/3年`} />
           )}
           {savings.vehicleTaxSavingsYearly === 0 && savings.seniorCardMonthly === 0 && !savings.parkingBenefit && savings.assistiveDeviceQuota === 0 && (
-            <p className="text-[13px] text-apple-gray-500">敬老卡、健保與牌照稅另有地方及個案資格，本試算不把未確認的金額列入省下總額。</p>
+            <p className="text-[13px] text-ink2 py-2">敬老卡、健保和牌照稅要看地方和個案資格，沒確認的金額不算進省下總額。</p>
           )}
         </div>
       ),
     },
   ];
 
-  const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-    emerald: { bg: "bg-emerald-50/60", border: "border-emerald-200/50", text: "text-emerald-700", badge: "bg-emerald-100 text-emerald-800" },
-    blue: { bg: "bg-blue-50/60", border: "border-blue-200/50", text: "text-blue-700", badge: "bg-blue-100 text-blue-800" },
-    orange: { bg: "bg-orange-50/60", border: "border-orange-200/50", text: "text-orange-700", badge: "bg-orange-100 text-orange-800" },
-    violet: { bg: "bg-violet-50/60", border: "border-violet-200/50", text: "text-violet-700", badge: "bg-violet-100 text-violet-800" },
-  };
-
   return (
-    <div className="bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 rounded-[14px] overflow-hidden shadow-sm">
-      {/* ====== HEADER ====== */}
-      <div className="p-7 sm:p-9">
+    <section className="bg-blockgreen -mx-4 px-4 py-7 mb-8">
+      <div className="max-w-3xl mx-auto">
+        {/* ====== HEADER ====== */}
         <div className="flex items-center gap-3 mb-2">
-          <Icon name="sparkles" size={28} />
-          <h3 className="text-[22px] sm:text-[26px] font-bold text-apple-gray-900 tracking-tight">
+          <span className="text-brand"><Icon name="sparkles" size={28} /></span>
+          <h3 className="text-[24px] font-bold text-ink tracking-tight">
             隱形省下的錢
           </h3>
         </div>
-        <p className="text-[15px] text-emerald-800/60 mb-6">
-          除了長照補助，你的家庭可能還有這些「看不見的省錢」正在等你領取。
+        <p className="text-[15px] text-ink2 mb-6">
+          輸入長輩年齡、縣市和稅率，算出健保、勞保、報稅和日常減免每年能省多少。
         </p>
 
         {/* ====== 總金額預覽 ====== */}
-        <div className="bg-white/80 backdrop-blur-sm rounded-[14px] p-4 sm:p-6 mb-6">
-          <div className="flex items-center justify-between mb-4">
-            <div>
-              <div className="text-[13px] text-apple-gray-500 mb-1">每年可省下</div>
-              <div className="text-[32px] sm:text-[38px] font-mono font-bold text-apple-green tracking-tight">
-                {formatMoney(savings.totalYearlySavings)}
-              </div>
+        <div className="mb-8">
+          <p className="text-[14px] text-ink2">每年可省下</p>
+          <p className="text-[44px] leading-[1.1] font-bold text-subsidy tabular-nums mb-4">
+            {formatMoney(savings.totalYearlySavings)}
+          </p>
+          <div>
+            <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+              <span className="text-[15px] text-ink">相當於每月</span>
+              <span className="text-[20px] font-bold text-subsidy tabular-nums">{formatMoney(savings.totalMonthlySavings)}</span>
             </div>
-            <div className="text-right">
-              <div className="text-[13px] text-apple-gray-500 mb-1">相當於每月</div>
-              <div className="text-[22px] font-mono font-bold text-apple-green">
-                {formatMoney(savings.totalMonthlySavings)}
-              </div>
-            </div>
+            {monthlyOutOfPocket > 0 && (
+              <>
+                <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">每月長照自付額</span>
+                  <span className="text-[16px] text-outOfPocket tabular-nums">{formatMoney(monthlyOutOfPocket)}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                  <span className="text-[15px] text-ink">每月隱形省下</span>
+                  <span className="text-[16px] text-subsidy tabular-nums">-{formatMoney(savings.totalMonthlySavings)}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-4 min-h-[56px]">
+                  <span className="text-[16px] font-semibold text-ink">每月平均負擔（全年減免攤提後）</span>
+                  <span className="text-[28px] font-bold text-brand tabular-nums">
+                    {formatMoney(Math.max(0, netMonthlyCost))}
+                  </span>
+                </div>
+                <p className="text-[12px] text-ink2 mt-2">
+                  這是全年減免平均攤到每月的估算，不是每月實付現金；每月實付仍是 {formatMoney(monthlyOutOfPocket)}。稅務減免要到隔年 5 月報稅時才反映。
+                </p>
+              </>
+            )}
           </div>
-
-          {/* 淨現金流 */}
-          {monthlyOutOfPocket > 0 && (
-            <div className="pt-4 border-t border-emerald-100/60">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[14px] text-apple-gray-600">每月長照自付額</span>
-                <span className="font-mono text-[15px] text-apple-red">{formatMoney(monthlyOutOfPocket)}</span>
-              </div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-[14px] text-apple-gray-600">每月隱形省下</span>
-                <span className="font-mono text-[15px] text-apple-green">-{formatMoney(savings.totalMonthlySavings)}</span>
-              </div>
-              <div className="flex items-center justify-between pt-2 border-t border-emerald-100/60">
-                <span className="text-[16px] font-semibold text-apple-gray-900">每月平均負擔（全年減免攤提後）</span>
-                <span className="text-[24px] font-mono font-bold text-apple-orange">
-                  {formatMoney(Math.max(0, netMonthlyCost))}
-                </span>
-              </div>
-              <p className="text-[12px] text-emerald-700/60 mt-2 text-right">
-                這是把一整年的減免平均攤到每個月的估算，不是每月實際付的現金。每月現金支出仍是 {formatMoney(monthlyOutOfPocket)}；其中長照特別扣除額等稅務減免，要到隔年 5 月報稅時才會反映。
-              </p>
-            </div>
-          )}
         </div>
 
         {/* ====== 快速設定表單 ====== */}
-        <div className="bg-white/70 rounded-[14px] overflow-hidden mb-6">
+        <div className="mb-6">
           <button
             onClick={() => setIsFormExpanded(!isFormExpanded)}
-            className="w-full flex items-center justify-between p-5"
+            aria-expanded={isFormExpanded}
+            className="w-full flex items-center justify-between gap-3 min-h-[56px] border-b border-hairline"
           >
-            <div className="flex items-center gap-2">
-              <Icon name="gear" size={18} />
-              <span className="text-[15px] font-bold text-apple-gray-900">設定長輩與稅務資料</span>
-              <span className="text-[12px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-md font-medium">
+            <span className="flex items-center gap-2 text-left">
+              <span className="text-brand"><Icon name="gear" size={18} /></span>
+              <span className="text-[16px] font-bold text-ink">設定長輩與稅務資料</span>
+              <span className="text-[13px] text-ink2">
                 {age}歲 · {city} · 稅率{Math.round(taxBracket * 100)}%
               </span>
-            </div>
-            <span className={`text-apple-gray-400 text-[16px] transition-transform duration-300 ${isFormExpanded ? "rotate-180" : ""}`}>
+            </span>
+            <span className={`text-ink3 text-[18px] transition-transform duration-300 shrink-0 ${isFormExpanded ? "rotate-180" : ""}`} aria-hidden="true">
               ▾
             </span>
           </button>
 
           <div className={`overflow-hidden transition-all duration-300 ${isFormExpanded ? "max-h-[2000px] opacity-100" : "max-h-0 opacity-0"}`}>
-            <div className="px-5 pb-5 space-y-5">
+            <div className="pt-4 space-y-4">
               {/* 第一列：年齡 + 縣市 */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[13px] font-semibold text-apple-gray-700 mb-2">長輩年齡</label>
+                  <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="hs-age">長輩年齡</label>
                   <input
+                    id="hs-age"
                     type="number"
                     value={age}
                     onChange={(e) => setAge(Math.max(0, Math.min(120, Number(e.target.value))))}
-                    className="w-full bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[16px] font-mono font-bold text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-300/50"
+                    className="w-full min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[16px] font-bold text-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                   />
                 </div>
                 <div>
-                  <label className="block text-[13px] font-semibold text-apple-gray-700 mb-2">設籍縣市</label>
+                  <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="hs-city">設籍縣市</label>
                   <select
+                    id="hs-city"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
-                    className="w-full bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-300/50"
+                    className="w-full min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                   >
                     {SUPPORTED_CITIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -336,11 +295,12 @@ export default function HiddenSavingsPanel({
               {/* 第二列：身障等級 + 稅率 */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[13px] font-semibold text-apple-gray-700 mb-2">身心障礙等級</label>
+                  <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="hs-disability">身心障礙等級</label>
                   <select
+                    id="hs-disability"
                     value={disabilityLevel}
                     onChange={(e) => setDisabilityLevel(e.target.value as DisabilityLevel)}
-                    className="w-full bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-300/50"
+                    className="w-full min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                   >
                     {DISABILITY_LEVEL_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>{opt.label}</option>
@@ -348,11 +308,12 @@ export default function HiddenSavingsPanel({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[13px] font-semibold text-apple-gray-700 mb-2">子女適用稅率</label>
+                  <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="hs-tax">子女適用稅率</label>
                   <select
+                    id="hs-tax"
                     value={taxBracket}
                     onChange={(e) => setTaxBracket(Number(e.target.value) as TaxBracket)}
-                    className="w-full bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-emerald-300/50"
+                    className="w-full min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[15px] text-ink focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                   >
                     {TAX_BRACKET_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -364,45 +325,45 @@ export default function HiddenSavingsPanel({
               </div>
 
               {/* 第三列：勾選項 */}
-              <div className="space-y-3">
-                <label className="flex items-center gap-3 cursor-pointer">
+              <div>
+                <label className="flex items-center gap-3 cursor-pointer min-h-[52px] border-b border-hairline">
                   <input
                     type="checkbox"
                     checked={isIndigenous}
                     onChange={(e) => setIsIndigenous(e.target.checked)}
-                    className="w-5 h-5 rounded border-apple-gray-300 text-emerald-500 focus:ring-emerald-300/50"
+                    className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-apple-gray-700">長輩為原住民（僅作資格提醒，不自動估健保金額）</span>
+                  <span className="text-[14px] text-ink">長輩是原住民（只提醒資格，不算健保金額）</span>
                 </label>
 
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex items-center gap-3 cursor-pointer min-h-[52px] border-b border-hairline">
                   <input
                     type="checkbox"
                     checked={isClaiming}
                     onChange={(e) => setIsClaiming(e.target.checked)}
-                    className="w-5 h-5 rounded border-apple-gray-300 text-emerald-500 focus:ring-emerald-300/50"
+                    className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-apple-gray-700">子女有列報扶養長輩</span>
+                  <span className="text-[14px] text-ink">子女有列報扶養長輩</span>
                 </label>
 
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex items-center gap-3 cursor-pointer min-h-[52px] border-b border-hairline">
                   <input
                     type="checkbox"
                     checked={isStillInsuredByLabor}
                     onChange={(e) => setIsStillInsuredByLabor(e.target.checked)}
-                    className="w-5 h-5 rounded border-apple-gray-300 text-emerald-500 focus:ring-emerald-300/50"
+                    className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-apple-gray-700">長輩失能時仍在勞保加保期間</span>
+                  <span className="text-[14px] text-ink">長輩失能時仍在勞保加保期間</span>
                 </label>
 
-                <label className="flex items-center gap-3 cursor-pointer">
+                <label className="flex items-center gap-3 cursor-pointer min-h-[52px]">
                   <input
                     type="checkbox"
                     checked={hasVehicle}
                     onChange={(e) => setHasVehicle(e.target.checked)}
-                    className="w-5 h-5 rounded border-apple-gray-300 text-emerald-500 focus:ring-emerald-300/50"
+                    className="w-6 h-6 accent-[#d97722] shrink-0"
                   />
-                  <span className="text-[14px] text-apple-gray-700">同戶有 2400cc 以下汽車（仍須確認車主、駕照與同戶條件；不列入金額）</span>
+                  <span className="text-[14px] text-ink">同戶有 2400cc 以下汽車（還要確認車主、駕照和同戶條件；不算金額）</span>
                 </label>
               </div>
             </div>
@@ -410,33 +371,33 @@ export default function HiddenSavingsPanel({
         </div>
 
         {/* ====== 四大類明細 ====== */}
-        <div className="space-y-3">
+        <div>
           {categories.map((cat, idx) => {
-            const colors = colorMap[cat.color];
             const isOpen = expandedSection === idx;
             return (
-              <div key={idx} className={`rounded-[14px] ${colors.bg} border ${colors.border} overflow-hidden`}>
+              <div key={idx} className="border-b border-hairline">
                 <button
                   onClick={() => setExpandedSection(isOpen ? null : idx)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5"
+                  aria-expanded={isOpen}
+                  className="w-full flex items-center justify-between gap-3 min-h-[60px] py-3"
                 >
-                  <div className="flex items-center gap-3">
-                    <span className="shrink-0"><Icon name={cat.icon} size={22} /></span>
-                    <span className="text-[15px] font-bold text-apple-gray-900">{cat.title}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
+                  <span className="flex items-center gap-3">
+                    <span className="text-brand shrink-0"><Icon name={cat.icon} size={22} /></span>
+                    <span className="text-[16px] font-bold text-ink">{cat.title}</span>
+                  </span>
+                  <span className="flex items-center gap-3 shrink-0">
                     {cat.yearlyAmount > 0 && (
-                      <span className={`text-[14px] font-mono font-bold px-2.5 py-1 rounded-full ${colors.badge}`}>
+                      <span className="text-[15px] font-bold text-subsidy tabular-nums">
                         {formatMoney(cat.yearlyAmount)}/年
                       </span>
                     )}
-                    <span className={`text-apple-gray-400 text-[14px] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}>
+                    <span className={`text-ink3 text-[16px] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} aria-hidden="true">
                       ▾
                     </span>
-                  </div>
+                  </span>
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ${isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}>
-                  <div className="px-5 pb-5">
+                  <div className="pb-4">
                     {cat.details}
                   </div>
                 </div>
@@ -446,13 +407,11 @@ export default function HiddenSavingsPanel({
         </div>
 
         {/* ====== 提醒文字 ====== */}
-        <div className="mt-6 bg-white/60 rounded-[16px] p-4">
-          <p className="text-[12px] text-emerald-700/60 leading-relaxed">
-            * 稅務與國保採 2026 年可核對的中央標準；地方健保、敬老卡、停車與牌照稅因資格條件不足，不列入省下總額。
-            實際節稅金額仍以綜合所得稅申報及國稅局核定為準。
-          </p>
-        </div>
+        <p className="text-[12px] text-ink2 leading-relaxed mt-5">
+          * 稅務和國保用 2026 年中央標準；地方健保、敬老卡、停車和牌照稅資格沒確認，不算進省下總額。
+          實際少繳多少，以綜合所得稅申報和國稅局核定為準。
+        </p>
       </div>
-    </div>
+    </section>
   );
 }

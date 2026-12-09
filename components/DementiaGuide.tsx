@@ -30,7 +30,7 @@ const BEHAVIORS: Behavior[] = [
       "不要白天讓他一直躺床補眠，會讓日夜顛倒更嚴重",
     ],
     seekHelp:
-      "若連續多晚完全無法入睡、白天精神明顯變差，或突然出現急性混亂（分不清人地時、說話顛倒），可能是感染、脫水或藥物影響，應儘速就醫，不要只當成失智的自然進程。",
+      "若連續多晚完全無法入睡、白天精神明顯變差，或突然出現急性混亂（分不清人地時、說話顛倒），可能是感染、脫水或藥物影響，要盡快就醫，不要以為只是失智的正常變化。",
   },
   {
     id: "going-out",
@@ -78,7 +78,7 @@ const BEHAVIORS: Behavior[] = [
     situation:
       "衛福部新營醫院的衛教資料指出，約 68% 的進階失智患者曾拒絕照護，洗澡是最常見的戰場。原因往往很具體：怕冷、怕水聲、怕跌倒、不理解為什麼要脫衣服、或覺得隱私被侵犯——不是故意找碴。",
     doSteps: [
-      "記住五字訣「停、找、拆、選、換」：停——先停下強迫；找——找出真正抗拒的原因；拆——把洗澡拆成洗臉、洗手、擦澡等小步；選——給有限選擇「先洗頭還是先沖身體？」；換——換時間、換方法、換協助的人",
+      "用五字訣「停、找、拆、選、換」：先停下強迫；找出他抗拒的原因；把洗澡拆小步（洗臉、洗手、擦澡）；給他選（先洗頭還是先沖身體？）；不行就換時間、換方法、換人。",
       "選他精神最好、最放鬆的時段洗，避開傍晚躁動期；浴室先放熱水暖房、水溫調好再請他進去",
       "降低恐怖感：蓮蓬頭水聲改小、先用毛巾擦澡過渡、浴室放防滑椅讓他坐著洗",
       "不必天天全身洗：天氣冷或狀態差時，重點部位擦澡、更換衣物即可，衛生達標比「有沒有洗澡」重要",
@@ -90,7 +90,7 @@ const BEHAVIORS: Behavior[] = [
       "不要在其他家人或訪客面前討論他的洗澡問題，保留他的尊嚴",
     ],
     seekHelp:
-      "若因拒絕清潔出現皮膚炎、傷口感染、嚴重異味影響社交，或合併攻擊行為，請與失智共照中心或居家護理師討論照護技巧；長照 2.0 的居家服務（BA02 洗澡協助）可申請專業人員到宅協助，撥 1966 申請。",
+      "若拒絕清潔到出現皮膚炎、傷口感染、嚴重異味，或合併攻擊行為，先和失智共照中心或居家護理師討論照護技巧；長照居家服務 BA02 洗澡協助，可申請照服員到宅協助，打 1966 申請。",
   },
   {
     id: "repeating",
@@ -102,7 +102,7 @@ const BEHAVIORS: Behavior[] = [
       "把答案寫下來：白板或便條寫上今天行程與他最常問的事，指給他看——文字提醒比口頭回答留得久",
       "找出問題背後的焦慮：一直問「兒子什麼時候來」可能是想念或怕被遺忘，安排固定時間通電話，讓等待有終點",
       "給他手邊有事做：摺毛巾、挑豆子、看相簿，重複性活動能安撫焦慮、減少問話頻率",
-      "家人輪流休息：重複問話對照顧者的消耗是累積的，安排喘息時間不是偷懶，是為了走更長的路",
+      "家人輪流休息：一直回答同樣的問題很耗人，排喘息時間不是偷懶。",
     ],
     dontSteps: [
       "不要說「我剛剛才講過」「你問幾次了」，他真的不記得，被指正只會受傷又更焦慮",
@@ -165,7 +165,7 @@ export default function DementiaGuide() {
           </ul>
 
           <div className="mt-5 bg-amber-50 border border-amber-200 rounded-lg p-4">
-            <div className="text-[13px] font-bold text-amber-900 mb-1">⚠️ 什麼時候要求助或就醫</div>
+            <div className="text-[13px] font-bold text-amber-900 mb-1">什麼時候要求助或就醫</div>
             <p className="text-[13px] text-amber-800 leading-relaxed">{cur.seekHelp}</p>
           </div>
         </div>
@@ -180,11 +180,11 @@ export default function DementiaGuide() {
           </div>
           <div className="bg-apple-gray-50 rounded-lg p-3">
             <div className="font-semibold text-apple-gray-900">長照專線 1966</div>
-            <div className="text-apple-gray-500 mt-0.5">申請居家服務、喘息服務、失智共同照護中心轉介的統一入口。</div>
+            <div className="text-apple-gray-500 mt-0.5">申請居家服務、喘息服務，或轉介失智共同照護中心，都打這支。</div>
           </div>
           <div className="bg-apple-gray-50 rounded-lg p-3">
             <div className="font-semibold text-apple-gray-900">失智共同照護中心</div>
-            <div className="text-apple-gray-500 mt-0.5">各縣市皆有，由醫院承辦：確診協助、個案管理、家屬支持課程與照護技巧訓練。</div>
+            <div className="text-apple-gray-500 mt-0.5">各縣市都有，由醫院承辦：協助確診、個案管理、家屬課程與照護技巧訓練。</div>
           </div>
           <div className="bg-apple-gray-50 rounded-lg p-3">
             <div className="font-semibold text-apple-gray-900">緊急狀況 110 / 119</div>
@@ -192,7 +192,7 @@ export default function DementiaGuide() {
           </div>
           <div className="bg-apple-gray-50 rounded-lg p-3">
             <div className="font-semibold text-apple-gray-900">家庭照顧者關懷專線 0800-507-272</div>
-            <div className="text-apple-gray-500 mt-0.5">照顧者自己的情緒與壓力支持，先照顧好自己才能照顧家人。</div>
+            <div className="text-apple-gray-500 mt-0.5">你自己的情緒和壓力，也有人可以打去談。</div>
           </div>
           <div className="bg-apple-gray-50 rounded-lg p-3">
             <div className="font-semibold text-apple-gray-900">愛心手鍊與指紋建檔</div>

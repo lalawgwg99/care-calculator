@@ -33,7 +33,7 @@ export default function NotFound() {
           href="tel:1966"
           className="inline-flex items-center gap-2 text-[15px] text-apple-orange font-semibold hover:underline underline-offset-2"
         >
-          <Icon name="phone" size={17} className="inline-block align-[-3px] mr-1" />有問題？撥打長照專線 1966
+          <Icon name="phone" size={17} className="inline-block align-[-3px] mr-1" />有問題？打長照專線 1966
         </a>
       </div>
     </div>

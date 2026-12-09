@@ -68,7 +68,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "balanced-home",
     name: "居家均衡包",
     icon: "A",
-    description: "日常照顧為主，搭配少量專業支持",
+    description: "居家照顧為主，加少量復健",
     targetBudget: 18000,
     suggestedConsumables: 3500,
     quantities: {
@@ -83,7 +83,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "daycare-family",
     name: "日照減壓包",
     icon: "B",
-    description: "白天托顧降低家屬白天照顧壓力",
+    description: "白天送日照，家屬白天不用顧",
     targetBudget: 22000,
     suggestedConsumables: 3000,
     quantities: {
@@ -97,7 +97,7 @@ const SERVICE_PRESETS: ServicePreset[] = [
     id: "intensive-support",
     name: "高密度支援包",
     icon: "C",
-    description: "高頻居家照顧搭配復健與護理",
+    description: "居家照顧次數多，加護理、復健",
     targetBudget: 28000,
     suggestedConsumables: 5000,
     quantities: {
@@ -187,24 +187,22 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
   };
 
   return (
-    <div className="bg-white rounded-[14px] shadow-sm p-6 sm:p-8 mt-6 border border-apple-gray-200/60">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
+    <div>
+      <div className="mb-8">
+        <h2 className="text-[22px] font-semibold tracking-tight text-ink mb-1 flex items-center gap-2">
+          <Icon name="cart" size={24} /> 長照服務購物車
+        </h2>
+        <p className="text-[15px] text-ink2 mb-5">
+          選服務、調每月次數，即時算自付額。
+        </p>
         <div>
-          <h2 className="text-[20px] sm:text-[22px] font-semibold tracking-tight text-apple-gray-900 mb-1 flex items-center gap-2">
-            <Icon name="cart" size={24} /> 長照服務購物車
-          </h2>
-          <p className="text-[15px] text-apple-gray-500">
-            依照需求調配每月服務次數，即時查看自付額。
-          </p>
-        </div>
-        <div className="bg-apple-gray-50 px-4 py-2 rounded-[12px] text-right flex-shrink-0">
-          <div className="text-[13px] text-apple-gray-500 mb-0.5">每月自付（服務自付＋耗材）</div>
-          <div className="text-[17px] font-mono font-bold text-apple-red">
-            {formatMoney(finalOutOfPocket)}
+          <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+            <span className="text-[15px] text-ink">每月自付（服務自付＋耗材）</span>
+            <span className="text-[28px] font-bold text-outOfPocket tabular-nums">{formatMoney(finalOutOfPocket)}</span>
           </div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">
-            剩餘政府額度{" "}
-            <span className={`font-mono font-semibold ${totalSubsidyMonthly - coveredBySubsidy > 0 ? "text-apple-green" : "text-apple-red"}`}>
+          <div className="flex items-baseline justify-between gap-4 min-h-[48px]">
+            <span className="text-[15px] text-ink">剩餘政府額度</span>
+            <span className={`text-[18px] font-semibold tabular-nums ${totalSubsidyMonthly - coveredBySubsidy > 0 ? "text-subsidy" : "text-outOfPocket"}`}>
               {formatMoney(Math.max(0, totalSubsidyMonthly - coveredBySubsidy))}
             </span>
           </div>
@@ -212,46 +210,42 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* 額度使用進度條 */}
-      <div className="mb-6">
+      <div className="mb-8">
         <div className="flex items-center justify-between text-[13px] mb-1.5">
-          <span className="text-apple-gray-500">已使用額度 {subsidyUsagePercent}%</span>
-          <span className="text-apple-gray-500">
+          <span className="text-ink2">已使用額度 {subsidyUsagePercent}%</span>
+          <span className="text-ink2 tabular-nums">
             {formatMoney(totalServiceCost)} / {formatMoney(totalSubsidyMonthly)}
           </span>
         </div>
-        <div className="h-2 bg-apple-gray-100 rounded-full overflow-hidden">
+        <div className="h-[3px] bg-hairline overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-500 ${
-              subsidyUsagePercent > 100 ? "bg-apple-red" : subsidyUsagePercent > 80 ? "bg-amber-400" : "bg-apple-green"
+            className={`h-full transition-all duration-500 ${
+              subsidyUsagePercent > 100 ? "bg-outOfPocket" : subsidyUsagePercent > 80 ? "bg-brand" : "bg-subsidy"
             }`}
             style={{ width: `${Math.min(100, subsidyUsagePercent)}%` }}
           />
         </div>
         {subsidyUsagePercent > 100 && (
-          <p className="text-[12px] text-apple-red mt-1">
-            <Icon name="alert" size={13} className="inline-block mr-1 align-[-1px]" /> 已超出額度 {formatMoney(exceedingCost)}，超出部分需全額自付
+          <p className="text-[13px] text-outOfPocket mt-2">
+            <Icon name="alert" size={14} className="inline-block mr-1 align-[-2px]" /> 已超出額度 {formatMoney(exceedingCost)}，超出部分需全額自付
           </p>
         )}
       </div>
 
       {/* Budget Console */}
-      <div className="mb-6 bg-apple-gray-50/70 border border-apple-gray-200/70 rounded-[14px] p-4 sm:p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+      <div className="mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-2">
           <div>
-            <h3 className="text-[15px] font-bold text-apple-gray-900">預算控制台</h3>
-            <p className="text-[12px] text-apple-gray-500">先設定家庭可接受月支出，系統會即時提醒是否超標。</p>
+            <h3 className="text-[18px] font-bold text-ink">預算控制台</h3>
+            <p className="text-[13px] text-ink2">設定每月預算上限，超支直接顯示超多少。</p>
           </div>
-          <div className={`text-[13px] font-semibold px-3 py-1 rounded-lg ${
-            overBudgetAmount > 0
-              ? "bg-red-100 text-apple-red"
-              : "bg-emerald-100 text-emerald-700"
-          }`}>
+          <p className={`text-[15px] font-bold ${overBudgetAmount > 0 ? "text-outOfPocket" : "text-subsidy"}`}>
             {overBudgetAmount > 0
               ? `超支 ${formatMoney(overBudgetAmount)}`
               : `低於預算 ${formatMoney(targetMonthlyBudget - finalOutOfPocket)}`}
-          </div>
+          </p>
         </div>
-        <div className="flex items-center gap-4 mb-2">
+        <div className="flex items-center gap-4">
           <input
             type="range"
             aria-label="每月預算"
@@ -260,55 +254,60 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
             step={500}
             value={targetMonthlyBudget}
             onChange={(e) => setTargetMonthlyBudget(Number(e.target.value))}
-            className="flex-1 accent-apple-blue h-2 rounded-full"
+            className="flex-1 accent-[#d97722] h-11"
           />
-          <div className="w-28 text-right text-[16px] font-mono font-bold text-apple-blue">
+          <div className="w-28 text-right text-[18px] font-bold text-ink tabular-nums">
             {formatMoney(targetMonthlyBudget)}
           </div>
         </div>
       </div>
 
       {/* Recommended Presets */}
-      <div className="mb-7">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-[15px] font-bold text-apple-gray-900">建議服務組合</h3>
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-2">
+          <h3 className="text-[18px] font-bold text-ink">建議服務組合</h3>
           <button
             onClick={() => {
               setQuantities({});
               setActivePresetId(null);
             }}
-            className="text-[12px] font-semibold text-apple-gray-500 hover:text-apple-gray-700 transition-colors"
+            className="inline-flex items-center min-h-[44px] text-[14px] font-medium text-ink2 hover:text-ink transition-colors"
           >
             清空重選
           </button>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div>
           {SERVICE_PRESETS.map((preset) => {
             const presetServiceCost = Object.entries(preset.quantities).reduce((sum, [id, qty]) => {
               const item = ALL_SERVICES.find((s) => s.id === id);
               return sum + (item ? item.cost * qty : 0);
             }, 0);
             const presetOverQuota = presetServiceCost > totalSubsidyMonthly;
+            const isActive = activePresetId === preset.id;
             return (
             <button
               key={preset.id}
               onClick={() => applyPreset(preset)}
-              className={`rounded-[16px] border p-4 text-left transition-all ${
-                activePresetId === preset.id
-                  ? "border-apple-orange bg-orange-50 shadow-sm"
-                  : "border-apple-gray-200 bg-white hover:border-orange-200 hover:bg-orange-50/40"
-              }`}
+              aria-pressed={isActive}
+              className={`w-full flex items-start gap-3 min-h-[68px] py-3 border-b border-hairline text-left ${isActive ? "bg-blockwarm" : ""}`}
             >
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[12px] font-bold text-apple-gray-500">方案 {preset.icon}</span>
-                <span className="text-[11px] font-semibold text-apple-blue">服務費約 {formatMoney(presetServiceCost)}/月</span>
-              </div>
-              <div className="text-[14px] font-bold text-apple-gray-900 mb-1">{preset.name}</div>
-              <p className="text-[12px] text-apple-gray-500 leading-relaxed">{preset.description}</p>
-              <p className="text-[11px] text-apple-gray-400 mt-1.5">建議月預算上限 {formatMoney(preset.targetBudget)}（含耗材與自付）</p>
-              {presetOverQuota && (
-                <p className="text-[11px] text-apple-red mt-1">超過你的政府額度 {formatMoney(totalSubsidyMonthly)}，超出部分全額自付</p>
-              )}
+              <span
+                className={`shrink-0 mt-1 w-6 h-6 rounded-full border-2 flex items-center justify-center ${isActive ? "border-brand" : "border-fieldborder"}`}
+                aria-hidden="true"
+              >
+                {isActive && <span className="w-3 h-3 rounded-full bg-brand" />}
+              </span>
+              <span className="flex-1 min-w-0">
+                <span className={`block text-[16px] ${isActive ? "font-bold text-brand" : "font-semibold text-ink"}`}>
+                  方案 {preset.icon} · {preset.name}
+                </span>
+                <span className="block text-[13px] text-ink2 leading-relaxed">{preset.description}</span>
+                <span className="block text-[12px] text-ink3 mt-0.5">建議月預算上限 {formatMoney(preset.targetBudget)}（含耗材與自付）</span>
+                {presetOverQuota && (
+                  <span className="block text-[12px] text-outOfPocket mt-0.5">超出政府額度 {formatMoney(totalSubsidyMonthly)}，超額全額自付</span>
+                )}
+              </span>
+              <span className="shrink-0 text-[14px] font-semibold text-ink tabular-nums">約 {formatMoney(presetServiceCost)}/月</span>
             </button>
             );
           })}
@@ -316,7 +315,7 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* Service Categories */}
-      <div className="space-y-4 mb-8">
+      <div className="mb-8">
         {SERVICE_CATEGORIES.map((category, catIdx) => {
           const isExpanded = expandedCategory === catIdx;
           const categoryItemCount = category.items.reduce(
@@ -324,42 +323,41 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
             0
           );
           return (
-            <div key={catIdx} className="rounded-[14px] border border-apple-gray-200/60 overflow-hidden">
+            <div key={catIdx} className="border-t border-hairline">
               <button
                 onClick={() => setExpandedCategory(isExpanded ? -1 : catIdx)}
-                className="w-full flex items-center justify-between p-4 bg-apple-gray-50/50 hover:bg-apple-gray-50 transition-colors"
+                aria-expanded={isExpanded}
+                className="w-full flex items-center justify-between min-h-[56px]"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-apple-gray-700"><Icon name={category.icon} size={20} /></span>
-                  <span className="text-[15px] font-bold text-apple-gray-900">{category.label}</span>
+                <span className="flex items-center gap-2">
+                  <span className="text-ink2"><Icon name={category.icon} size={20} /></span>
+                  <span className="text-[17px] font-bold text-ink">{category.label}</span>
                   {categoryItemCount > 0 && (
-                    <span className="text-[12px] font-bold bg-apple-blue/10 text-apple-blue px-2 py-0.5 rounded-md">
-                      {categoryItemCount} 次
-                    </span>
+                    <span className="text-[13px] font-bold text-brand">{categoryItemCount} 次</span>
                   )}
-                </div>
-                <span className={`text-apple-gray-400 text-[16px] transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`}>
+                </span>
+                <span className={`text-ink3 text-[18px] transition-transform duration-300 ${isExpanded ? "rotate-180" : ""}`} aria-hidden="true">
                   ▾
                 </span>
               </button>
 
-              <div className={`overflow-hidden transition-all duration-300 ${isExpanded ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
-                <div className="p-3 space-y-2">
+              <div className={`overflow-hidden transition-all duration-300 ${isExpanded ? "max-h-[1200px] opacity-100" : "max-h-0 opacity-0"}`}>
+                <div>
                   {category.items.map((service) => (
-                    <div key={service.id} className="flex items-center justify-between p-3 rounded-[14px] bg-white border border-apple-gray-100 hover:border-apple-gray-200 transition-colors">
-                      <div className="flex-1 pr-3">
-                        <div className="flex items-center gap-2 mb-0.5">
-                          <span className="text-[11px] font-mono bg-apple-gray-200 text-apple-gray-600 px-1.5 py-0.5 rounded">{service.code}</span>
-                          <span className="text-[14px] sm:text-[15px] font-semibold text-apple-gray-900 leading-tight">{service.name}</span>
+                    <div key={service.id} className="flex items-center justify-between gap-3 min-h-[64px] py-2 border-b border-hairline">
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[15px] font-semibold text-ink leading-snug">
+                          <span className="text-[12px] font-mono text-ink3 mr-2">{service.code}</span>
+                          {service.name}
                         </div>
-                        <div className="text-[13px] text-apple-gray-500 font-mono">{formatMoney(service.cost)} / 次</div>
+                        <div className="text-[13px] text-ink2 tabular-nums">{formatMoney(service.cost)} / 次</div>
                       </div>
-                      <div className="flex items-center gap-2 bg-apple-gray-50 rounded-full px-2 py-1 border border-apple-gray-200/60">
-                        <button onClick={() => updateQuantity(service.id, -1)} disabled={!quantities[service.id]}
-                          className="w-7 h-7 rounded-full flex items-center justify-center text-[18px] text-apple-blue disabled:text-apple-gray-300 transition-colors">−</button>
-                        <div className="w-5 text-center text-[16px] font-semibold text-apple-gray-900 font-mono">{quantities[service.id] || 0}</div>
-                        <button onClick={() => updateQuantity(service.id, 1)}
-                          className="w-7 h-7 rounded-full flex items-center justify-center text-[18px] text-apple-blue transition-colors">+</button>
+                      <div className="flex items-center shrink-0">
+                        <button onClick={() => updateQuantity(service.id, -1)} disabled={!quantities[service.id]} aria-label={`減少 ${service.name}`}
+                          className="w-11 h-11 flex items-center justify-center text-[22px] text-brand disabled:text-ink3 transition-colors">−</button>
+                        <div className="w-7 text-center text-[17px] font-semibold text-ink tabular-nums">{quantities[service.id] || 0}</div>
+                        <button onClick={() => updateQuantity(service.id, 1)} aria-label={`增加 ${service.name}`}
+                          className="w-11 h-11 flex items-center justify-center text-[22px] text-brand transition-colors">+</button>
                       </div>
                     </div>
                   ))}
@@ -371,15 +369,15 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
       </div>
 
       {/* ====== Daily Consumables Slider ====== */}
-      <div className="bg-amber-50/60 rounded-[14px] p-5 sm:p-6 border border-orange-100/50 mb-8">
+      <div className="bg-blockamber -mx-4 px-4 py-7 mb-8">
         <div className="flex items-center gap-3 mb-1">
-          <span className="text-amber-700"><Icon name="bottle" size={24} /></span>
-          <h4 className="text-[16px] font-bold text-apple-gray-900">日常耗材估算</h4>
+          <span className="text-brand"><Icon name="bottle" size={24} /></span>
+          <h4 className="text-[18px] font-bold text-ink">日常耗材估算</h4>
         </div>
-        <p className="text-[13px] text-amber-800/60 mb-4">
-          尿布、護墊、管灌牛奶、傷口敷料等耗材費用<strong>不在政府補助範圍內</strong>，需全額自費。
+        <p className="text-[14px] text-ink2 mb-4">
+          尿布、護墊、管灌牛奶、傷口敷料等耗材費用<strong className="text-ink">不在政府補助範圍內</strong>，需全額自費。
         </p>
-        <div className="flex items-center gap-4 mb-3">
+        <div className="flex items-center gap-4">
           <input
             type="range"
             aria-label="每月耗材費用"
@@ -388,36 +386,36 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
             step={500}
             value={consumablesMonthly}
             onChange={(e) => setConsumablesMonthly(Number(e.target.value))}
-            className="flex-1 accent-apple-orange h-2 rounded-full"
+            className="flex-1 accent-[#d97722] h-11"
           />
-          <div className="w-24 text-right text-[16px] font-mono font-bold text-apple-orange">
+          <div className="w-24 text-right text-[18px] font-bold text-brand tabular-nums">
             {formatMoney(consumablesMonthly)}
           </div>
         </div>
-        <div className="flex justify-between text-[12px] text-apple-gray-400">
+        <div className="flex justify-between text-[12px] text-ink3">
           <span>$0（無需要）</span>
           <span>$8,000（重度需求）</span>
         </div>
-        <p className="text-[12px] text-amber-800/50 mt-3"><Icon name="bulb" size={13} className="inline-block mr-1 align-[-1px]" /> 一般家庭耗材費約 $3,000～$6,000/月</p>
+        <p className="text-[13px] text-ink2 mt-3"><Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px]" /> 一般家庭耗材費約 $3,000～$6,000/月</p>
       </div>
 
       {/* Summary */}
-      <div className="border-t border-apple-gray-100 pt-6">
+      <div>
         {overBudgetAmount > 0 && topReductionSuggestions.length > 0 && (
-          <div className="mb-5 bg-red-50/70 border border-red-100 rounded-[16px] p-4">
-            <h4 className="text-[14px] font-bold text-apple-red mb-2">超支調整建議</h4>
-            <div className="space-y-2">
+          <div className="mb-8">
+            <h4 className="text-[16px] font-bold text-outOfPocket mb-2">超支調整建議</h4>
+            <div>
               {topReductionSuggestions.map((item) => (
-                <div key={item.id} className="flex items-center justify-between gap-3">
+                <div key={item.id} className="flex items-center justify-between gap-3 min-h-[56px] border-b border-hairline">
                   <div>
-                    <div className="text-[13px] font-semibold text-apple-gray-800">{item.name}</div>
-                    <div className="text-[12px] text-apple-gray-500">
+                    <div className="text-[14px] font-semibold text-ink">{item.name}</div>
+                    <div className="text-[12px] text-ink2">
                       減少 1 次可少 {formatMoney(item.cost)}（目前 {item.quantity} 次）
                     </div>
                   </div>
                   <button
                     onClick={() => updateQuantity(item.id, -1)}
-                    className="px-3 py-1.5 rounded-md text-[12px] font-semibold text-white bg-apple-red hover:opacity-90 transition-opacity"
+                    className="shrink-0 inline-flex items-center min-h-[44px] px-3 text-[14px] font-semibold text-outOfPocket hover:underline underline-offset-4"
                   >
                     減 1 次
                   </button>
@@ -427,32 +425,32 @@ export default function ServiceCart({ totalSubsidyMonthly, baseCopayRate, onCart
           </div>
         )}
 
-        <div className="space-y-3 mb-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[15px] text-apple-gray-500">
-              長照服務自付（{selectedCount} 項，自付 {Math.round(baseCopayRate * 100)}%）
+        <div>
+          <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+            <span className="text-[15px] text-ink2">
+              長照服務自付（共 {selectedCount} 次，自付 {Math.round(baseCopayRate * 100)}%）
             </span>
-            <span className="text-[16px] font-mono text-apple-gray-900">{formatMoney(requiredCopayForCovered)}</span>
+            <span className="text-[16px] text-ink tabular-nums">{formatMoney(requiredCopayForCovered)}</span>
           </div>
           {exceedingCost > 0 && (
-            <div className="flex items-center justify-between">
-              <span className="text-[15px] text-apple-red">超出額度（全額自費）</span>
-              <span className="text-[16px] font-mono text-apple-red">{formatMoney(exceedingCost)}</span>
+            <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+              <span className="text-[15px] text-outOfPocket">超出額度（全額自費）</span>
+              <span className="text-[16px] text-outOfPocket tabular-nums">{formatMoney(exceedingCost)}</span>
             </div>
           )}
-          <div className="flex items-center justify-between">
-            <span className="text-[15px] text-apple-gray-500">日常耗材（全額自費）</span>
-            <span className="text-[16px] font-mono text-apple-gray-900">{formatMoney(consumablesMonthly)}</span>
+          <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+            <span className="text-[15px] text-ink2">日常耗材（全額自費）</span>
+            <span className="text-[16px] text-ink tabular-nums">{formatMoney(consumablesMonthly)}</span>
           </div>
         </div>
-        <div className="flex items-center justify-between pt-4 border-t border-apple-gray-100">
-          <span className="text-[18px] font-semibold text-apple-gray-900">每月實際自掏腰包</span>
-          <span className="text-[28px] font-mono font-bold text-apple-red tracking-tight">
+        <div className="flex items-baseline justify-between gap-4 pt-4">
+          <span className="text-[17px] font-semibold text-ink">每月實際自掏腰包</span>
+          <span className="text-[32px] font-bold text-outOfPocket tabular-nums">
             {formatMoney(finalOutOfPocket)}
           </span>
         </div>
-        <p className="text-[12px] text-apple-gray-400 text-right mt-2">
-          (僅為模擬估算，實際費用依各縣市服務單位核定)
+        <p className="text-[12px] text-ink3 mt-2">
+          僅供估算，實際費用依各縣市服務單位核定。
         </p>
       </div>
     </div>

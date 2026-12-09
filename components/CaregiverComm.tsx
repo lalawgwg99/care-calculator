@@ -33,23 +33,23 @@ const TEMPLATES: Template[] = [
     template: (v) => `【交班訊息】${v.date || ""}
 照顧者：${v.caregiver || "___"}
 
-📋 今日狀況
+【今日狀況】
 ${v.condition || "（請填寫）"}
 
-💊 用藥情況
+【用藥情況】
 ${v.meds || "（請填寫）"}
 
-⚠️ 注意事項
+【注意事項】
 ${v.issues || "（請填寫）"}
 
-➡️ 後續安排
+【後續安排】
 ${v.nextAction || "（請填寫）"}`,
   },
   {
     id: "meeting",
     icon: "users" as IconName,
     title: "家庭會議議程",
-    subtitle: "整合家人共同討論照顧計畫",
+    subtitle: "約家人一起談照顧計畫",
     color: "text-green-700",
     bgColor: "bg-green-50 border-green-100",
     fields: [
@@ -78,7 +78,7 @@ ${v.topic3 || "（請填寫）"}
 本次需決定事項：
 ${v.decision || "（請填寫）"}
 
-請各位盡量出席，讓我們一起做出最好的決定。`,
+請大家盡量出席，一起把事情定下來。`,
   },
   {
     id: "emergency",
@@ -95,7 +95,7 @@ ${v.decision || "（請填寫）"}
       { id: "stable", label: "目前情況", placeholder: "例：意識清楚，醫生說可能是右股骨骨折，正在安排住院" },
       { id: "needed", label: "需要的協助", placeholder: "例：希望哥哥盡快趕來，還需要有人通知其他親戚" },
     ],
-    template: (v) => `🚨【緊急通知】
+    template: (v) => `【緊急通知】
 通知人：${v.sender || "___"}｜時間：${v.time || "___"}
 
 發生狀況：
@@ -109,7 +109,7 @@ ${v.stable || "（請填寫）"}
 需要協助：
 ${v.needed || "（請填寫）"}
 
-如需進一步聯繫，請盡速回覆。`,
+有事請馬上回覆。`,
   },
 ];
 
@@ -146,7 +146,7 @@ export default function CaregiverComm() {
           <Icon name="chat" size={28} />
           <div>
             <h2 className="text-[18px] font-bold text-apple-gray-900">家庭溝通模板</h2>
-            <p className="text-[13px] text-green-800/60 mt-0.5">快速產生照顧溝通訊息，減少溝通摩擦</p>
+            <p className="text-[13px] text-green-800/60 mt-0.5">選一種，填一填就產生可傳的訊息</p>
           </div>
         </div>
       </div>
@@ -218,7 +218,7 @@ export default function CaregiverComm() {
                   : "bg-green-500 hover:bg-green-600 text-white shadow-sm"
               }`}
             >
-              {copied === selectedTemplate ? "✓ 已複製到剪貼板" : <span className="inline-flex items-center gap-1.5"><Icon name="clipboard" size={14} />複製訊息</span>}
+              {copied === selectedTemplate ? <span className="inline-flex items-center gap-1.5"><Icon name="check" size={14} />已複製到剪貼板</span> : <span className="inline-flex items-center gap-1.5"><Icon name="clipboard" size={14} />複製訊息</span>}
             </button>
           </div>
         )}

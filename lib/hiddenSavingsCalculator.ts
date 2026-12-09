@@ -12,7 +12,7 @@
 import {
   ASSISTIVE_DEVICE_GROUPS,
   NATIONAL_PENSION_2026,
-  TAX_POLICY_2025_INCOME,
+  TAX_POLICY_2026_INCOME,
 } from "@/lib/policyData";
 
 // ====== 型別定義 ======
@@ -98,10 +98,10 @@ const DISABILITY_LABOR_DISCOUNT: Record<DisabilityLevel, number> = {
 const NATIONAL_PENSION_MONTHLY = NATIONAL_PENSION_2026.generalMonthlyCopay;
 
 /** 稅務扣除額（2025 年度報稅，2026 年 5 月申報適用） */
-const TAX_DEPENDENT_EXEMPTION_UNDER70 = TAX_POLICY_2025_INCOME.dependentExemptionUnder70;
-const TAX_DEPENDENT_EXEMPTION_OVER70 = TAX_POLICY_2025_INCOME.dependentExemptionOver70;
-const TAX_DISABILITY_DEDUCTION = TAX_POLICY_2025_INCOME.disabilityDeduction;
-const TAX_LONG_TERM_CARE_DEDUCTION = TAX_POLICY_2025_INCOME.longTermCareDeduction;
+const TAX_DEPENDENT_EXEMPTION_UNDER70 = TAX_POLICY_2026_INCOME.dependentExemptionUnder70;
+const TAX_DEPENDENT_EXEMPTION_OVER70 = TAX_POLICY_2026_INCOME.dependentExemptionOver70;
+const TAX_DISABILITY_DEDUCTION = TAX_POLICY_2026_INCOME.disabilityDeduction;
+const TAX_LONG_TERM_CARE_DEDUCTION = TAX_POLICY_2026_INCOME.longTermCareDeduction;
 
 // 牌照稅免徵另涉及車主、駕照、同戶與每戶一車等條件，不以排氣量單獨判定。
 const VEHICLE_LICENSE_TAX_YEARLY = 0;

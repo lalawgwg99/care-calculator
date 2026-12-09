@@ -5,7 +5,10 @@
  * 避免法規更新後出現同站不同答案。
  */
 
-export const POLICY_VERSION = "2026-10-31";
+export const POLICY_VERSION = "2026-12-09";
+// 長照 3.0 三階段上路：2025-09-01 外看家庭放寬日照/家托、BD03 擴大調費、CB01/GA09 調整；
+// 2026-01-01 擴大對象（全年齡失智失能、PAC）；2026-07-01 智慧科技輔具租賃第二組生效。
+// 下列日期為輔具第二組生效日，非長照 3.0 單一生效日。
 export const POLICY_EFFECTIVE_DATE = "2026-07-01";
 
 export const POLICY_SOURCES = {
@@ -27,10 +30,10 @@ export const TRANSPORT_REGIONS: Record<
   { label: string; monthlyQuota: number; description: string; copayGeneral: number; copayMidLow: number }
 > = {
   // 部分負擔比率：《長期照顧服務申請及給付辦法》附表五（第一區 30%/10%、第二區 27%/9%、第三區 25%/8%、第四區 21%/7%）
-  region1: { label: "第一區", monthlyQuota: 1680, description: "依居住地鄉鎮分區", copayGeneral: 0.30, copayMidLow: 0.10 },
-  region2: { label: "第二區", monthlyQuota: 1840, description: "依居住地鄉鎮分區", copayGeneral: 0.27, copayMidLow: 0.09 },
-  region3: { label: "第三區", monthlyQuota: 2000, description: "依居住地鄉鎮分區", copayGeneral: 0.25, copayMidLow: 0.08 },
-  region4: { label: "第四區", monthlyQuota: 2400, description: "原鄉、離島等指定地區", copayGeneral: 0.21, copayMidLow: 0.07 },
+  region1: { label: "第一區", monthlyQuota: 1680, description: "第三類自付 30%・第二類 10%・第一類 0%", copayGeneral: 0.30, copayMidLow: 0.10 },
+  region2: { label: "第二區", monthlyQuota: 1840, description: "第三類自付 27%・第二類 9%・第一類 0%", copayGeneral: 0.27, copayMidLow: 0.09 },
+  region3: { label: "第三區", monthlyQuota: 2000, description: "第三類自付 25%・第二類 8%・第一類 0%", copayGeneral: 0.25, copayMidLow: 0.08 },
+  region4: { label: "第四區", monthlyQuota: 2400, description: "原鄉、離島等指定地區・第三類自付 21%・第二類 7%・第一類 0%", copayGeneral: 0.21, copayMidLow: 0.07 },
 };
 
 export const ASSISTIVE_DEVICE_GROUPS: Record<
@@ -67,16 +70,19 @@ export const RESPITE_YEARLY_QUOTAS = {
   highNeed: 48510,
 } as const;
 
+// 交通接送部分負擔依居住地分區（見 TRANSPORT_REGIONS），無單一全國比率，故不在此列。
 export const CO_PAY_RATES = {
-  general: { care: 0.16, transport: 0.21, device: 0.3 },
-  midLow: { care: 0.05, transport: 0.07, device: 0.1 },
-  low: { care: 0, transport: 0, device: 0 },
+  general: { care: 0.16, device: 0.3 },
+  midLow: { care: 0.05, device: 0.1 },
+  low: { care: 0, device: 0 },
 } as const;
 
-export const TAX_POLICY_2025_INCOME = {
-  dependentExemptionUnder70: 97000,
-  dependentExemptionOver70: 145500,
-  disabilityDeduction: 218000,
+// 115 年度（2026 年所得，2027 年 5 月申報）：財政部 114-11-27 台財稅字第 11404664070 號公告。
+// 70 歲加碼限本人、配偶及受扶養直系尊親屬；受扶養未成年子女免稅額同為 151,500。
+export const TAX_POLICY_2026_INCOME = {
+  dependentExemptionUnder70: 101000,
+  dependentExemptionOver70: 151500,
+  disabilityDeduction: 227000,
   longTermCareDeduction: 180000,
 } as const;
 

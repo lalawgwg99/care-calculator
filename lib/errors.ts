@@ -18,37 +18,37 @@ export const ErrorMessages = {
   INVALID_CMS_LEVEL: {
     code: 'INVALID_CMS_LEVEL',
     message: 'CMS level must be between 1 and 8',
-    userMessage: '請選擇有效的失能等級（第 1-8 級）',
+    userMessage: '先選失能等級（CMS 1–8 級）。不確定等級，先用站上的自我評估。',
   },
   INVALID_INCOME_STATUS: {
     code: 'INVALID_INCOME_STATUS',
     message: 'Invalid income status',
-    userMessage: '請選擇有效的收入身份（一般戶、中低收入戶或低收入戶）',
+    userMessage: '先選長照身分別：第三類（一般戶）、第二類（中低老人津貼／身障生活補助）或第一類（列冊低收、中低收）。',
   },
   INVALID_CARE_TYPE: {
     code: 'INVALID_CARE_TYPE',
     message: 'Invalid care type',
-    userMessage: '請選擇有效的照顧方式',
+    userMessage: '先選一種照顧方式：居家照顧、日間照顧、外籍看護或住宿機構。',
   },
   CALCULATION_FAILED: {
     code: 'CALCULATION_FAILED',
     message: 'Calculation failed',
-    userMessage: '計算過程發生錯誤，請稍後再試或聯絡客服',
+    userMessage: '試算沒跑完。重新整理頁面再試一次；還是不行，先打 1966 問照管中心。',
   },
   SUBSIDY_RULE_NOT_FOUND: {
     code: 'SUBSIDY_RULE_NOT_FOUND',
     message: 'Subsidy rule not found for CMS level',
-    userMessage: '找不到對應的補助規則，請確認失能等級是否正確',
+    userMessage: '這個等級查不到補助規則。回上一步，確認失能等級選對了沒。',
   },
   NETWORK_ERROR: {
     code: 'NETWORK_ERROR',
     message: 'Network request failed',
-    userMessage: '網路連線發生問題，請檢查你的網路連線',
+    userMessage: '網路連不上。檢查連線後再試一次。',
   },
   UNKNOWN_ERROR: {
     code: 'UNKNOWN_ERROR',
     message: 'An unknown error occurred',
-    userMessage: '發生未知錯誤，請重新整理頁面或聯絡客服',
+    userMessage: '出了點問題。重新整理頁面再試一次。',
   },
 } as const;
 
@@ -102,10 +102,11 @@ export function getUserErrorMessage(error: unknown): string {
   if (isKnownError(error)) {
     return error.userMessage;
   }
-  
+
+  // 原始錯誤訊息（常是英文）只進 log，不直接顯示給使用者
   if (error instanceof Error) {
-    return error.message;
+    console.error('[unhandled]', error);
   }
-  
+
   return ErrorMessages.UNKNOWN_ERROR.userMessage;
 }

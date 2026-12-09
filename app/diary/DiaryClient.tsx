@@ -124,7 +124,7 @@ export default function DiaryClient() {
     setSumError(null);
   }, [weekKey]);
 
-  const filledDays = days.filter(hasData);
+  const filledDays = days.filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey);
   const isEmptyWeek = filledDays.length === 0;
 
   const handleSummary = async () => {
@@ -133,7 +133,7 @@ export default function DiaryClient() {
     setSumError(null);
     try {
       const payloadDays = days
-        .filter(hasData)
+        .filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey)
         .map((d) => ({
           appetite: d.appetite < 0 ? 1 : d.appetite,
           mood: d.mood < 0 ? 1 : d.mood,
@@ -183,24 +183,24 @@ export default function DiaryClient() {
   );
 
   return (
-    <main className="min-h-screen bg-apple-gray-50 pt-6 sm:pt-12 pb-24 px-4">
+    <main className="min-h-screen bg-apple-gray-50 pt-5 sm:pt-10 pb-16 px-4">
       <div className="max-w-lg mx-auto">
         <a
           href="/tools"
-          className="inline-flex items-center gap-2 text-[14px] text-apple-gray-500 hover:text-apple-gray-900 mb-6"
+          className="inline-flex items-center gap-2 text-[14px] text-apple-gray-500 hover:text-apple-gray-900 mb-5"
         >
           ← 回到實用工具
         </a>
 
         {/* Header */}
         <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-5">
-          <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-8 text-center">
-            <div className="mb-4 flex justify-center text-amber-600"><Icon name="note" size={52} /></div>
+          <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-6 sm:p-8 text-center">
+            <div className="mb-3 flex justify-center text-amber-600"><Icon name="note" size={52} /></div>
             <h1 className="text-[28px] font-bold text-apple-gray-900 mb-3">照顧日記</h1>
             <p className="text-[15px] text-apple-gray-600 leading-relaxed">
-              每天花 1 分鐘，記下長輩的食慾、精神和狀況。
+              每天睡前點一下：今天食慾、精神好不好，有沒有跌倒。
               <br />
-              變化看得見，照顧更安心。
+              記一週，變化就看得出來，回診時也能講給醫生聽。
             </p>
           </div>
         </div>
@@ -209,12 +209,12 @@ export default function DiaryClient() {
         <div className="flex items-start gap-2.5 bg-white rounded-[14px] border border-apple-gray-200/60 px-4 py-3.5 mb-5">
           <span className="shrink-0 text-apple-gray-500"><Icon name="lock" size={18} /></span>
           <p className="text-[13px] text-apple-gray-500 leading-relaxed">
-            這些記錄只存在你的手機或瀏覽器裡，不會上傳到網路。換手機或清掉瀏覽器資料的話，記錄就不會跟著過去。
+            記錄存在你的手機或瀏覽器裡。換手機或清掉瀏覽器資料，記錄不會跟著過去；只有你按下「AI 本週摘要」時，本週內容才會傳送處理。
           </p>
         </div>
 
         {/* Week navigation */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-5">
           <button
             type="button"
             onClick={() => setWeekOffset((o) => o - 1)}
@@ -241,17 +241,16 @@ export default function DiaryClient() {
         </div>
 
         {!ready ? (
-          <div className="bg-white rounded-[14px] border border-apple-gray-200/60 p-8 text-center">
+          <div className="bg-white rounded-[14px] border border-apple-gray-200/60 p-6 sm:p-8 text-center">
             <p className="text-[15px] text-apple-gray-500">載入中…</p>
           </div>
         ) : isEmptyWeek ? (
           /* Empty state */
-          <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 p-8 text-center mb-5">
-            <div className="mb-4 flex justify-center text-green-600"><Icon name="sprout" size={48} /></div>
+          <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 p-6 sm:p-8 text-center mb-5">
+            <div className="mb-3 flex justify-center text-green-600"><Icon name="sprout" size={48} /></div>
             <h2 className="text-[19px] font-bold text-apple-gray-900 mb-2">還沒開始記錄，沒關係</h2>
             <p className="text-[15px] text-apple-gray-500 leading-relaxed">
-              從今天開始就好。每天睡前花 1 分鐘，點一下長輩今天的食慾和精神，
-              週末回頭看，就能發現以前沒注意到的變化。
+從今天開始就好。
             </p>
           </div>
         ) : null}
@@ -261,10 +260,32 @@ export default function DiaryClient() {
           weekDates.map((date, i) => {
             const d = days[i];
             const isToday = dateKey(date) === todayKey;
+            const isFuture = dateKey(date) > todayKey;
+            if (isFuture) {
+              return (
+                <section
+                  key={dateKey(date)}
+                  className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 mb-5 opacity-60"
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <h2 className="text-[18px] font-bold text-apple-gray-900">
+                      {shortDate(date)}{" "}
+                      <span className="text-[14px] font-medium text-apple-gray-500">
+                        {WEEKDAY_NAMES[i]}
+                      </span>
+                    </h2>
+                    <span className="text-[12px] font-semibold text-apple-gray-500 bg-apple-gray-100 rounded-full px-2.5 py-1">
+                      未到
+                    </span>
+                  </div>
+                  <p className="text-[14px] text-apple-gray-500">這天還沒到，到了再記就好。</p>
+                </section>
+              );
+            }
             return (
               <section
                 key={dateKey(date)}
-                className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 mb-4"
+                className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 mb-5"
               >
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-[18px] font-bold text-apple-gray-900">
@@ -353,7 +374,7 @@ export default function DiaryClient() {
               {summarizing ? "AI 整理中…" : "AI 本週摘要"}
             </button>
             <p className="mt-2 text-center text-[12px] text-apple-gray-400">
-              摘要由外部 AI 服務產生，按下即表示同意將本週日記內容傳送處理。
+              按下後，本週日記內容會傳送給外部 AI 服務產生摘要。
             </p>
 
             {sumError && (
@@ -370,7 +391,7 @@ export default function DiaryClient() {
             )}
 
             {summary && !summarizing && (
-              <div className="mt-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-[14px] border border-orange-200/60 p-6">
+              <div className="mt-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-[14px] border border-orange-200/60 p-5 sm:p-6">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-apple-orange"><Icon name="note" size={20} /></span>
                   <h2 className="text-[16px] font-bold text-apple-gray-900">本週摘要</h2>
@@ -379,14 +400,14 @@ export default function DiaryClient() {
                   {summary}
                 </p>
                 <p className="mt-4 pt-4 border-t border-orange-200/60 text-[12px] text-apple-gray-500 leading-relaxed">
-                  AI 摘要僅供參考，不是醫療建議；有疑慮請諮詢醫生。
+                  AI 摘要供參考，不是醫療建議；有疑慮請問醫生。
                 </p>
               </div>
             )}
 
             {!summary && !sumError && !summarizing && (
               <p className="mt-3 text-center text-[13px] text-apple-gray-400 leading-relaxed">
-                AI 會把這週的記錄整理成幾句話，有異常變化會提醒你回診時跟醫生提。
+                AI 會把這週記錄整理成幾句話；有異常變化，會提醒你回診時跟醫生提。
               </p>
             )}
           </div>

@@ -36,7 +36,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "10 分鐘",
         steps: ["坐在穩固的椅子上", "雙手扶椅背或扶手", "慢慢站起來，數到 3", "停頓 2 秒，再慢慢坐下", "重複 5~10 次"],
-        benefit: "增強大腿肌力，改善平衡感，降低跌倒風險",
+        benefit: "練大腿力量，站起來比較穩",
         emoji: "chair",
       },
       {
@@ -45,7 +45,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "15 分鐘",
         steps: ["在家中走廊或客廳來回行走", "保持抬頭挺胸", "如需要可使用助行器", "每天早晚各走一次"],
-        benefit: "維持步行能力，促進血液循環，提振精神",
+        benefit: "維持走路能力，活動後精神比較好",
         emoji: "footprints",
       },
       {
@@ -54,7 +54,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "10 分鐘",
         steps: ["坐正，雙腳平放地面", "緩慢地將頭向左轉，停留 5 秒", "再向右轉，停留 5 秒", "聳肩再放鬆，重複 5 次", "手臂向前伸展，交替進行"],
-        benefit: "緩解頸部緊繃，改善上肢循環，減少肌肉僵硬",
+        benefit: "放鬆肩頸，脖子比較不緊",
         emoji: "refresh",
       },
       {
@@ -63,7 +63,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "5 分鐘",
         steps: ["站在穩固家具旁（如流理台、牆壁）", "單手輕扶支撐物", "慢慢抬起一腳，離地約 5 公分", "維持 10~30 秒，再換腳", "若感覺不穩立刻放腳"],
-        benefit: "顯著改善平衡能力，是預防跌倒最有效的訓練之一",
+        benefit: "練站穩，減少跌倒機會",
         emoji: "balance",
       },
       {
@@ -72,7 +72,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "10 分鐘",
         steps: ["站在穩固的椅子旁", "緩慢地抬起左膝（膝蓋約至腰高）", "放下，再抬起右膝", "保持節奏，做 20~30 步", "配合呼吸，不要憋氣"],
-        benefit: "鍛鍊腿部肌力與協調，改善心肺功能",
+        benefit: "練腿部協調，走路比較穩",
         emoji: "footprints",
       },
       {
@@ -81,7 +81,7 @@ const CATEGORIES: Category[] = [
         difficulty: 3,
         duration: "15 分鐘",
         steps: ["坐在椅子上，深呼吸 3 次", "雙手高舉過頭，伸展 10 秒", "前彎嘗試碰膝蓋，保持 10 秒", "雙腳踝畫圓轉動各 10 次", "最後深呼吸放鬆"],
-        benefit: "提升關節活動度，緩解整體肌肉緊繃",
+        benefit: "活動關節，身體比較不僵",
         emoji: "meditation",
       },
     ],
@@ -99,7 +99,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "10 分鐘",
         steps: ["準備 5~10 張物品圖卡（或用手機圖片）", "讓長輩看牌 30 秒後翻面", "請他說出記得的圖片", "逐漸增加圖片數量"],
-        benefit: "訓練短期記憶力，也是失智症早期評估的好方法",
+        benefit: "練記性，也能順便觀察記憶變化；記性明顯變差請就醫評估",
         emoji: "square",
       },
       {
@@ -108,7 +108,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "15 分鐘",
         steps: ["準備簡單的 4×4 數字填格或找字遊戲", "鼓勵長輩獨自完成", "若卡住給予提示，不急著給答案", "完成後給予稱讚"],
-        benefit: "鍛鍊邏輯思維與注意力，保持大腦活躍",
+        benefit: "練注意力，找規律",
         emoji: "calculator",
       },
       {
@@ -117,7 +117,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "20 分鐘",
         steps: ["請長輩描述一件過去的美好回憶", "家人可以提問引導細節", "例如：「那時候吃了什麼？」", "可以拿出老照片輔助"],
-        benefit: "刺激長期記憶，增強語言表達，強化家庭連結",
+        benefit: "聊往事，練表達，也讓家人更了解他",
         emoji: "book",
       },
       {
@@ -125,8 +125,8 @@ const CATEGORIES: Category[] = [
         name: "圖形描繪練習",
         difficulty: 2,
         duration: "15 分鐘",
-        steps: ["準備一張簡單圖案（如房子、花朵）", "請長輩照著描繪或畫出來", "不要批評，鼓勵過程", "完成後可以用色鉛筆上色"],
-        benefit: "訓練手眼協調與空間認知，預防認知退化",
+        steps: ["準備一張簡單圖案（如房子、花朵）", "請長輩照著描繪或畫出來", "不要批評，鼓勵他完成", "完成後可以用色鉛筆上色"],
+        benefit: "練手眼協調，照著圖案慢慢完成",
         emoji: "pen",
       },
       {
@@ -135,7 +135,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "20 分鐘",
         steps: ["請長輩協助洗菜、剝蒜或折青菜", "說明每個步驟，一起完成", "讓長輩在能力範圍內主導", "用餐時提到「這是你幫忙做的」"],
-        benefit: "維持日常生活技能，增加成就感，刺激多種感官",
+        benefit: "做熟悉的家事，維持日常能力",
         emoji: "utensils",
       },
       {
@@ -144,7 +144,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "20 分鐘",
         steps: ["播放長輩年輕時喜愛的歌曲", "鼓勵他跟著哼唱", "問問歌曲背後的記憶與故事", "可以一起輕輕打拍子"],
-        benefit: "音樂能觸發深層記憶，改善情緒，減少焦慮",
+        benefit: "聽老歌、聊往事，常能讓長輩放鬆下來",
         emoji: "music",
       },
     ],
@@ -162,7 +162,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "20 分鐘",
         steps: ["幫助長輩使用平板或手機視訊", "事先聯絡對方安排好時間", "陪在旁邊協助操作", "聊聊近況、看看孫子們"],
-        benefit: "維持社交連結，減少孤獨感，是心理健康的重要支柱",
+        benefit: "跟親友講講話，心情比較不會悶",
         emoji: "video",
       },
       {
@@ -171,7 +171,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "30 分鐘",
         steps: ["與家人或照顧者一起玩簡單桌遊", "選擇長輩熟悉的遊戲（如麻將、撲克牌）", "降低規則難度，重在參與", "保持輕鬆愉快的氣氛"],
-        benefit: "刺激認知功能，帶來樂趣，增進家人互動",
+        benefit: "玩熟悉的遊戲，陪家人互動",
         emoji: "dice",
       },
       {
@@ -180,7 +180,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "2 小時",
         steps: ["查詢附近長照中心、社區關懷站活動", "陪同長輩前往", "鼓勵與其他長輩互動", "活動結束後聊聊感受"],
-        benefit: "擴大社交圈，建立支持網絡，增加生活樂趣",
+        benefit: "出門認識人，固定參加比較不孤單",
         emoji: "users",
       },
       {
@@ -189,7 +189,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "20 分鐘",
         steps: ["準備信紙、信封和筆", "請長輩寫信給遠方家人或老朋友", "若書寫困難，可口述由家人代寫", "一起準備寄出"],
-        benefit: "表達情感，維持與親友的聯繫，提升自我價值感",
+        benefit: "寫給親友，保持聯絡",
         emoji: "mail",
       },
     ],
@@ -207,7 +207,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "15 分鐘",
         steps: ["準備好所有用品放在伸手可及處", "讓長輩自己完成力所能及的部分", "只在需要時給予協助", "稱讚每一個完成的步驟"],
-        benefit: "維持自主能力，建立自我尊嚴，延緩依賴",
+        benefit: "能自己做的部分，讓他自己做",
         emoji: "droplet",
       },
       {
@@ -216,7 +216,7 @@ const CATEGORIES: Category[] = [
         difficulty: 2,
         duration: "20 分鐘",
         steps: ["選擇安全簡單的食物（如沙拉、泡茶）", "讓長輩主導，家人在旁守護", "使用防燙、防滑的輔具", "一起享用成果"],
-        benefit: "維持生活技能，產生成就感，刺激感官",
+        benefit: "做簡單食物，維持下廚能力",
         emoji: "flame",
       },
       {
@@ -225,7 +225,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "10 分鐘",
         steps: ["準備一盆容易照顧的植物（如多肉植物）", "讓長輩負責澆水、施肥", "一起觀察植物生長變化", "幫植物命名，建立情感連結"],
-        benefit: "培養責任感，接觸自然有療癒效果，維持規律作息",
+        benefit: "固定澆水照顧，作息比較規律",
         emoji: "sprout",
       },
       {
@@ -234,7 +234,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "10 分鐘",
         steps: ["準備簡單的筆記本", "每天記錄一件今日發生的事", "也可以畫圖代替文字", "定期回頭翻閱，回味美好時光"],
-        benefit: "整理思緒，記錄美好片刻，有助認知功能與情緒健康",
+        benefit: "寫下今天的事，回頭看得到變化",
         emoji: "note",
       },
       {
@@ -243,7 +243,7 @@ const CATEGORIES: Category[] = [
         difficulty: 1,
         duration: "20 分鐘",
         steps: ["讓長輩整理自己的抽屜或書架", "不要替他做決定，讓他選擇", "可以趁機聊聊物品背後的故事", "讚美整齊的成果"],
-        benefit: "增加自主感，刺激認知，讓長輩覺得仍有掌控能力",
+        benefit: "自己決定怎麼整理，比較有掌控感",
         emoji: "doc",
       },
     ],
@@ -285,8 +285,7 @@ export default function ReablementCards() {
           <div className="flex items-center gap-3">
             <Icon name="star" size={28} />
             <div>
-              <h2 className="text-[18px] font-bold text-apple-gray-900">微光復能任務卡</h2>
-              <p className="text-[13px] text-amber-800/60 mt-0.5">每週復能活動，點亮生活光芒</p>
+              <h2 className="text-[18px] font-bold text-apple-gray-900">本週任務</h2>
             </div>
           </div>
           <div className="text-right">
@@ -370,20 +369,20 @@ export default function ReablementCards() {
                     )}
 
                     {isDone && (
-                      <div className="text-[13px] text-emerald-600 font-medium">✓ 本週已完成！太棒了</div>
+                      <div className="text-[13px] text-emerald-600 font-medium">本週已完成</div>
                     )}
                   </div>
                 </div>
 
                 <button
                   onClick={() => toggleTask(task.id)}
-                  className={`shrink-0 w-8 h-8 rounded-full border-2 flex items-center justify-center transition-all ${
+                  className={`shrink-0 w-11 h-11 rounded-full border-2 flex items-center justify-center transition-all ${
                     isDone
                       ? "bg-emerald-500 border-emerald-500 text-white"
                       : `border-current ${category.color} hover:bg-white/50`
                   }`}
                 >
-                  {isDone ? "✓" : ""}
+                  {isDone ? <Icon name="check" size={16} /> : ""}
                 </button>
               </div>
             </div>
@@ -392,7 +391,7 @@ export default function ReablementCards() {
       </div>
 
       <div className="px-4 pb-4 text-center text-[12px] text-apple-gray-400">
-        進度每週重置，今天就開始吧！
+        進度每週重置。
       </div>
     </div>
   );

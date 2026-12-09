@@ -77,10 +77,10 @@ export default function DischargeChecklist() {
               onChange={(e) => e.target.value && setDischargeDate(e.target.value)}
               className="mt-1 w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
             />
-            <span className="block mt-1 text-[12px] text-apple-gray-400">還沒確定日期也沒關係，先用預估日期排時程，確定後再改</span>
+            <span className="block mt-1 text-[12px] text-apple-gray-400">日期未定先填預估值，確定後再改</span>
           </label>
           <label className="block">
-            <span className="text-[13px] text-apple-gray-600">長輩稱呼（選填，只顯示在你的清單上）</span>
+            <span className="text-[13px] text-apple-gray-600">長輩稱呼（選填）</span>
             <input
               type="text"
               value={elderName}
@@ -93,12 +93,12 @@ export default function DischargeChecklist() {
         </div>
         {!discharge && (
           <p className="mt-4 rounded-[10px] bg-red-50 border border-red-200 px-3 py-2 text-[13px] text-red-800 leading-relaxed">
-            出院日期無效（年份須為 100–9999 年），請重新選擇日期；下方待辦時程暫不顯示。
+            出院日期無效（年份須為 100–9999 年），請重選。下方待辦暫不顯示。
           </p>
         )}
         {discharge && pastDischarge && (
           <p className="mt-4 rounded-[10px] bg-amber-50 border border-amber-200 px-3 py-2 text-[13px] text-amber-900 leading-relaxed">
-            提醒：預計出院日 {formatDateZh(discharge)} 已過去，以下待辦時程僅供回顧；若日期有誤請重新選擇。
+            預計出院日 {formatDateZh(discharge)} 已過去，待辦僅供回顧。日期有誤請重選。
           </p>
         )}
         {discharge && (
@@ -171,7 +171,7 @@ export default function DischargeChecklist() {
       {/* 應備文件 */}
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 print:shadow-none">
         <h2 className="font-bold text-[16px] text-apple-gray-900 mb-1">應備文件清單</h2>
-        <p className="text-[13px] text-apple-gray-500 mb-4">評估與申請時都要用到，先備好才不會在出院前一天手忙腳亂。</p>
+        <p className="text-[13px] text-apple-gray-500 mb-4">評估與申請都會用到，先備齊。</p>
         <ul className="space-y-2.5">
           {DISCHARGE_DOCS.map((doc) => {
             const done = docsChecked.has(doc.label);
@@ -209,7 +209,7 @@ export default function DischargeChecklist() {
         <div className="flex-1">
           <div className="font-bold text-[16px] text-apple-gray-900">把這份清單變成一份報告書</div>
           <p className="text-[13px] text-apple-gray-600 mt-1 leading-relaxed">
-            待辦時程、成本對照、應備文件整理成一頁，可免費列印成 PDF 帶去醫院或照管中心。完全免費，不需註冊、不需兌換碼。
+            待辦時程、成本對照、應備文件整理成一頁，可列印成 PDF 帶去醫院或照管中心。
           </p>
         </div>
         <Link

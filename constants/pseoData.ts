@@ -33,7 +33,7 @@ export const CMS_LEVELS_STR = CMS_LEVELS.map(String);
 
 // CMS等级详情
 export const CMS_LEVEL_INFO: Record<CMSLevel, { name: string; description: string; subsidy: number; hasTransport: boolean; respite: number }> = {
-  1: { name: '輕度失能', description: '日常生活活動能力輕微受限', subsidy: CMS_CARE_QUOTAS[1], hasTransport: false, respite: getRespiteYearlyQuota(1) },
+  1: { name: '未失能', description: '身體或心智未失能，不納入長照給付範圍（給付辦法第 7 條、附表二）', subsidy: CMS_CARE_QUOTAS[1], hasTransport: false, respite: getRespiteYearlyQuota(1) },
   2: { name: '輕度失能', description: '日常生活活動能力輕微受限', subsidy: CMS_CARE_QUOTAS[2], hasTransport: true, respite: getRespiteYearlyQuota(2) },
   3: { name: '中度失能', description: '日常生活活動能力中度受限', subsidy: CMS_CARE_QUOTAS[3], hasTransport: true, respite: getRespiteYearlyQuota(3) },
   4: { name: '中度失能', description: '日常生活活動能力中度受限', subsidy: CMS_CARE_QUOTAS[4], hasTransport: true, respite: getRespiteYearlyQuota(4) },
@@ -61,7 +61,7 @@ export type IncomeType = typeof INCOME_TYPES[number];
 
 // 收入身份詳情
 export const INCOME_TYPE_INFO: Record<IncomeType, { name: string; copayRate: number }> = {
-  'general': { name: '一般戶', copayRate: CO_PAY_RATES.general.care },
-  'mid-low': { name: '中低收入戶', copayRate: CO_PAY_RATES.midLow.care },
-  'low': { name: '低收入戶', copayRate: CO_PAY_RATES.low.care },
+  'general': { name: '第三類（一般戶）', copayRate: CO_PAY_RATES.general.care },
+  'mid-low': { name: '第二類（中低老人津貼／身障生活補助）', copayRate: CO_PAY_RATES.midLow.care },
+  'low': { name: '第一類（列冊低收、中低收）', copayRate: CO_PAY_RATES.low.care },
 };

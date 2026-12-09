@@ -186,8 +186,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: '無效頁面' };
   }
 
-  const title = `${cityInfo.name}長照補助申請｜${cityInfo.name}長照中心電話、補助金額試算 | 長照3.0`;
-  const description = `${cityInfo.name}長期照顧服務補助申請攻略。提供${cityInfo.name}照顧管理中心電話(${cityInfo.ltcHotline})、申請資格、補助金額試算，一次了解${cityInfo.name}的長照四包錢補助。`;
+  const title = `${cityInfo.name}長照補助申請｜照管中心電話、1966 與各級補助 | 長照3.0`;
+  const description = `${cityInfo.name}長照怎麼申請：照管中心電話 ${cityInfo.ltcHotline}、地址、1966 專線，各 CMS 等級補助金額入口。補助額度全國一致，交通接送依鄉鎮分區。`;
   const pathname = `/${params.city}/長照補助`;
 
   return {
@@ -227,24 +227,24 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
   const sameRegionCities = TAIWAN_CITIES.filter(c => c.region === region && c.slug !== params.city);
 
   return (
-    <main className="min-h-screen bg-apple-gray-50 pb-20">
+    <main className="min-h-screen bg-apple-gray-50 pb-16">
       {/* Header with Geo-LD */}
-      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-14 pb-16 text-center border-b border-orange-100/50">
+      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-10 pb-10 text-center border-b border-orange-100/50">
         <div className="max-w-3xl mx-auto">
           <nav className="text-sm text-amber-700 mb-4">
             <Link href="/" className="hover:underline">首頁</Link>
             <span className="mx-2">/</span>
             <span>{cityInfo.name}長照</span>
           </nav>
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-6 border border-orange-100 text-[13px] font-semibold text-amber-800">
+          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
             <Icon name="pin" size={15} />{region}
           </div>
-          <h1 className="text-[32px] sm:text-[44px] font-bold tracking-tight text-apple-gray-900 mb-4 leading-tight">
+          <h1 className="text-[32px] sm:text-[44px] font-bold tracking-tight text-apple-gray-900 mb-3 leading-tight">
             {cityInfo.name}長照補助申請<br />
             <span className="text-apple-orange">照顧管理中心</span>
           </h1>
           <p className="text-[16px] text-amber-900/70 leading-relaxed">
-            {cityInfo.description}。照顧及喘息額度採中央標準；交通接送會依居住鄉鎮分區，地方服務與申請窗口也可能不同。
+            {cityInfo.name}長照怎麼申請、補助多少、電話打哪支，這頁整理好。
           </p>
         </div>
 
@@ -282,23 +282,23 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
       </section>
 
       {/* Contact Info */}
-      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 pt-12">
-        <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-8">
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-8 py-6 border-b border-orange-100/50">
+      <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 pt-8">
+        <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-5 sm:px-8 py-5 sm:py-6 border-b border-orange-100/50">
             <h2 className="text-[22px] font-bold text-apple-gray-900 flex items-center gap-2">
               <Icon name="phone" size={22} />{cityInfo.name}照顧管理中心
             </h2>
           </div>
-          <div className="p-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-blue-50 rounded-[14px] p-6 border border-blue-200">
+          <div className="p-5 sm:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+              <div className="bg-blue-50 rounded-[14px] p-5 sm:p-6 border border-blue-200">
                 <div className="text-[14px] text-blue-700 font-medium mb-2">長照專線（手機直撥）</div>
                 <a href="tel:1966" className="text-[28px] font-bold text-blue-900 hover:underline">
                   1966
                 </a>
                 <p className="text-[12px] text-blue-600 mt-2">或撥{cityInfo.name}照管中心 {cityInfo.ltcHotline}</p>
               </div>
-              <div className="bg-green-50 rounded-[14px] p-6 border border-green-200">
+              <div className="bg-green-50 rounded-[14px] p-5 sm:p-6 border border-green-200">
                 <div className="text-[14px] text-green-700 font-medium mb-2">服務地址</div>
                 <p className="text-[18px] font-bold text-green-900">
                   {cityInfo.address}
@@ -317,7 +317,7 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
         </div>
 
         {/* Nationwide Uniform Subsidy Notice */}
-        <div className="bg-amber-50 rounded-[14px] p-6 border border-amber-200 mb-8">
+        <div className="bg-amber-50 rounded-[14px] p-5 sm:p-6 border border-amber-200 mb-6">
           <div className="flex items-start gap-4">
             <span className="text-amber-700 shrink-0"><Icon name="info" size={32} /></span>
             <div>
@@ -325,24 +325,24 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
                 全台灣長照補助標準一致
               </h3>
               <p className="text-[14px] text-amber-800 leading-relaxed">
-                四包錢補助額度全國一致。交通接送須依{cityInfo.name}實際居住鄉鎮分區，不能直接套用其他縣市；差異主要在服務可近性與等待時間。
+                補助額度全國一致，不用比縣市。差別只在交通接送：依你住的鄉鎮分區算，別套用其他縣市的數字；各縣市服務量與等待時間也不同。
               </p>
             </div>
           </div>
         </div>
 
         {/* Quick Calculator */}
-        <h3 className="text-[22px] font-bold text-apple-gray-900 mb-6 text-center">
-          快速試算{cityInfo.name}補助金額
+        <h3 className="text-[22px] font-bold text-apple-gray-900 mb-4 text-center">
+          先看你家是幾級
         </h3>
-        <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-8">
-          <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-8 py-6 border-b border-orange-100/50">
+        <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
+          <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-5 sm:px-8 py-5 sm:py-6 border-b border-orange-100/50">
             <h4 className="text-[18px] font-bold text-apple-gray-900">
-              選擇失能等級開始試算
+              點等級看補助金額；不確定級別，用首頁試算估
             </h4>
           </div>
-          <div className="p-6">
-            <div className="grid grid-cols-4 gap-3 mb-6">
+          <div className="p-5 sm:p-6">
+            <div className="grid grid-cols-4 gap-3 mb-5">
               {CMS_LEVELS.map((level) => (
                 <Link
                   key={level}
@@ -363,7 +363,7 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
                 href="/"
                 className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-bold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
               >
-                <Icon name="calculator" size={20} />開始完整試算
+                <Icon name="calculator" size={20} />開始試算
               </Link>
             </div>
           </div>
@@ -371,8 +371,8 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
 
         {/* Related Cities */}
         {sameRegionCities.length > 0 && (
-          <div className="mb-8">
-            <h3 className="text-[18px] font-bold text-apple-gray-900 mb-4">同區域其他縣市</h3>
+          <div className="mb-6">
+            <h3 className="text-[18px] font-bold text-apple-gray-900 mb-3">同區域其他縣市</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {sameRegionCities.slice(0, 4).map((city) => (
                 <Link
@@ -390,12 +390,12 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
         )}
 
         {/* CTA */}
-        <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-8 border border-orange-100/60 text-center">
+        <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-6 sm:p-8 border border-orange-100/60 text-center">
           <h3 className="text-[20px] font-bold text-apple-gray-900 mb-3">
-            了解{cityInfo.name}長照服務資源
+            找{cityInfo.name}的機構與日照中心
           </h3>
-          <p className="text-[15px] text-amber-900/70 mb-5">
-            查詢{cityInfo.name}的長照機構、日照中心、居家服務單位
+          <p className="text-[15px] text-amber-900/70 mb-4">
+            衛福部長照專區可查各縣市服務單位名單
           </p>
           <a
             href={POLICY_SOURCES.longTermCare}
@@ -403,7 +403,7 @@ export default function CityLTCRevenuePage({ params }: PageProps) {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-apple-orange text-[16px] font-bold rounded-full shadow-lg hover:shadow-xl transition-shadow border border-orange-200"
           >
-            <Icon name="link" size={18} />衛福部長照專區
+            <Icon name="link" size={18} />去衛福部查名單
           </a>
         </div>
       </section>

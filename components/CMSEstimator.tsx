@@ -46,7 +46,7 @@ const QUESTIONS: Question[] = [
     id: "cognition",
     title: "4. 意識與情緒",
     options: [
-      { label: "意識清楚", description: "對答如流，沒有情緒失控", points: 0 },
+      { label: "意識清楚", description: "問答正常，情緒穩定", points: 0 },
       { label: "偶爾混亂", description: "有時會忘記事情，或輕微妄想", points: 3 },
       { label: "嚴重失智", description: "認不得家人、日夜顛倒或有攻擊行為", points: 5 },
     ],
@@ -94,47 +94,54 @@ export default function CMSEstimator({ onComplete, onCancel }: CMSEstimatorProps
   const currentQ = QUESTIONS[currentStep];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-apple-gray-900/40 backdrop-blur-sm">
-      <div className="w-full max-w-[500px] bg-white rounded-[14px] shadow-apple overflow-hidden pb-6">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="失能等級評估">
+      <div className="w-full max-w-[500px] bg-field rounded-[16px] overflow-hidden pb-6">
         {/* Header */}
-        <div className="flex items-center justify-between p-6 border-b border-apple-gray-50">
-          <div className="text-[15px] font-semibold text-apple-gray-400">
-            失能等級評估 ({currentStep + 1}/{QUESTIONS.length})
+        <div className="flex items-center justify-between px-6 pt-4 border-b border-hairline">
+          <div className="text-[14px] font-semibold text-ink2">
+            粗估失能等級（{currentStep + 1}/{QUESTIONS.length}）
           </div>
           <button
             onClick={onCancel}
-            className="w-8 h-8 flex items-center justify-center rounded-full bg-apple-gray-50 text-apple-gray-500 hover:bg-apple-gray-100 transition-colors"
+            className="w-11 h-11 flex items-center justify-center text-ink2 hover:text-ink transition-colors"
             aria-label="關閉"
           >
-            <Icon name="x" size={16} />
+            <Icon name="x" size={20} />
           </button>
+        </div>
+        <div className="h-[3px] bg-hairline">
+          <div className="h-full bg-brand transition-all duration-300" style={{ width: `${((currentStep + 1) / QUESTIONS.length) * 100}%` }} />
         </div>
 
         {/* Question Area */}
-        <div className="p-6 sm:p-8">
-          <h3 className="text-[24px] sm:text-[28px] font-bold text-apple-gray-900 mb-8 tracking-tight">
+        <div className="px-6 pt-6">
+          <h3 className="text-[26px] font-bold text-ink mb-4 tracking-tight">
             {currentQ.title}
           </h3>
 
-          <div className="space-y-3">
+          <div role="group" aria-label={currentQ.title}>
             {currentQ.options.map((option, idx) => (
               <button
                 key={idx}
                 onClick={() => handleSelect(option.points)}
                 disabled={answering}
-                className={`w-full text-left p-4 sm:p-5 rounded-[16px] border border-transparent transition-all duration-200 ${answering ? "bg-apple-gray-50 opacity-60" : "bg-apple-gray-50 hover:bg-apple-gray-100 hover:border-apple-gray-200"}`}
+                className={`w-full flex items-center gap-3 min-h-[64px] py-3 border-b border-hairline text-left transition-colors ${answering ? "opacity-50" : "active:bg-blockwarm"}`}
               >
-                <div className="text-[17px] font-semibold text-apple-gray-900 mb-1">
-                  {option.label}
-                </div>
-                {option.description && (
-                  <div className="text-[14px] text-apple-gray-500 leading-relaxed">
-                    {option.description}
-                  </div>
-                )}
+                <span className="flex-1 min-w-0">
+                  <span className="block text-[17px] font-semibold text-ink">
+                    {option.label}
+                  </span>
+                  {option.description && (
+                    <span className="block text-[13px] text-ink2 leading-relaxed">
+                      {option.description}
+                    </span>
+                  )}
+                </span>
+                <span className="shrink-0 w-6 h-6 rounded-full border-2 border-fieldborder" aria-hidden="true" />
               </button>
             ))}
           </div>
+          <p className="text-[12px] text-ink3 mt-4">實際等級以照管中心評估為準。</p>
         </div>
       </div>
     </div>

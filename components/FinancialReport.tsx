@@ -42,7 +42,9 @@ const FOREIGN_CAREGIVER_REAL_COSTS = [
   { label: "就業安定費（一般家庭看護工）", amount: FOREIGN_CAREGIVER_2026.employmentStabilityFee },
   { label: "健保費（2026 第一級雇主負擔估算）", amount: FOREIGN_CAREGIVER_2026.employerNhiEstimate },
   { label: "休假日工作加給估算（每月 4 日）", amount: 2668 },
-  { label: "仲介費月攤+機票費月攤", amount: 800 },
+  { label: "職災保險（雇主全額負擔）", amount: 56 },
+  { label: "意外險月攤（年費約 400）", amount: 33 },
+  { label: "仲介服務費月攤（法定上限每年 2,000）", amount: 167 },
 ];
 const FOREIGN_REAL_MONTHLY = FOREIGN_CAREGIVER_REAL_COSTS.reduce((s, i) => s + i.amount, 0);
 
@@ -119,143 +121,137 @@ export default function FinancialReport({
   );
   const burdenRatio = monthlyIncome > 0 ? adjustedPerPersonMonthly / monthlyIncome : 0;
   const burdenLevel = burdenRatio <= 0.2
-    ? { label: "負擔可控", style: "bg-emerald-100 text-emerald-700", note: "以目前設定，家庭分攤壓力在可控區間。" }
+    ? { label: "負擔可控", textClass: "text-subsidy", note: "照現在的設定分攤，壓力還算可控。" }
     : burdenRatio <= 0.35
-    ? { label: "負擔偏高", style: "bg-amber-100 text-amber-800", note: "建議調整服務組合，優先降低固定月支出。" }
-    : { label: "負擔高壓", style: "bg-red-100 text-apple-red", note: "建議重新配置方案或提高分攤人數，避免長期財務風險。" };
+    ? { label: "負擔偏高", textClass: "text-brand", note: "分攤偏高，先減少每月固定服務，壓低月支出。" }
+    : { label: "負擔高壓", textClass: "text-outOfPocket", note: "分攤太高。減少服務，或增加分攤人數，不要硬撐 5 年。" };
 
   const actionItems = [
-    "先用目前方案執行 1 個月，核對實際帳單與試算差異。",
+    "先照這個方案用 1 個月，再對照實際帳單，看差多少。",
     familyMembers > 1
-      ? `與家人確認每人每月分攤 ${formatMoney(Math.max(0, adjustedPerPersonMonthly))} 是否可行。`
-      : "建議增加家庭分攤者，降低單一照顧者長期壓力。",
+      ? `跟家人確認：每人每月出 ${formatMoney(Math.max(0, adjustedPerPersonMonthly))}，行不行。`
+      : "找家人一起分攤，不要一個人扛 5 年。",
     extraConditionMonthlyCost > 0
-      ? `已含疾病相關額外支出 ${formatMoney(extraConditionMonthlyCost)}/月，建議納入家庭固定預算。`
-      : "若後續出現新疾病照顧需求，請即時回來更新估算。",
+      ? `疾病額外支出 ${formatMoney(extraConditionMonthlyCost)}/月已算進去，列入每月固定預算。`
+      : "之後多了新的照顧需求，回來重新算。",
   ];
 
   return (
-    <div className="w-full max-w-2xl mx-auto space-y-6">
-      <div className="rounded-[14px] border border-emerald-200 bg-emerald-50/70 px-5 py-4 text-[13px] text-emerald-900">
-        <div className="font-bold mb-1">資料版本 {POLICY_VERSION}・可追溯官方來源</div>
+    <div className="w-full">
+      {/* 資料版本說明：純文字＋髮絲線 */}
+      <div className="text-[13px] text-ink2 border-b border-hairline pb-4 mb-7">
+        <div className="font-bold text-ink mb-1">資料版本 {POLICY_VERSION}・官方來源</div>
         <p className="leading-relaxed">
-          交通採 {TRANSPORT_REGIONS[transportRegion].label}（每月 {TRANSPORT_REGIONS[transportRegion].monthlyQuota.toLocaleString()} 元）；
-          輔具採 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].label}（3 年 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].threeYearQuota.toLocaleString()} 元）。
-          <a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold underline underline-offset-2">官方額度表</a>
+          交通用 {TRANSPORT_REGIONS[transportRegion].label}（每月 {TRANSPORT_REGIONS[transportRegion].monthlyQuota.toLocaleString()} 元）；
+          輔具用 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].label}（3 年 {ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].threeYearQuota.toLocaleString()} 元）。
+          <a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-brand underline underline-offset-2">官方額度表</a>
         </p>
       </div>
-      <div className="bg-gradient-to-br from-apple-gray-900 to-apple-gray-700 rounded-[14px] p-6 sm:p-7 text-white border border-apple-gray-600/40">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
-          <div>
-            <div className="text-[12px] tracking-wider uppercase text-white/70">結論先看</div>
-            <h2 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
-              {getCareTypeName(careType)} 財務決策摘要
-            </h2>
-          </div>
-          <div className={`px-3 py-1.5 rounded-md text-[12px] font-bold ${burdenLevel.style}`}>
-            {burdenLevel.label}
-          </div>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-          <div className="rounded-[14px] bg-white/10 p-4">
-            <div className="text-[12px] text-white/70 mb-1">家庭每月總支出</div>
-            <div className="text-[21px] font-mono font-bold">{formatMoney(adjustedMonthlyBurden)}</div>
-          </div>
-          <div className="rounded-[14px] bg-white/10 p-4">
-            <div className="text-[12px] text-white/70 mb-1">每人月分攤（含疾病）</div>
-            <div className="text-[21px] font-mono font-bold">{formatMoney(Math.max(0, adjustedPerPersonMonthly))}</div>
-          </div>
-          <div className="rounded-[14px] bg-white/10 p-4">
-            <div className="text-[12px] text-white/70 mb-1">5 年家庭總支出</div>
-            <div className="text-[21px] font-mono font-bold">{formatMoney(total5YearPaid + extraConditionMonthlyCost * months)}</div>
-          </div>
-        </div>
-        <p className="text-[13px] text-white/80 mb-3">{burdenLevel.note}</p>
-        <div className="space-y-1.5">
-          {actionItems.map((item) => (
-            <p key={item} className="text-[13px] text-white/85">
-              • {item}
-            </p>
-          ))}
-        </div>
-      </div>
 
-      <div className="text-center mb-4">
-        <h2 className="text-[28px] sm:text-[34px] font-bold tracking-tight text-apple-gray-900 mb-3">
+      {/* 結論摘要：整段色塊，焦點數字 44px */}
+      <section className="bg-blockcool -mx-4 px-4 py-7 mb-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-5">
+            <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink">
+              {getCareTypeName(careType)} 費用結論
+            </h2>
+            <span className={`text-[15px] font-bold ${burdenLevel.textClass}`}>
+              {burdenLevel.label}
+            </span>
+          </div>
+          <p className="text-[14px] text-ink2">家庭每月總支出</p>
+          <p className="text-[44px] leading-[1.1] font-bold text-ink tabular-nums mb-4">
+            {formatMoney(adjustedMonthlyBurden)}
+          </p>
+          <div>
+            <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+              <span className="text-[15px] text-ink">每人月分攤（含疾病）</span>
+              <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(Math.max(0, adjustedPerPersonMonthly))}</span>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 min-h-[48px]">
+              <span className="text-[15px] text-ink">5 年家庭總支出</span>
+              <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(total5YearPaid + extraConditionMonthlyCost * months)}</span>
+            </div>
+          </div>
+          <p className="text-[14px] text-ink2 mt-3 mb-3">{burdenLevel.note}</p>
+          <ul className="space-y-1.5">
+            {actionItems.map((item) => (
+              <li key={item} className="flex items-start text-[14px] text-ink leading-snug">
+                <span className="mr-2 text-brand shrink-0" aria-hidden="true">•</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <div className="mb-5">
+        <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">
           5 年財務總覽
         </h2>
-        <p className="text-[16px] sm:text-[18px] text-apple-gray-500">
-          以平均 5 年的照顧期計算，這是你家庭未來的財務總覽。
-        </p>
       </div>
 
-      {/* ====== MAIN REPORT CARD ====== */}
-      <div className="bg-white rounded-[14px] shadow-apple-warm overflow-hidden">
-        <div className="h-2 bg-gradient-to-r from-apple-orange via-apple-pink to-apple-purple w-full" />
-        <div className="p-4 sm:p-9">
-          <div className="flex items-center justify-between mb-5 pb-5 sm:mb-7 sm:pb-7 border-b border-apple-gray-200/60">
-            <div>
-              <div className="text-[13px] text-apple-gray-500 font-medium mb-1 uppercase tracking-wider">選擇方案</div>
-              <div className="text-[21px] font-bold text-apple-gray-900">{getCareTypeName(careType)}</div>
-            </div>
-            <div className="text-right">
-              <div className="text-[13px] text-apple-gray-500 font-medium mb-1 uppercase tracking-wider">計算區間</div>
-              <div className="text-[21px] font-bold text-apple-gray-900">5 年 (60期)</div>
-            </div>
+      {/* ====== MAIN REPORT ====== */}
+      <div className="mb-8">
+        <div className="flex items-baseline justify-between gap-4 pb-4 border-b border-hairline">
+          <div>
+            <div className="text-[12px] text-ink2 mb-0.5 tracking-[0.1em]">選擇方案</div>
+            <div className="text-[20px] font-bold text-ink">{getCareTypeName(careType)}</div>
           </div>
+          <div className="text-right">
+            <div className="text-[12px] text-ink2 mb-0.5 tracking-[0.1em]">計算區間</div>
+            <div className="text-[20px] font-bold text-ink">5 年（60 個月）</div>
+          </div>
+        </div>
 
-          <div className="space-y-4 mb-7">
-            <div className="flex items-center justify-between p-4 sm:p-5 rounded-[14px] bg-apple-red/5">
-              <div>
-                <div className="text-[16px] font-semibold text-apple-red mb-1">家庭 5 年總支出（你要付的）</div>
-                <div className="text-[13px] text-apple-gray-500">
-                  月自付 {formatMoney(totalMonthlyBurden)}
-                  {isForeignCaregiver && "（含外看真實成本）"}
-                  {shoppingCartTotal !== undefined && "（依你在購物車自訂的服務組合）"}
-                </div>
-              </div>
-              <div className="text-[24px] sm:text-[28px] font-mono font-bold text-apple-red">
-                {formatMoney(total5YearPaid)}
-              </div>
-            </div>
-            <div className="flex items-center justify-between p-4 sm:p-5 rounded-[14px] bg-apple-green/5">
-              <div>
-                <div className="text-[16px] font-semibold text-apple-green mb-1">政府 5 年總補助（政府幫你付的）</div>
-                <div className="text-[13px] text-apple-gray-500">包含照顧、接送、喘息額度；金額為補助額度上限，服務費用超出額度部分需全額自費</div>
-              </div>
-              <div className="text-[24px] sm:text-[28px] font-mono font-bold text-apple-green">
-                {formatMoney(total5YearGov)}
-              </div>
-            </div>
+        <div className="py-4 border-b border-hairline">
+          <div className="text-[16px] font-semibold text-outOfPocket mb-1">家庭 5 年總支出（你要付的）</div>
+          <div className="text-[13px] text-ink2 mb-2">
+            月自付 {formatMoney(totalMonthlyBurden)}
+            {isForeignCaregiver && "（含外看真實成本）"}
+            {shoppingCartTotal !== undefined && "（依你在購物車自訂的服務組合）"}
           </div>
+          <div className="text-[36px] font-bold text-outOfPocket tabular-nums">
+            {formatMoney(total5YearPaid)}
+          </div>
+        </div>
+        <div className="py-4 border-b border-hairline">
+          <div className="text-[16px] font-semibold text-subsidy mb-1">政府 5 年總補助（政府幫你付的）</div>
+          <div className="text-[13px] text-ink2 mb-2">這是補助上限，含照顧、接送、喘息；超出額度的服務費全額自付</div>
+          <div className="text-[36px] font-bold text-subsidy tabular-nums">
+            {formatMoney(total5YearGov)}
+          </div>
+        </div>
+      </div>
 
           {/* Foreign caregiver real cost breakdown */}
           {isForeignCaregiver && (
-            <div className="bg-blue-50/60 rounded-[14px] p-4 sm:p-5 mb-7">
+            <div className="mb-8">
               <button
                 onClick={() => setShowForeignBreakdown(!showForeignBreakdown)}
-                className="w-full flex items-center justify-between"
+                aria-expanded={showForeignBreakdown}
+                className="w-full flex items-center justify-between min-h-[56px] border-b border-hairline"
               >
-                <div className="flex items-center gap-2">
-                  <span className="text-blue-900"><Icon name="receipt" size={20} /></span>
-                  <span className="text-[15px] font-bold text-blue-900">外籍看護　真實月支出明細</span>
-                </div>
-                <span className={`text-blue-500 text-[18px] transition-transform duration-300 ${showForeignBreakdown ? "rotate-45" : ""}`}>+</span>
+                <span className="flex items-center gap-2 text-[17px] font-bold text-ink">
+                  <span className="text-brand"><Icon name="receipt" size={20} /></span>
+                  外籍看護　真實月支出明細
+                </span>
+                <span className={`text-ink3 text-[22px] transition-transform duration-300 ${showForeignBreakdown ? "rotate-45" : ""}`} aria-hidden="true">+</span>
               </button>
               {showForeignBreakdown && (
-                <div className="mt-4 space-y-2">
+                <div>
                   {FOREIGN_CAREGIVER_REAL_COSTS.map((item, i) => (
-                    <div key={i} className="flex items-center justify-between text-[14px]">
-                      <span className="text-blue-800">{item.label}</span>
-                      <span className="font-mono font-bold text-blue-900">{formatMoney(item.amount)}</span>
+                    <div key={i} className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                      <span className="text-[14px] text-ink">{item.label}</span>
+                      <span className="text-[15px] font-semibold text-ink tabular-nums">{formatMoney(item.amount)}</span>
                     </div>
                   ))}
-                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-blue-200/60 text-[16px] font-bold">
-                    <span className="text-blue-900">合計真實月支出</span>
-                    <span className="font-mono text-blue-700">{formatMoney(FOREIGN_REAL_MONTHLY)}</span>
+                  <div className="flex items-baseline justify-between gap-4 min-h-[52px]">
+                    <span className="text-[16px] font-bold text-ink">合計真實月支出</span>
+                    <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(FOREIGN_REAL_MONTHLY)}</span>
                   </div>
-                  <p className="text-[12px] text-blue-600/60 mt-1">
-                    * 契約月薪與休假安排因個案而異；本試算以新聘／續轉聘月薪 $20,000，加上官方費率與上述透明假設估算。<a href={POLICY_SOURCES.foreignCaregiverWage} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">查看勞動部說明</a>
+                  <p className="text-[12px] text-ink2 mt-1">
+                    * 契約月薪和休假安排每案不同。這裡用新聘／續轉聘月薪 $20,000，加官方費率和上表假設估算。<a href={POLICY_SOURCES.foreignCaregiverWage} target="_blank" rel="noopener noreferrer" className="text-brand underline underline-offset-2">查看勞動部說明</a>
                   </p>
                 </div>
               )}
@@ -264,100 +260,97 @@ export default function FinancialReport({
 
           {/* Institution real cost breakdown */}
           {isInstitution && (
-            <div className="space-y-4 mb-7">
-              <div className="bg-violet-50/60 rounded-[14px] p-4 sm:p-5">
-                <button
-                  onClick={() => setShowInstitutionBreakdown(!showInstitutionBreakdown)}
-                  className="w-full flex items-center justify-between"
-                >
-                  <div className="flex items-center gap-2">
-                    <span className="text-violet-900"><Icon name="hospital" size={20} /></span>
-                    <span className="text-[15px] font-bold text-violet-900">住宿式機構　每月費用明細</span>
+            <div className="mb-8">
+              <button
+                onClick={() => setShowInstitutionBreakdown(!showInstitutionBreakdown)}
+                aria-expanded={showInstitutionBreakdown}
+                className="w-full flex items-center justify-between min-h-[56px] border-b border-hairline"
+              >
+                <span className="flex items-center gap-2 text-[17px] font-bold text-ink">
+                  <span className="text-brand"><Icon name="hospital" size={20} /></span>
+                  住宿式機構　每月費用明細
+                </span>
+                <span className={`text-ink3 text-[22px] transition-transform duration-300 ${showInstitutionBreakdown ? "rotate-45" : ""}`} aria-hidden="true">+</span>
+              </button>
+              {showInstitutionBreakdown && (
+                <div>
+                  {INSTITUTION_REAL_COSTS.map((item, i) => (
+                    <div key={i} className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                      <span className="text-[14px] text-ink">{item.label}</span>
+                      <span className="text-[15px] font-semibold text-ink tabular-nums">{formatMoney(item.amount)}</span>
+                    </div>
+                  ))}
+                  <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                    <span className="text-[15px] font-bold text-ink">機構每月總費用</span>
+                    <span className="text-[17px] font-bold text-ink tabular-nums">{formatMoney(INSTITUTION_REAL_MONTHLY)}</span>
                   </div>
-                  <span className={`text-violet-500 text-[18px] transition-transform duration-300 ${showInstitutionBreakdown ? "rotate-45" : ""}`}>+</span>
-                </button>
-                {showInstitutionBreakdown && (
-                  <div className="mt-4 space-y-2">
-                    {INSTITUTION_REAL_COSTS.map((item, i) => (
-                      <div key={i} className="flex items-center justify-between text-[14px]">
-                        <span className="text-violet-800">{item.label}</span>
-                        <span className="font-mono font-bold text-violet-900">{formatMoney(item.amount)}</span>
-                      </div>
-                    ))}
-                    <div className="flex items-center justify-between pt-3 mt-3 border-t border-violet-200/60 text-[16px] font-bold">
-                      <span className="text-violet-900">機構每月總費用</span>
-                      <span className="font-mono text-violet-700">{formatMoney(INSTITUTION_REAL_MONTHLY)}</span>
-                    </div>
-                    <div className="flex items-center justify-between text-[14px] text-emerald-700 font-medium">
-                      <span>政府每月補助</span>
-                      <span className="font-mono">-{formatMoney(monthlyGovSubsidy)}</span>
-                    </div>
-                    <div className="flex items-center justify-between text-[16px] font-bold pt-2 border-t border-violet-200/40">
-                      <span className="text-apple-red">家庭每月實付</span>
-                      <span className="font-mono text-apple-red">{formatMoney(Math.max(0, INSTITUTION_REAL_MONTHLY - monthlyGovSubsidy))}</span>
-                    </div>
-                    <p className="text-[12px] text-violet-600/60 mt-1">
-                      * 各地機構收費不同，此為全國平均估算
-                    </p>
+                  <div className="flex items-baseline justify-between gap-4 min-h-[48px] border-b border-hairline">
+                    <span className="text-[14px] text-subsidy">政府每月補助</span>
+                    <span className="text-[15px] font-semibold text-subsidy tabular-nums">-{formatMoney(monthlyGovSubsidy)}</span>
                   </div>
-                )}
-              </div>
+                  <div className="flex items-baseline justify-between gap-4 min-h-[52px]">
+                    <span className="text-[16px] font-bold text-outOfPocket">家庭每月實付</span>
+                    <span className="text-[20px] font-bold text-outOfPocket tabular-nums">{formatMoney(Math.max(0, INSTITUTION_REAL_MONTHLY - monthlyGovSubsidy))}</span>
+                  </div>
+                  <p className="text-[12px] text-ink2 mt-1">
+                    * 各地機構收費不同，此為全國平均估算
+                  </p>
+                </div>
+              )}
 
-              {/* 住宿補助新制提醒（2026/9 起） */}
-              <div className="bg-amber-50/80 rounded-[14px] p-4 sm:p-5">
-                <div className="flex items-start gap-3">
-                  <span className="text-amber-700 flex-shrink-0 mt-0.5"><Icon name="calendar" size={22} /></span>
-                  <div>
-                    <h4 className="text-[15px] font-bold text-amber-900 mb-1.5">住宿補助新制提醒（2026/9 起）</h4>
-                    <p className="text-[13px] text-amber-800/80 leading-relaxed mb-2">
-                      住宿式機構補助改為<strong>按月認列：每月 $15,000，全年最高 $180,000</strong>。
-                      當月入住達該月日曆天數一半即認列 1 個月，不再需要全年累計 180 天。
-                    </p>
-                    <div className="bg-white/60 rounded-[12px] p-3">
-                      <p className="text-[12px] text-amber-700/70">
-                        <strong>撥款時程：</strong>一年撥款兩次——1–8 月份預計 11 月底前核撥，9–12 月份預計隔年 1 月底前核撥。
+              {/* 住宿補助新制提醒（2026/9 起）：色塊帶 */}
+              <section className="bg-blockamber -mx-4 px-4 py-7 mt-6">
+                <div className="max-w-3xl mx-auto">
+                  <div className="flex items-start gap-3">
+                    <span className="text-brand shrink-0 mt-0.5"><Icon name="calendar" size={22} /></span>
+                    <div>
+                      <h4 className="text-[17px] font-bold text-ink mb-1.5">住宿補助新制提醒（2026/9 起）</h4>
+                      <p className="text-[14px] text-ink2 leading-relaxed mb-2">
+                        住宿式機構補助改為<strong className="text-ink">按月認列：每月 $15,000，全年最高 $180,000</strong>。
+                        當月入住達該月日曆天數一半即認列 1 個月，不再需要全年累計 180 天。
+                      </p>
+                      <p className="text-[13px] text-ink2 leading-relaxed">
+                        <strong className="text-ink">撥款時程：</strong>按月認列、一年分兩期檢核撥付（上半年、下半年），實際入帳依各縣市審核進度；115 年度申請受理至 12 月 16 日。
                         追溯自 2026/1/1，2026/9/14 起開放申請。
                       </p>
                     </div>
                   </div>
                 </div>
-              </div>
+              </section>
             </div>
           )}
-        </div>
-      </div>
 
       {/* ====== DISEASE-SPECIFIC COSTS ====== */}
       {selectedConditions.length > 0 && (
-        <div className="bg-white rounded-[14px] p-5 sm:p-6 shadow-sm">
+        <section className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-apple-gray-700"><Icon name="stethoscope" size={26} /></span>
+            <span className="text-brand"><Icon name="stethoscope" size={26} /></span>
             <div>
-              <h4 className="text-[16px] font-bold text-apple-gray-900">疾病相關額外支出</h4>
-              <p className="text-[13px] text-apple-gray-500">
-                依你選擇的健康狀況，可能產生的額外費用
+              <h4 className="text-[18px] font-bold text-ink">疾病相關額外支出</h4>
+              <p className="text-[13px] text-ink2">
+                你選的疾病，每月可能多花的錢
               </p>
             </div>
           </div>
 
-          <div className="space-y-3">
+          <div>
             {selectedConditions.map((condId) => {
               const profile = CONDITION_PROFILES[condId];
               if (!profile || profile.additionalCosts.length === 0) return null;
               return (
-                <div key={condId} className="bg-apple-gray-50/80 rounded-[16px] p-4">
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="text-apple-gray-700"><Icon name={profile.icon} size={18} /></span>
-                    <span className="text-[14px] font-bold text-apple-gray-800">{profile.name}</span>
+                <div key={condId} className="py-4 border-t border-hairline">
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="text-ink2"><Icon name={profile.icon} size={18} /></span>
+                    <span className="text-[15px] font-bold text-ink">{profile.name}</span>
                   </div>
-                  <div className="space-y-1.5">
+                  <div>
                     {profile.additionalCosts.map((cost, i) => (
-                      <div key={i} className="flex items-center justify-between text-[13px]">
-                        <div>
-                          <span className="text-apple-gray-700">{cost.label}</span>
-                          <span className="text-apple-gray-400 ml-1.5 text-[11px]">{cost.note}</span>
-                        </div>
-                        <span className="font-mono font-semibold text-apple-gray-800 whitespace-nowrap ml-2">
+                      <div key={i} className="flex items-baseline justify-between gap-3 min-h-[44px] border-b border-hairline">
+                        <span className="text-[14px] text-ink">
+                          {cost.label}
+                          <span className="text-ink3 ml-1.5 text-[12px]">{cost.note}</span>
+                        </span>
+                        <span className="text-[14px] font-semibold text-ink tabular-nums whitespace-nowrap">
                           {formatMoney(cost.monthlyEstimate)}/月
                         </span>
                       </div>
@@ -369,49 +362,50 @@ export default function FinancialReport({
           </div>
 
           {getAdditionalMonthlyCost(selectedConditions) > 0 && (
-            <div className="mt-4 flex items-center justify-between p-4 rounded-[14px] bg-amber-50/60 border border-amber-200/30">
-              <span className="text-[14px] font-semibold text-amber-900">疾病額外月支出估算</span>
-              <span className="text-[20px] font-mono font-bold text-apple-orange">
+            <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-t border-hairline">
+              <span className="text-[15px] font-semibold text-ink">疾病額外月支出估算</span>
+              <span className="text-[22px] font-bold text-brand tabular-nums">
                 +{formatMoney(getAdditionalMonthlyCost(selectedConditions))}/月
               </span>
             </div>
           )}
 
-          <p className="text-[12px] text-apple-gray-400 mt-3">
-            * 以上為概估，實際費用因個案差異很大。此金額未計入前方的 5 年總支出中，僅供參考。
+          <p className="text-[12px] text-ink3 mt-3">
+            * 以上是概估，實際費用每案差很多。結論區已把這筆算進每月支出和 5 年總支出；上方「家庭 5 年總支出（你要付的）」未含這筆。
           </p>
-        </div>
+        </section>
       )}
 
       {/* ====== DISEASE COMMUNICATION TIPS ====== */}
       {selectedConditions.length > 0 && (
-        <div className="bg-gradient-to-br from-purple-50/50 to-indigo-50/30 rounded-[14px] p-5 sm:p-6">
+        <section className="mb-8">
           <div className="flex items-center gap-3 mb-4">
-            <span className="text-purple-700"><Icon name="chat" size={26} /></span>
-            <h4 className="text-[16px] font-bold text-apple-gray-900">跟長輩溝通的小提醒</h4>
+            <span className="text-brand"><Icon name="chat" size={26} /></span>
+            <h4 className="text-[18px] font-bold text-ink">跟長輩溝通的小提醒</h4>
           </div>
-          <div className="space-y-3">
+          <div>
             {selectedConditions.map((condId) => {
               const profile = CONDITION_PROFILES[condId];
               if (!profile || profile.communicationTips.length === 0) return null;
               return (
-                <div key={condId}>
+                <div key={condId} className="py-4 border-t border-hairline">
                   <div className="flex items-center gap-1.5 mb-2">
-                    <span className="text-purple-800"><Icon name={profile.icon} size={16} /></span>
-                    <span className="text-[13px] font-semibold text-purple-800">{profile.name}</span>
+                    <span className="text-ink2"><Icon name={profile.icon} size={16} /></span>
+                    <span className="text-[14px] font-semibold text-ink">{profile.name}</span>
                   </div>
-                  <div className="space-y-1.5 ml-5">
+                  <ul className="space-y-1.5">
                     {profile.communicationTips.map((tip, i) => (
-                      <p key={i} className="text-[13px] text-purple-700/80 leading-relaxed">
-                        <span className="text-purple-400 mr-1.5">•</span>{tip}
-                      </p>
+                      <li key={i} className="flex items-start text-[14px] text-ink2 leading-relaxed">
+                        <span className="text-brand mr-2 shrink-0" aria-hidden="true">•</span>
+                        <span>{tip}</span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
                 </div>
               );
             })}
           </div>
-        </div>
+        </section>
       )}
 
       {/* ====== CARE TIMELINE (照顧時間軸) ====== */}
@@ -425,70 +419,73 @@ export default function FinancialReport({
       )}
 
       {/* ====== ELDERLY ASSETS + FAMILY SPLIT ====== */}
-      <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-[14px] p-5 sm:p-8">
-        <div className="flex items-center gap-3 mb-5">
-          <span className="text-amber-700"><Icon name="users" size={28} /></span>
-          <div>
-            <h4 className="text-[18px] font-bold text-apple-gray-900">家庭財務規劃</h4>
-            <p className="text-[13px] text-amber-800/60">先用長輩的積蓄，不足再由子女平分。</p>
-          </div>
-        </div>
-
-        {/* Elderly assets input */}
-        <div className="bg-white/70 rounded-[14px] p-4 sm:p-5 mb-5">
-          <label className="block text-[14px] font-semibold text-apple-gray-700 mb-3">
-            <Icon name="coins" size={15} className="inline-block mr-1 align-[-2px]" /> 長輩可動用的積蓄／退休金／保險
-          </label>
-          <div className="flex items-center gap-3">
-            <span className="text-[16px] text-apple-gray-500 whitespace-nowrap">NT$</span>
-            <input
-              type="number"
-              value={elderlyAssets}
-              onChange={(e) => { const n = Number(e.target.value); setElderlyAssets(Number.isFinite(n) ? Math.max(0, n) : 0); }}
-              step={50000}
-              min={0}
-              className="flex-1 bg-apple-gray-50 border border-apple-gray-200/60 rounded-[12px] px-4 py-2.5 text-[17px] font-mono font-bold text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-apple-orange/30"
-              placeholder="0"
-            />
-          </div>
-          {elderlyAssets > 0 && (
-            <p className="text-[13px] text-amber-700 mt-3">
-              <Icon name="checkCircle" size={14} className="inline-block mr-1 align-[-2px] text-emerald-600" /> 長輩的積蓄可支撐 <strong>{monthsFromAssets} 個月</strong>的費用
-              {monthsFromAssets >= 60
-                ? "，5 年內子女無需分攤！"
-                : `，第 ${monthsFromAssets + 1} 個月後才需子女接手。`}
-            </p>
-          )}
-        </div>
-
-        {/* Siblings split */}
-        <div className="bg-white/70 rounded-[14px] p-4 sm:p-5">
-          <div className="flex items-center gap-4 mb-4">
-            <span className="text-[14px] font-semibold text-apple-gray-700 whitespace-nowrap">子女分攤人數</span>
-            <div className="flex items-center gap-3 bg-white rounded-full px-3 py-1.5 shadow-sm border border-apple-gray-200/60">
-              <button onClick={() => setFamilyMembers(Math.max(1, familyMembers - 1))} disabled={familyMembers <= 1}
-                className="w-11 h-11 rounded-full flex items-center justify-center text-[20px] text-apple-orange disabled:text-apple-gray-300">−</button>
-              <div className="w-8 text-center text-[20px] font-bold text-apple-gray-900 font-mono">{familyMembers}</div>
-              <button onClick={() => setFamilyMembers(familyMembers + 1)}
-                className="w-11 h-11 rounded-full flex items-center justify-center text-[20px] text-apple-orange">+</button>
+      <section className="bg-blockwarm -mx-4 px-4 py-7 mb-8">
+        <div className="max-w-3xl mx-auto">
+          <div className="flex items-center gap-3 mb-5">
+            <span className="text-brand"><Icon name="users" size={28} /></span>
+            <div>
+              <h4 className="text-[20px] font-bold text-ink">家庭財務規劃</h4>
+              <p className="text-[13px] text-ink2">先用長輩的積蓄，不足再由子女平分。</p>
             </div>
-            <span className="text-[14px] text-apple-gray-500">人</span>
           </div>
-          <div className="flex items-center justify-between">
-            <span className="text-[15px] text-apple-gray-700">每人每月只要</span>
-            <span className="text-[30px] font-mono font-bold text-apple-orange tracking-tight">
-              {formatMoney(perPersonMonthly)}
-            </span>
+
+          {/* Elderly assets input */}
+          <div className="mb-6">
+            <label className="block text-[15px] font-semibold text-ink mb-2" htmlFor="elderly-assets">
+              <Icon name="coins" size={15} className="inline-block mr-1 align-[-2px]" /> 長輩可動用的積蓄／退休金／保險
+            </label>
+            <div className="flex items-center gap-3">
+              <span className="text-[16px] text-ink2 whitespace-nowrap">NT$</span>
+              <input
+                id="elderly-assets"
+                type="number"
+                value={elderlyAssets}
+                onChange={(e) => { const n = Number(e.target.value); setElderlyAssets(Number.isFinite(n) ? Math.max(0, n) : 0); }}
+                step={50000}
+                min={0}
+                className="flex-1 min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[17px] font-bold text-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
+                placeholder="0"
+              />
+            </div>
+            {elderlyAssets > 0 && (
+              <p className="text-[14px] text-ink mt-3">
+                <Icon name="checkCircle" size={15} className="inline-block mr-1 align-[-2px] text-subsidy" /> 長輩的積蓄可支撐 <strong>{monthsFromAssets} 個月</strong>的費用
+                {monthsFromAssets >= 60
+                  ? "，5 年內子女無需分攤！"
+                  : `，第 ${monthsFromAssets + 1} 個月後才需子女接手。`}
+              </p>
+            )}
           </div>
-          {(familyMembers > 1 || elderlyAssets > 0) && (
-            <p className="text-[12px] text-apple-gray-500 mt-2 text-right">
-              子女 5 年共需負擔 {formatMoney(familyNet5Year)}
-              {elderlyAssets > 0 && `（長輩已支付 ${formatMoney(elderlyAssetsCover)}）`}
-              {familyMembers > 1 && ` ÷ ${familyMembers} 人`}
-            </p>
-          )}
+
+          {/* Siblings split */}
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="text-[15px] font-semibold text-ink whitespace-nowrap">子女分攤人數</span>
+              <div className="flex items-center">
+                <button onClick={() => setFamilyMembers(Math.max(1, familyMembers - 1))} disabled={familyMembers <= 1} aria-label="減少分攤人數"
+                  className="w-11 h-11 flex items-center justify-center text-[22px] text-brand disabled:text-ink3">−</button>
+                <div className="w-8 text-center text-[20px] font-bold text-ink tabular-nums">{familyMembers}</div>
+                <button onClick={() => setFamilyMembers(familyMembers + 1)} aria-label="增加分攤人數"
+                  className="w-11 h-11 flex items-center justify-center text-[22px] text-brand">+</button>
+              </div>
+              <span className="text-[14px] text-ink2">人</span>
+            </div>
+            <div className="flex items-baseline justify-between gap-4 min-h-[56px] border-t border-hairline pt-3">
+              <span className="text-[16px] text-ink">每人每月分攤（未含疾病額外支出）</span>
+              <span className="text-[36px] font-bold text-brand tabular-nums">
+                {formatMoney(perPersonMonthly)}
+              </span>
+            </div>
+            {(familyMembers > 1 || elderlyAssets > 0) && (
+              <p className="text-[12px] text-ink2 mt-2">
+                子女 5 年共需負擔 {formatMoney(familyNet5Year)}
+                {elderlyAssets > 0 && `（長輩已支付 ${formatMoney(elderlyAssetsCover)}）`}
+                {familyMembers > 1 && ` ÷ ${familyMembers} 人`}
+              </p>
+            )}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ====== HIDDEN SAVINGS PANEL (隱形省下的錢) ====== */}
       <HiddenSavingsPanel
@@ -507,130 +504,131 @@ export default function FinancialReport({
       <LegalNavigator elderlyAssets={elderlyAssets} />
 
       {/* ====== OPPORTUNITY COST WARNING ====== */}
-      <div className="bg-white rounded-[14px] overflow-hidden shadow-sm">
+      <section className="mb-8">
         <button
           onClick={() => setShowOpportunityCost(!showOpportunityCost)}
-          className="w-full flex items-center justify-between p-6"
+          aria-expanded={showOpportunityCost}
+          className="w-full flex items-center justify-between min-h-[64px] border-b border-hairline"
         >
-          <div className="flex items-center gap-3">
-            <span className="text-amber-600"><Icon name="alert" size={26} /></span>
-            <div className="text-left">
-              <h4 className="text-[16px] font-bold text-apple-gray-900">考慮辭職自己照顧？</h4>
-              <p className="text-[13px] text-apple-gray-500">先看看你可能沒算到的隱形代價</p>
-            </div>
-          </div>
-          <span className={`text-apple-gray-400 text-[20px] transition-transform duration-300 ${showOpportunityCost ? "rotate-45" : ""}`}>+</span>
+          <span className="flex items-center gap-3 text-left">
+            <span className="text-brand"><Icon name="alert" size={26} /></span>
+            <span>
+              <span className="block text-[17px] font-bold text-ink">考慮辭職自己照顧？</span>
+              <span className="block text-[13px] text-ink2">先看看你可能沒算到的隱形代價</span>
+            </span>
+          </span>
+          <span className={`text-ink3 text-[22px] transition-transform duration-300 ${showOpportunityCost ? "rotate-45" : ""}`} aria-hidden="true">+</span>
         </button>
 
-        <div className={`overflow-hidden transition-all duration-300 ${showOpportunityCost ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"}`}>
-          <div className="px-6 pb-6 space-y-4">
-            <div className="bg-apple-gray-50 rounded-[16px] p-4">
-              <label className="block text-[13px] font-semibold text-apple-gray-700 mb-2">你目前的月薪（辭職後的機會成本）</label>
+        <div className={`overflow-hidden transition-all duration-300 ${showOpportunityCost ? "max-h-[800px] opacity-100" : "max-h-0 opacity-0"}`}>
+          <div className="pt-5">
+            <div className="mb-5">
+              <label className="block text-[14px] font-semibold text-ink mb-2" htmlFor="monthly-income">你現在的月薪（辭職就少了這筆）</label>
               <div className="flex items-center gap-2">
-                <span className="text-apple-gray-500">NT$</span>
+                <span className="text-ink2">NT$</span>
                 <input
+                  id="monthly-income"
                   type="number"
                   value={monthlyIncome}
                   onChange={(e) => { const n = Number(e.target.value); setMonthlyIncome(Number.isFinite(n) ? Math.max(0, n) : 0); }}
                   step={5000}
                   min={0}
-                  className="flex-1 bg-white border border-apple-gray-200/60 rounded-[10px] px-3 py-2 text-[16px] font-mono font-bold text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-apple-orange/30"
+                  className="flex-1 min-h-[52px] bg-field border border-fieldborder rounded-[12px] px-4 text-[16px] font-bold text-ink tabular-nums focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
                 />
-                <span className="text-apple-gray-500">/月</span>
+                <span className="text-ink2">/月</span>
               </div>
             </div>
 
-            <div className="space-y-3">
-              <div className="flex items-center justify-between p-4 bg-red-50/60 rounded-[14px]">
-                <span className="text-[14px] text-apple-red font-medium">辭職 5 年薪水損失</span>
-                <span className="text-[18px] font-mono font-bold text-apple-red">{formatMoney(quitJobLoss5Year)}</span>
+            <div>
+              <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                <span className="text-[15px] text-outOfPocket font-medium">辭職 5 年薪水損失</span>
+                <span className="text-[20px] font-bold text-outOfPocket tabular-nums">{formatMoney(quitJobLoss5Year)}</span>
               </div>
-              <div className="flex items-center justify-between p-4 bg-apple-gray-50 rounded-[14px]">
-                <span className="text-[14px] text-apple-gray-700 font-medium">若善用長照服務，5 年總支出</span>
-                <span className="text-[18px] font-mono font-bold text-apple-gray-900">{formatMoney(total5YearPaid)}</span>
+              <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
+                <span className="text-[15px] text-ink font-medium">用長照服務，5 年總支出</span>
+                <span className="text-[20px] font-bold text-ink tabular-nums">{formatMoney(total5YearPaid)}</span>
               </div>
             </div>
 
             {savingFromNotQuitting > 0 && (
-              <div className="bg-green-50 rounded-[16px] p-4 sm:p-5">
-                <p className="text-[15px] font-bold text-green-800 mb-1">
-                  不辭職，繼續上班 + 善用長照 2.0，5 年可多留住
+              <div className="py-5">
+                <p className="text-[15px] font-bold text-ink mb-1">
+                  不辭職、繼續上班用長照 2.0，5 年多留
                 </p>
-                <p className="text-[32px] font-mono font-bold text-apple-green">{formatMoney(savingFromNotQuitting)}</p>
-                <p className="text-[13px] text-green-700/70 mt-2">
-                  （薪水損失 − 長照自付費用 = 你真正可以保住的財富）
+                <p className="text-[36px] font-bold text-subsidy tabular-nums">{formatMoney(savingFromNotQuitting)}</p>
+                <p className="text-[13px] text-ink2 mt-2">
+                  （辭職少賺的薪水 − 長照自付 ＝ 差額）
                 </p>
               </div>
             )}
 
-            <div className="bg-amber-50/60 rounded-[14px] p-4">
-              <p className="text-[13px] text-amber-800/70 leading-relaxed">
-                <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px]" /> <strong>另外別忘了：</strong>辭職會中斷勞保年資，影響你未來的老年年金，
-                以及不孝的標籤還沒算…善用政府長照資源，才是對全家最好的選擇。
-              </p>
-            </div>
+            <p className="text-[13px] text-ink2 leading-relaxed">
+              <Icon name="bulb" size={14} className="inline-block mr-1 align-[-2px] text-brand" /> <strong className="text-ink">還有一件事：</strong>辭職會中斷勞保年資，影響以後的老年年金。這筆還沒算進去。
+            </p>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* ====== NEXT STEPS ====== */}
-      <div id="next-steps" className="bg-gradient-to-br from-emerald-50 to-green-50 border border-emerald-100/60 rounded-[14px] p-6 sm:p-7 mb-4">
-        <h3 className="text-[17px] font-bold text-emerald-800 mb-4 flex items-center gap-2"><Icon name="checkCircle" size={20} /> 算完了，接下來怎麼做？</h3>
-        <div className="space-y-3">
-          {[
-            {
-              step: "1",
-              title: "撥打長照專線",
-              desc: "告知長輩狀況，預約照管專員到府評估",
-              cta: (<span className="inline-flex items-center gap-1.5"><Icon name="phone" size={14} /> 1966（免費）</span>),
-              href: "tel:1966",
-            },
-            {
-              step: "2",
-              title: "準備文件",
-              desc: "身分證、診斷書或出院病摘、健保卡",
-              cta: null,
-              href: null,
-            },
-            {
-              step: "3",
-              title: "等待到府評估",
-              desc: "約 1-2 週完成評估，再 1-3 週開始服務",
-              cta: null,
-              href: null,
-            },
-          ].map((item) => (
-            <div key={item.step} className="flex items-start gap-4">
-              <div className="w-7 h-7 rounded-full bg-emerald-600 text-white text-[13px] font-bold flex-shrink-0 flex items-center justify-center mt-0.5">
-                {item.step}
+      <section id="next-steps" className="bg-blockgreen -mx-4 px-4 py-7 mb-8">
+        <div className="max-w-3xl mx-auto">
+          <h3 className="text-[20px] font-bold text-ink mb-4 flex items-center gap-2"><span className="text-subsidy"><Icon name="checkCircle" size={22} /></span> 算完了，接下來怎麼做？</h3>
+          <div>
+            {[
+              {
+                step: "1",
+                title: "打長照專線",
+                desc: "告知長輩狀況，預約照管專員到府評估",
+                cta: (<span className="inline-flex items-center gap-1.5"><Icon name="phone" size={15} /> 1966（前 5 分鐘免費）</span>),
+                href: "tel:1966",
+              },
+              {
+                step: "2",
+                title: "準備文件",
+                desc: "身分證、診斷書或出院病摘、健保卡",
+                cta: null,
+                href: null,
+              },
+              {
+                step: "3",
+                title: "等待到府評估",
+                desc: "約 1-2 週完成評估，再 1-3 週開始服務",
+                cta: null,
+                href: null,
+              },
+            ].map((item) => (
+              <div key={item.step} className="flex items-start gap-4 min-h-[64px] py-3 border-b border-hairline last:border-b-0">
+                <span className="text-[22px] font-bold text-brand shrink-0 leading-none mt-0.5" aria-hidden="true">
+                  {item.step}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="text-[16px] font-semibold text-ink">{item.title}</div>
+                  <div className="text-[13px] text-ink2 mt-0.5">{item.desc}</div>
+                </div>
+                {item.href && item.cta && (
+                  <a
+                    href={item.href}
+                    className="shrink-0 inline-flex items-center min-h-[44px] px-5 rounded-full text-[15px] font-bold text-white bg-brand hover:bg-brandstrong transition-colors"
+                  >
+                    {item.cta}
+                  </a>
+                )}
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[15px] font-semibold text-apple-gray-900">{item.title}</div>
-                <div className="text-[13px] text-apple-gray-500 mt-0.5">{item.desc}</div>
-              </div>
-              {item.href && item.cta && (
-                <a
-                  href={item.href}
-                  className="flex-shrink-0 inline-flex items-center text-[14px] font-bold text-white bg-emerald-600 hover:bg-emerald-700 transition-colors px-4 py-1.5 rounded-md"
-                >
-                  {item.cta}
-                </a>
-              )}
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      </section>
 
       {/* ====== ACTIONS ====== */}
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 pb-4">
         {/* LINE 分享 */}
         <a
           href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(
-            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：\n政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月\n5 年政府共補助 ${formatMoney(total5YearGov)} 🎉\n\n幫你也試算看看 👉 ${SITE_URL}\n長照專線 1966 免費諮詢`
+            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月；5 年政府共補助 ${formatMoney(total5YearGov)}。你也可以試算：${SITE_URL} 長照專線 1966（前 5 分鐘免費）`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#06C755] text-white text-[16px] font-semibold rounded-full shadow-lg shadow-green-200/50 hover:shadow-xl hover:bg-[#05b34c] transition-all"
+          className="inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 bg-[#06C755] text-white text-[16px] font-semibold rounded-full hover:bg-[#05b34c] transition-colors"
           onClick={() => window.gtag?.('event', 'report_shared', { method: 'line', care_type: careType })}
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg">
@@ -641,24 +639,24 @@ export default function FinancialReport({
 
         {/* 複製 / 原生分享 */}
         <button
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-semibold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
+          className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 bg-brand text-white text-[16px] font-semibold rounded-full hover:bg-brandstrong transition-colors"
           onClick={() => {
             const summary = [
-              `📋 長照財務試算摘要`,
+              `長照財務試算摘要`,
               `方案：${getCareTypeName(careType)}`,
               ``,
-              `💰 每月費用`,
+              `每月費用`,
               `  政府補助：${formatMoney(monthlyGovSubsidy)}/月`,
               `  家庭自付：${formatMoney(totalMonthlyBurden)}/月`,
               familyMembers > 1 ? `  每人分攤：${formatMoney(perPersonMonthly)}/月（${familyMembers} 人）` : '',
               ``,
-              `📊 5 年總覽`,
+              `5 年總覽`,
               `  政府總補助：${formatMoney(total5YearGov)}`,
               `  家庭總支出：${formatMoney(total5YearPaid)}`,
               elderlyAssets > 0 ? `  長輩積蓄可撐：${monthsFromAssets} 個月` : '',
               ``,
-              `🔗 試算工具：${SITE_URL}`,
-              `📞 長照專線 1966（免費）`,
+              `試算工具：${SITE_URL}`,
+              `長照專線 1966（前 5 分鐘免費）`,
             ].filter(Boolean).join('\n');
 
             window.gtag?.('event', 'report_shared', { method: 'share' in navigator ? 'native' : 'clipboard', care_type: careType });
@@ -670,7 +668,7 @@ export default function FinancialReport({
                 const btn = document.activeElement as HTMLButtonElement;
                 const original = btn?.textContent;
                 if (btn) {
-                  btn.textContent = '✅ 已複製到剪貼簿！';
+                  btn.textContent = '已複製';
                   setTimeout(() => { btn.textContent = original; }, 2000);
                 }
               });
@@ -681,7 +679,7 @@ export default function FinancialReport({
         </button>
 
         <button
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-apple-gray-50 text-apple-gray-900 text-[16px] font-semibold rounded-full hover:bg-apple-gray-200 transition-colors border border-apple-gray-200/60"
+          className="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 text-ink text-[16px] font-semibold hover:text-brand transition-colors"
           onClick={() => window.location.reload()}
         >
           <Icon name="refresh" size={17} /> 重新評估

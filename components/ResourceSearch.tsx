@@ -98,7 +98,7 @@ export default function ResourceSearch() {
         <div className="text-center py-12 text-apple-gray-400">
           <div className="mb-3 flex justify-center"><Icon name="search" size={40} /></div>
           <p className="text-[15px]">沒有找到符合條件的資源</p>
-          <p className="text-[13px] mt-1">試試調整搜尋條件或換個關鍵字</p>
+          <p className="text-[13px] mt-1">換關鍵字或放寬篩選</p>
         </div>
       ) : (
         <div className="space-y-3">

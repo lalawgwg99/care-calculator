@@ -30,34 +30,34 @@ export default function ForeignCaregiverGuide() {
       return {
         kind: "exempt" as const,
         title: "免評：年齡符合 2025 年新制",
-        body: "被看護者年滿 80 歲，依就業服務法第 46 條修正（2025 年 8 月 1 日施行），免經醫療機構專業評估（免巴氏量表）。仍須完成國內求才並取得勞動部招募許可；新制採「輕重分流、重症優先」，一般案件依案量依序處理，等待時間可能比重症案件長。",
+        body: "年滿 80 歲，依就業服務法第 46 條修正（2025 年 8 月 1 日施行），免醫療機構專業評估（免巴氏量表）。仍要完成國內求才、取得勞動部招募許可；新制「輕重分流、重症優先」，一般案件依序處理，等待可能比重症久。",
       };
     }
     if (cancer === "stage4") {
       return {
         kind: "exempt" as const,
         title: "免評：重症擴大免評對象",
-        body: "癌症第 4 期以上（不分年齡）屬勞動部擴大的重症免評對象，可用 1 年內有效的現有證明申請，不必重新做巴氏量表評估，且案件優先處理。",
+        body: "癌症第 4 期以上（不分年齡）屬勞動部重症免評對象，可用 1 年內有效的現有證明申請，免巴氏量表評估，案件優先處理。",
       };
     }
     if (ageBand === "70-79" && cancer === "stage2") {
       return {
         kind: "exempt" as const,
         title: "免評：70–79 歲癌症二期以上",
-        body: "被看護者 70 歲至 79 歲且罹患癌症二期以上，依 2025 年 8 月 1 日新制免經醫療機構專業評估。申請時檢附癌症診斷證明，再完成國內求才與招募許可即可。",
+        body: "依 2025 年 8 月 1 日新制免醫療機構專業評估。申請時檢附癌症診斷證明，再完成國內求才與招募許可。",
       };
     }
     if (otherExempt) {
       return {
         kind: "exempt" as const,
         title: "免評：符合其他免評情形",
-        body: "全癱無法自行下床、過去 1 年內曾聘僱外籍看護或中階技術看護、領有公告類別的特定身心障礙證明，或已連續使用長照照顧服務 6 個月以上（經評估 CMS 2 級以上），都可免赴醫院做巴氏量表評估，改以現有證明申請。實際認定以勞動力發展署與各縣市照管中心為準。",
+        body: "可用現有證明申請，免赴醫院做巴氏量表評估。其中「過去 1 年曾聘僱」指外籍看護或中階技術看護，「連續使用長照照顧服務 6 個月以上」須經評估 CMS 2 級以上，身心障礙證明須為公告類別。實際認定以勞動力發展署與各縣市照管中心為準。",
       };
     }
     return {
       kind: "barthel" as const,
       title: "需要巴氏量表評估",
-      body: `依目前答案，不符合免評條件，需到醫院由醫療團隊開立「病症暨失能診斷證明書」。通過門檻：${BARTHTEL_TEXT[ageBand]}評估後向照管中心辦理國內推介，再向勞動部申請招募許可。`,
+      body: `不符合免評條件，要到醫院由醫療團隊開立「病症暨失能診斷證明書」。通過門檻：${BARTHTEL_TEXT[ageBand]}評估後向照管中心辦理國內推介，再向勞動部申請招募許可。`,
     };
   }, [ageBand, cancer, otherExempt]);
 
@@ -90,7 +90,7 @@ export default function ForeignCaregiverGuide() {
     { label: "健保費（雇主負擔）", value: FOREIGN_CAREGIVER_2026.employerNhiEstimate, note: "115 年投保金額 $29,500 級距估算，移工自付 $458 另由其薪資負擔" },
     { label: "職災保險費（估算）", value: FOREIGN_CAREGIVER_ESTIMATES.occupationalInsuranceMonthly, note: "雇主依法須投保，費率 0.18%，約 $56/月，以勞保局繳費單為準" },
     { label: "意外險（月攤）", value: accidentMonthly, note: "勞動契約要求投保 30 萬元以上意外險，年費約 $355–$495，預設以 $400/年估算" },
-    { label: "仲介服務費（月攤）", value: agencyServiceMonthly, note: useAgency ? "法定上限每年 $2,000，不得預收；自行直聘則無此項" : "自行透過直接聘僱聯合服務中心辦理，無仲介服務費" },
+    { label: "仲介服務費（月攤）", value: agencyServiceMonthly, note: useAgency ? "法定上限每年 $2,000，不得預收" : "自行到直接聘僱聯合服務中心辦理，無仲介服務費" },
   ];
 
   return (
@@ -99,7 +99,7 @@ export default function ForeignCaregiverGuide() {
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5">
         <h2 className="font-bold text-[16px] text-apple-gray-900 mb-1">一、資格自測：能不能申請？</h2>
         <p className="text-[13px] text-apple-gray-500 mb-4 leading-relaxed">
-          申請的是「外籍家庭看護工」，審查對象是被看護者。雇主須為配偶、直系血親、三親等內旁系血親或一親等姻親等法定親屬。
+          申請「外籍家庭看護工」，審查對象是被看護者。雇主須是配偶、直系血親、三親等內旁系血親、一親等姻親等法定親屬。
         </p>
         <div className="space-y-4">
           <div>
@@ -175,7 +175,7 @@ export default function ForeignCaregiverGuide() {
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5">
         <h2 className="font-bold text-[16px] text-apple-gray-900 mb-1">二、費用試算：雇主每月要付多少？</h2>
         <p className="text-[13px] text-apple-gray-500 mb-4 leading-relaxed">
-          不含食宿（雇主須提供）。勞動部 114 年移工管理及運用調查：家庭看護工平均月薪約 $21,300、加班費平均約 $2,800，可作市場對照。
+          不含食宿（雇主須提供）。就業安定費：雇主或被看護者符合低收、中低收或領取身障生活補助等弱勢條件者可免繳。勞動部 114 年移工管理及運用調查：家庭看護工平均月薪約 $21,300、加班費平均約 $2,800。
         </p>
         <div className="grid sm:grid-cols-3 gap-3 mb-4">
           <label className="block">

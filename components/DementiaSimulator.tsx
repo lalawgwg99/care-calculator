@@ -64,7 +64,7 @@ const SCENARIOS: Scenario[] = [
 ];
 
 const RESOURCES = [
-  { icon: "phone" as IconName, name: "長照專線 1966", desc: "免費諮詢長照服務" },
+  { icon: "phone" as IconName, name: "長照專線 1966", desc: "諮詢長照服務，前 5 分鐘免費" },
   { icon: "hospital" as IconName, name: "失智症照顧資源中心", desc: "各縣市均有設置" },
   { icon: "users" as IconName, name: "家屬支持團體", desc: "與其他照顧者交流分享" },
   { icon: "book" as IconName, name: "台灣失智症協會", desc: "dementia.org.tw" },
@@ -118,7 +118,7 @@ export default function DementiaSimulator() {
           <Icon name="brain" size={28} />
           <div>
             <h2 className="text-[18px] font-bold text-apple-gray-900">失智症體驗模擬</h2>
-            <p className="text-[13px] text-purple-800/60 mt-0.5">體驗失智症長輩的日常挑戰，培養同理心</p>
+            <p className="text-[13px] text-purple-800/60 mt-0.5">5 個情境，站在失智長輩的角度選一次</p>
           </div>
         </div>
       </div>
@@ -135,8 +135,8 @@ export default function DementiaSimulator() {
             </p>
             <div className="bg-amber-50 border border-amber-100 rounded-[16px] p-4 text-left">
               <p className="text-[13px] text-amber-800">
-                <Icon name="alert" size={14} /> 此工具僅為教育目的，幫助照顧者培養同理心，<strong>無法作為醫療診斷依據</strong>。
-                若擔心家人認知狀況，請諮詢醫師。
+                <Icon name="alert" size={14} /> 這只是體驗練習，<strong>不能拿來診斷</strong>。
+                擔心家人的認知狀況，請看醫師。
               </p>
             </div>
             <button

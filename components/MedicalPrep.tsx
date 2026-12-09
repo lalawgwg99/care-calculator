@@ -22,18 +22,17 @@ interface Medication {
 }
 
 const VISIT_CHECKLIST = [
-  "確認並攜帶所有藥袋或藥單",
+  "帶齊藥袋或藥單",
   "帶齊健保卡與就醫記錄",
   "記錄近期症狀變化（何時開始、頻率、嚴重程度）",
-  "寫下想問醫生的問題（至少 3 個）",
   "準備最新的生命徵象紀錄",
   "確認有陪同家屬（需要時）",
-  "預留足夠時間（含等待與往返）",
+  "預留等待與往返時間",
 ];
 
 const SAMPLE_QUESTIONS = [
-  "這個藥物的副作用是什麼？有哪些需要特別注意？",
-  "目前的症狀有可能是哪些原因造成的？",
+  "這個藥物有什麼副作用，要注意什麼？",
+  "這些症狀可能是什麼原因？",
   "除了藥物，生活上還需要注意什麼？",
   "下次回診需要做哪些檢查？需要空腹嗎？",
   "如果症狀加重，什麼情況下需要立即就醫或急診？",
@@ -86,7 +85,7 @@ export default function MedicalPrep() {
             <Icon name="hospital" size={28} />
             <div>
               <h2 className="text-[18px] font-bold text-apple-gray-900">就診準備清單</h2>
-              <p className="text-[13px] text-cyan-800/60 mt-0.5">讓每次就醫更有效率</p>
+              <p className="text-[13px] text-cyan-800/60 mt-0.5">填好列印帶去看診</p>
             </div>
           </div>
           <button
@@ -193,7 +192,7 @@ export default function MedicalPrep() {
             </div>
             <div className="bg-cyan-50 border border-cyan-100 rounded-[16px] p-3">
               <p className="text-[12px] text-cyan-800">
-                <Icon name="bulb" size={14} /> 建議在就診前 1~2 天及當天早上各量測一次，取平均值更準確。
+                <Icon name="bulb" size={14} /> 就診前 1~2 天和當天早上各量一次，取平均值更準確。
               </p>
             </div>
           </div>
@@ -277,7 +276,7 @@ export default function MedicalPrep() {
             </div>
 
             <div>
-              <div className="text-[13px] font-semibold text-apple-gray-600 mb-3">要問醫生的問題</div>
+              <div className="text-[13px] font-semibold text-apple-gray-600 mb-3">要問醫生的問題（至少 3 個）</div>
               <div className="space-y-1.5 mb-3">
                 {SAMPLE_QUESTIONS.slice(0, 3).map((q, i) => (
                   <div key={i} className="text-[12px] text-apple-gray-500 bg-apple-gray-50 rounded-[10px] px-3 py-2">

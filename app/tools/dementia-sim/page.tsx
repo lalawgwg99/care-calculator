@@ -107,8 +107,8 @@ export default function DementiaSimPage() {
             <div className="p-8 space-y-4">
               <div className="bg-purple-50/40 rounded-[16px] p-4">
                 <p className="text-[14px] text-purple-800/80 leading-relaxed">
-                  透過 <strong>5 個真實情境</strong>，學習專業照顧者的溝通技巧。
-                  每個選擇都會影響你的「壓力值」，最後會得到你的照顧溝通力評分。
+                  選完每一題，看長輩壓力怎麼變、專家怎麼解析。
+                  五題做完，給你一個溝通力分數。
                 </p>
               </div>
 
@@ -349,9 +349,9 @@ export default function DementiaSimPage() {
           <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-6 border border-orange-100/50">
             <h4 className="text-[15px] font-bold text-amber-900 mb-2 flex items-center gap-2"><Icon name="bulb" size={18} />最重要的一件事</h4>
             <p className="text-[14px] text-amber-800/80 leading-relaxed">
-              失智症照顧的核心技巧就是三個字：<strong className="text-apple-orange">不爭辯</strong>。
-              進入長輩的世界、同理他的情緒、用行動轉移注意力，
-              比任何「講道理」都有效。你做不到也沒關係——照顧者也是人，也會有崩潰的時候。
+              先接情緒，<strong className="text-apple-orange">不爭辯</strong>；
+              再用散步、喝水、看照片把注意力帶開。
+              做不到也沒關係，照顧者也會累，先休息再回來。
             </p>
           </div>
 
@@ -370,7 +370,7 @@ export default function DementiaSimPage() {
               }}
               className="w-full py-4 bg-gradient-to-r from-purple-500 to-indigo-500 text-white text-[16px] font-bold rounded-full shadow-lg shadow-purple-200/50 flex items-center justify-center gap-2"
             >
-              <Icon name="share" size={20} />{copied ? "已複製！" : "分享成績給其他家屬"}
+              <Icon name="share" size={20} />{copied ? "已複製" : "分享成績給其他家屬"}
             </button>
             <button
               onClick={() => {

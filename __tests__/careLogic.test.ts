@@ -40,9 +40,9 @@ describe('careLogic 核心計算邏輯測試', () => {
 
       // 第一包：$24,100，自負 16% = $3,856，補助 = $20,244
       // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176
-      // 第四包：$32,340/12 = $2,695，自負 16% = $431.2，補助 = $2,263.8
-      // 總補助：round($20,244 + $1,176 + $2,263.8) = $23,684
-      // 總自付：round($3,856 + $504 + $431.2) = $4,791
+      // 第四包：$32,340/12 = $2,695，自付 floor($431.2) = $431，補助 = $2,264
+      // 總補助：$20,244 + $1,176 + $2,264 = $23,684
+      // 總自付：$3,856 + $504 + $431 = $4,791
 
       expect(result.totalSubsidyMonthly).toBe(23684);
       expect(result.outOfPocketMonthly).toBe(4791);
@@ -53,14 +53,15 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('CMS 第 8 級，一般戶，居家照顧', () => {
       const result = calculateCareBudget(8, 'general', 'home-care');
 
-      // 第一包：$36,180，自負 16% = $5,788.8，補助 = $30,391.2
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176
-      // 第四包：$48,510/12 = $4,042.5，自負 16% = $646.8，補助 = $3,395.7
-      // 總補助：round($30,391.2 + $1,176 + $3,395.7) = $34,963
-      // 總自付：round($5,788.8 + $504 + $646.8) = $6,940
+      // 部分負擔依附表五備註無條件捨去（逐包捨去，補助＝額度－自付）
+      // 第一包：$36,180，自付 floor($5,788.8) = $5,788，補助 = $30,392
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176
+      // 第四包：$48,510/12 = $4,042.5，自付 floor($646.8) = $646，補助 = $3,396.5
+      // 總補助：floor($30,392 + $1,176 + $3,396.5) = $34,964
+      // 總自付：$5,788 + $504 + $646 = $6,938
 
-      expect(result.totalSubsidyMonthly).toBe(34963);
-      expect(result.outOfPocketMonthly).toBe(6940);
+      expect(result.totalSubsidyMonthly).toBe(34964);
+      expect(result.outOfPocketMonthly).toBe(6938);
       expect(result.hasTransportation).toBe(true);
       expect(result.assistiveDeviceQuota).toBe(40000);
     });
@@ -70,14 +71,14 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('中低收入戶自負額比例正確', () => {
       const result = calculateCareBudget(4, 'mid-low', 'home-care');
 
-      // 第一包：$18,580，自負 5% = $929，補助 = $17,651
-      // 第二包（預設第一區，中低收自負 10%）：$1,680，自負 $168，補助 = $1,512
-      // 第四包：$32,340/12 = $2,695，自負 5% = $134.75，補助 = $2,560.25
-      // 總補助：round($17,651 + $1,512 + $2,560.25) = $21,723
-      // 總自付：round($929 + $168 + $134.75) = $1,232
+      // 第一包：$18,580，自付 5% = $929，補助 = $17,651
+      // 第二包（預設第一區，中低收自付 10%）：$1,680，自付 $168，補助 = $1,512
+      // 第四包：$32,340/12 = $2,695，自付 floor($134.75) = $134，補助 = $2,561
+      // 總補助：$17,651 + $1,512 + $2,561 = $21,724
+      // 總自付：$929 + $168 + $134 = $1,231
 
-      expect(result.totalSubsidyMonthly).toBe(21723);
-      expect(result.outOfPocketMonthly).toBe(1232);
+      expect(result.totalSubsidyMonthly).toBe(21724);
+      expect(result.outOfPocketMonthly).toBe(1231);
       expect(result.hasTransportation).toBe(true);
     });
 
@@ -87,11 +88,11 @@ describe('careLogic 核心計算邏輯測試', () => {
       // 所有自付額都應該是 0
       // 第一包：$36,180，自負 0% = $0，補助 = $36,180
       // 第二包：$1,680，自負 0% = $0，補助 = $1,680
-      // 第四包：$48,510/12 = $4,043，自負 0% = $0，補助 = $4,043
-      // 總補助：$36,180 + $1,680 + $4,043 = $41,903
+      // 第四包：$48,510/12 = $4,042.5，自付 0% = $0，補助 = $4,042.5
+      // 總補助：floor($36,180 + $1,680 + $4,042.5) = $41,902
       // 總自付：$0
 
-      expect(result.totalSubsidyMonthly).toBe(41903);
+      expect(result.totalSubsidyMonthly).toBe(41902);
       expect(result.outOfPocketMonthly).toBe(0);
       expect(result.hasTransportation).toBe(true);
     });
@@ -101,28 +102,28 @@ describe('careLogic 核心計算邏輯測試', () => {
     test('外籍看護工補助額度打 3 折', () => {
       const result = calculateCareBudget(5, 'general', 'foreign-caregiver');
 
-      // 第一包：$24,100 × 0.3 = $7,230，自負 16% = $1,156.8，補助 = $6,073.2
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176
-      // 第四包：$32,340/12 = $2,695，自負 16% = $431.2，補助 = $2,263.8
-      // 總補助：round($6,073.2 + $1,176 + $2,263.8) = $9,513
-      // 總自付：round($1,156.8 + $504 + $431.2) = $2,092
+      // 第一包：$24,100 × 0.3 = $7,230，自付 floor($1,156.8) = $1,156，補助 = $6,074
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176
+      // 第四包：$32,340/12 = $2,695，自付 floor($431.2) = $431，補助 = $2,264
+      // 總補助：$6,074 + $1,176 + $2,264 = $9,514
+      // 總自付：$1,156 + $504 + $431 = $2,091
 
-      expect(result.totalSubsidyMonthly).toBe(9513);
-      expect(result.outOfPocketMonthly).toBe(2092);
+      expect(result.totalSubsidyMonthly).toBe(9514);
+      expect(result.outOfPocketMonthly).toBe(2091);
       expect(result.hasTransportation).toBe(true);
     });
 
     test('CMS 第 2 級外籍看護工', () => {
       const result = calculateCareBudget(2, 'general', 'foreign-caregiver');
 
-      // 第一包：$10,020 × 0.3 = $3,006，自負 16% = $481，補助 = $2,525
-      // 第二包（預設第一區）：$1,680，自負 30% = $504，補助 = $1,176（111/2/1 起 CMS 2 級即可申請）
-      // 第四包：$32,340/12 = $2,695，自負 16% = $431，補助 = $2,264
-      // 總補助：$2,525 + $1,176 + $2,264 = $5,965
-      // 總自付：$481 + $504 + $431 = $1,416
+      // 第一包：$10,020 × 0.3 = $3,006，自付 floor($480.96) = $480，補助 = $2,526
+      // 第二包（預設第一區）：$1,680，自付 30% = $504，補助 = $1,176（111/2/1 起 CMS 2 級即可申請）
+      // 第四包：$32,340/12 = $2,695，自付 floor($431.2) = $431，補助 = $2,264
+      // 總補助：$2,526 + $1,176 + $2,264 = $5,966
+      // 總自付：$480 + $504 + $431 = $1,415
 
-      expect(result.totalSubsidyMonthly).toBe(5965);
-      expect(result.outOfPocketMonthly).toBe(1416);
+      expect(result.totalSubsidyMonthly).toBe(5966);
+      expect(result.outOfPocketMonthly).toBe(1415);
       expect(result.hasTransportation).toBe(true);
     });
   });
@@ -227,7 +228,7 @@ describe('careLogic 核心計算邏輯測試', () => {
         assistiveDeviceGroup: 'group2',
       });
       expect(result.assistiveDeviceQuota).toBe(60000);
-      expect(result.policyVersion).toBe('2026-10-31');
+      expect(result.policyVersion).toBe('2026-12-09');
     });
   });
 
@@ -299,22 +300,22 @@ describe('careLogic 核心計算邏輯測試', () => {
 
   describe('輔助函數測試', () => {
     test('getCMSLevelName 返回正確名稱', () => {
-      expect(getCMSLevelName(1)).toBe('輕度失能');
+      expect(getCMSLevelName(1)).toBe('未失能');
       expect(getCMSLevelName(3)).toBe('中度失能');
       expect(getCMSLevelName(5)).toBe('重度失能');
       expect(getCMSLevelName(7)).toBe('極重度失能');
     });
 
     test('getIncomeStatusName 返回正確名稱', () => {
-      expect(getIncomeStatusName('general')).toBe('一般戶');
-      expect(getIncomeStatusName('mid-low')).toBe('長照中低收入戶（第二類）');
-      expect(getIncomeStatusName('low')).toBe('低收入戶');
+      expect(getIncomeStatusName('general')).toBe('第三類（一般戶）');
+      expect(getIncomeStatusName('mid-low')).toBe('第二類（中低老人津貼／身障生活補助）');
+      expect(getIncomeStatusName('low')).toBe('第一類（列冊低收、中低收）');
     });
 
     test('getCareTypeName 返回正確名稱', () => {
       expect(getCareTypeName('home-care')).toBe('居家照顧');
       expect(getCareTypeName('day-care')).toBe('日間照顧');
-      expect(getCareTypeName('foreign-caregiver')).toBe('聘僱外籍看護工');
+      expect(getCareTypeName('foreign-caregiver')).toBe('請外籍看護');
       expect(getCareTypeName('institution')).toBe('住宿式機構');
     });
   });

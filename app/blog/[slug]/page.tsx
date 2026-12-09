@@ -44,13 +44,13 @@ function renderBlock(block: ContentBlock, i: number) {
   switch (block.type) {
     case "h2":
       return (
-        <h2 key={i} className="text-[20px] sm:text-[22px] font-bold text-apple-gray-900 mt-10 mb-3 tracking-tight">
+        <h2 key={i} className="text-[20px] sm:text-[22px] font-bold text-apple-gray-900 mt-8 mb-2 tracking-tight">
           {block.text}
         </h2>
       );
     case "h3":
       return (
-        <h3 key={i} className="text-[17px] font-bold text-apple-gray-800 mt-7 mb-2">
+        <h3 key={i} className="text-[17px] font-bold text-apple-gray-800 mt-6 mb-2">
           {block.text}
         </h3>
       );
@@ -86,7 +86,7 @@ function renderBlock(block: ContentBlock, i: number) {
       );
     case "table":
       return (
-        <div key={i} className="overflow-x-auto mb-6 -mx-4 sm:mx-0">
+        <div key={i} className="overflow-x-auto mb-5 -mx-4 sm:mx-0">
           <table className="w-full min-w-[520px] border-collapse text-[14px]">
             <thead>
               <tr className="bg-amber-50 border-b-2 border-orange-200/60">
@@ -201,9 +201,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {faqSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
 
-      <main className="min-h-screen bg-apple-gray-50 pb-20">
+      <main className="min-h-screen bg-apple-gray-50 pb-16">
         {/* Breadcrumb */}
-        <div className="max-w-3xl mx-auto px-4 pt-6 pb-2">
+        <div className="max-w-3xl mx-auto px-4 pt-5 pb-1">
           <nav className="flex items-center gap-2 text-[13px] text-apple-gray-400">
             <Link href="/" className="hover:text-apple-gray-700 transition-colors">首頁</Link>
             <span>/</span>
@@ -214,8 +214,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </div>
 
         {/* Article Header */}
-        <header className="max-w-3xl mx-auto px-4 pt-4 pb-8 border-b border-apple-gray-200/60">
-          <div className="flex items-center gap-2 mb-4">
+        <header className="max-w-3xl mx-auto px-4 pt-3 pb-6 border-b border-apple-gray-200/60">
+          <div className="flex items-center gap-2 mb-3">
             <span className="text-[12px] font-semibold bg-orange-100 text-orange-700 px-3 py-1 rounded-lg">
               {post.category}
             </span>
@@ -225,7 +225,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             <span className="text-[12px] text-apple-gray-400">·</span>
             <span className="text-[12px] text-apple-gray-400">更新 {post.updatedAt}</span>
           </div>
-          <h1 className="text-[24px] sm:text-[30px] font-bold tracking-tight text-apple-gray-900 leading-snug mb-4">
+          <h1 className="text-[24px] sm:text-[30px] font-bold tracking-tight text-apple-gray-900 leading-snug mb-3">
             {post.title}
           </h1>
           <p className="text-[15px] text-apple-gray-500 leading-relaxed">
@@ -234,11 +234,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         </header>
 
         {/* Article Body */}
-        <article className="max-w-3xl mx-auto px-4 py-8">
+        <article className="max-w-3xl mx-auto px-4 py-6">
           {post.content.map((block, i) => renderBlock(block, i))}
-          <aside className="mt-10 rounded-[14px] border border-emerald-200 bg-emerald-50/70 p-5 text-[13px] text-emerald-900">
+          <aside className="mt-8 rounded-[14px] border border-emerald-200 bg-emerald-50/70 p-5 text-[13px] text-emerald-900">
             <div className="font-bold mb-2">資料核對與官方來源</div>
-            <p className="leading-relaxed mb-2">全站中央政策資料最後核對日：{POLICY_VERSION}。文章情境用於解釋，實際資格與金額以主管機關核定為準。</p>
+            <p className="leading-relaxed mb-2">政策數字最後核對：{POLICY_VERSION}。文中的例子是幫你理解用的，你家的資格和金額以照管中心核定為準。</p>
             <div className="flex flex-wrap gap-x-4 gap-y-2">
               <a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">衛福部長照額度表</a>
               <a href={POLICY_SOURCES.longTermCareAmendment} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">長照 3.0 修正說明</a>
@@ -249,11 +249,11 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
 
         {/* FAQ Section */}
         {post.faq.length > 0 && (
-          <section className="max-w-3xl mx-auto px-4 mb-8">
-            <h2 className="text-[20px] font-bold text-apple-gray-900 mb-5">
-              常見問題 FAQ
+          <section className="max-w-3xl mx-auto px-4 mb-6">
+            <h2 className="text-[20px] font-bold text-apple-gray-900 mb-4">
+              常見問題
             </h2>
-            <div className="space-y-4">
+            <div className="space-y-3">
               {post.faq.map((item, i) => (
                 <div key={i} className="bg-white rounded-[14px] border border-apple-gray-200/60 p-6 shadow-sm">
                   <h3 className="text-[15px] font-bold text-apple-gray-900 mb-2">
@@ -271,12 +271,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         {/* Tool CTA */}
         <section className="max-w-3xl mx-auto px-4">
           <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 rounded-[14px] p-8 border border-orange-100/60 text-center">
-            <div className="mb-3 flex justify-center text-apple-orange"><Icon name="heart" size={30} /></div>
+            <div className="mb-2 flex justify-center text-apple-orange"><Icon name="heart" size={30} /></div>
             <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">
-              了解概念之後，算出你的確切數字
+              算算你家的數字
             </h2>
-            <p className="text-[14px] text-amber-800/70 mb-5 leading-relaxed">
-              每個家庭的情況不同。輸入長輩的 CMS 等級和收入身分，30 秒算出精確的補助金額和自付額。
+            <p className="text-[14px] text-amber-800/70 mb-4 leading-relaxed">
+              輸入長輩的失能等級和收入身分，約 30 秒算出補助和自付的大概金額。
             </p>
             <Link
               href={post.relatedToolHref}
@@ -284,13 +284,13 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             >
               <Icon name="calculator" size={20} />{post.relatedToolLabel}
             </Link>
-            <p className="text-[12px] text-amber-800/40 mt-3">免費使用，不需要註冊</p>
+            <p className="text-[12px] text-amber-800/40 mt-3">不用註冊</p>
           </div>
         </section>
 
         {/* Related articles */}
-        <section className="max-w-3xl mx-auto px-4 mt-12">
-          <h2 className="text-[17px] font-bold text-apple-gray-900 mb-4">相關文章</h2>
+        <section className="max-w-3xl mx-auto px-4 mt-8">
+          <h2 className="text-[17px] font-bold text-apple-gray-900 mb-3">相關文章</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {getRelatedPosts(post).map((related) => (
               <Link

@@ -16,7 +16,7 @@ export default function ConditionProfiles() {
           <Icon name="heart" size={28} />
           <div>
             <h2 className="text-[18px] font-bold text-apple-gray-900">疾病照顧檔案</h2>
-            <p className="text-[13px] text-purple-800/60 mt-0.5">選擇疾病類型，了解照顧要點</p>
+            <p className="text-[13px] text-purple-800/60 mt-0.5">照顧重點、建議服務、警示症狀</p>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ export default function ConditionProfiles() {
                 <ul className="space-y-1">
                   {profile.recommendedServices.map((s, i) => (
                     <li key={i} className="text-[13px] text-apple-gray-700 flex gap-2">
-                      <span className="text-emerald-500 shrink-0">✓</span>{s}
+                      <span className="text-emerald-500 shrink-0 mt-0.5"><Icon name="check" size={14} /></span>{s}
                     </li>
                   ))}
                 </ul>
@@ -119,7 +119,7 @@ export default function ConditionProfiles() {
 
         {!selected && (
           <div className="text-center py-8 text-apple-gray-400 text-[14px]">
-            請選擇疾病類型以查看詳細照顧指引
+            點上面一種疾病，看詳細照顧指引
           </div>
         )}
       </div>
