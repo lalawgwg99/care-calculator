@@ -44,7 +44,7 @@ export default function EmergencyAccordion() {
                   num: "1",
                   title: "立刻打長照專線",
                   desc: "說「需要緊急評估」，會優先到府，不要等一般預約。",
-                  cta: "打 1966（免費）", ctaIcon: "phone" as IconName,
+                  cta: "打 1966（前 5 分鐘免費）", ctaIcon: "phone" as IconName,
                   href: "tel:1966",
                   ctaClass: "bg-outOfPocket",
                 },

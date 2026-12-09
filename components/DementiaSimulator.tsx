@@ -64,7 +64,7 @@ const SCENARIOS: Scenario[] = [
 ];
 
 const RESOURCES = [
-  { icon: "phone" as IconName, name: "長照專線 1966", desc: "免費諮詢長照服務" },
+  { icon: "phone" as IconName, name: "長照專線 1966", desc: "諮詢長照服務，前 5 分鐘免費" },
   { icon: "hospital" as IconName, name: "失智症照顧資源中心", desc: "各縣市均有設置" },
   { icon: "users" as IconName, name: "家屬支持團體", desc: "與其他照顧者交流分享" },
   { icon: "book" as IconName, name: "台灣失智症協會", desc: "dementia.org.tw" },

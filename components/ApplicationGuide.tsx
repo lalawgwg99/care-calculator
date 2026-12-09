@@ -14,14 +14,14 @@ const STEPS = [
   {
     num: "2",
     title: "照管專員到府評估",
-    desc: "專員會在 7～14 天內到家中，用 CMS 量表評估長輩的失能等級。",
+    desc: "專員一般約 7～14 個工作天內到家中（視各縣市照管中心案量而定），用 CMS 量表評估長輩的失能等級。",
     tip: "評估當天建議主要照顧者在場，方便說明日常狀況。",
     icon: "home" as IconName,
   },
   {
     num: "3",
     title: "收到核定結果通知",
-    desc: "評估完成後約 5～10 個工作天，會收到核定公文，告知等級與可用額度。",
+    desc: "評估完成後一般約 5～10 個工作天會收到核定公文（經驗預估，視各縣市作業進度），告知等級與可用額度。",
     tip: "有疑義，30 天內可申請重新評估。",
     icon: "note" as IconName,
   },
@@ -35,7 +35,7 @@ const STEPS = [
   {
     num: "5",
     title: "開始接受服務",
-    desc: "簽約後最快 3～5 天就會有照服員到府服務。每月可依需求調整服務項目。",
+    desc: "簽約後一般約 3～5 天會有照服員到府服務（視機構人力安排）。每月可依需求調整服務項目。",
     tip: "記得保留服務紀錄單，每月核對帳單金額。",
     icon: "hand" as IconName,
   },
@@ -102,7 +102,7 @@ export default function ApplicationGuide() {
         <span className="text-brand"><Icon name="clipboard" size={26} /></span> 申請長照只要 5 步驟
       </h2>
       <p className="text-[15px] text-ink2 mb-5">
-        從打電話到開始服務，通常 2～4 週。
+        從打電話到開始服務，一般經驗約 2～4 週，實際視各縣市照管中心案量與機構人力而定。
       </p>
 
       {/* 切換：一般申請 vs 機構補助（文字分頁） */}
@@ -157,7 +157,7 @@ export default function ApplicationGuide() {
             href="tel:1966"
             className="inline-flex items-center gap-2 min-h-[52px] px-8 rounded-full bg-brand text-white text-[17px] font-semibold hover:bg-brandstrong transition-colors"
           >
-            <Icon name="phone" size={19} /> 打 1966（免費）
+            <Icon name="phone" size={19} /> 打 1966（前 5 分鐘免費）
           </a>
           <p className="text-[12px] text-ink2 mt-3">
             服務時間：週一至週五 08:30～12:00、13:30～17:30

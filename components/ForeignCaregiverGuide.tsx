@@ -175,7 +175,7 @@ export default function ForeignCaregiverGuide() {
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5">
         <h2 className="font-bold text-[16px] text-apple-gray-900 mb-1">二、費用試算：雇主每月要付多少？</h2>
         <p className="text-[13px] text-apple-gray-500 mb-4 leading-relaxed">
-          不含食宿（雇主須提供）。勞動部 114 年移工管理及運用調查：家庭看護工平均月薪約 $21,300、加班費平均約 $2,800。
+          不含食宿（雇主須提供）。就業安定費：雇主或被看護者符合低收、中低收或領取身障生活補助等弱勢條件者可免繳。勞動部 114 年移工管理及運用調查：家庭看護工平均月薪約 $21,300、加班費平均約 $2,800。
         </p>
         <div className="grid sm:grid-cols-3 gap-3 mb-4">
           <label className="block">

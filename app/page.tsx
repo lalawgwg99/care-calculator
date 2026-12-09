@@ -335,7 +335,7 @@ export default function Home() {
                     <option key={value} value={value}>{group.short}・3 年 {group.threeYearQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-ink2 mt-2">第二組 2026/7/1 上路。能不能用、何時換組，以核定為準。</span>
+                <span className="block text-[12px] text-ink2 mt-2">第二組 2026/7/1 上路：居家無障礙上限 2 萬、須甲類輔具評估人員開立報告；第一、二組二擇一，舊案須滿 3 年才能換組。能不能用以核定為準。</span>
               </label>
             </div>
 
@@ -550,7 +550,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-[12px] text-ink2 mt-4">
-              補助合計包含照顧、交通和喘息（喘息按月攤算）。實際金額以照管中心核定為準。
+              補助合計包含照顧、交通和喘息（喘息為年額度按月攤算；交通以第一區 30% 試算，其他分區自付較低）。實際帳單依各照顧組合逐項計算、部分負擔小數無條件捨去，金額以照管中心核定為準。
             </p>
           </div>
         </section>

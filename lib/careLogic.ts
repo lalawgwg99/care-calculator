@@ -53,13 +53,13 @@ const CMS_QUOTAS: Record<CMSLevel, number> = CMS_CARE_QUOTAS;
  * 身份自負額比例
  * 
  * base: 第一包（照顧服務）與第四包（喘息服務）的自負比例
- * transport: 第二包（交通接送）的自負比例（注意：實際計算已改吃 TRANSPORT_REGIONS 各區 copayGeneral/copayMidLow，此欄僅供 constants/careData.ts 顯示用）
+ * 第二包（交通接送）自負比例依 TRANSPORT_REGIONS 各區 copayGeneral/copayMidLow 計算，不在此表。
  * device: 第三包（輔具及無障礙改造）的自負比例
  */
-const CARE_CO_PAY_RATES: Record<IncomeStatus, { base: number; transport: number; device: number }> = {
-  'general': { base: CO_PAY_RATES.general.care, transport: CO_PAY_RATES.general.transport, device: CO_PAY_RATES.general.device },
-  'mid-low': { base: CO_PAY_RATES.midLow.care, transport: CO_PAY_RATES.midLow.transport, device: CO_PAY_RATES.midLow.device },
-  'low': { base: CO_PAY_RATES.low.care, transport: CO_PAY_RATES.low.transport, device: CO_PAY_RATES.low.device },
+const CARE_CO_PAY_RATES: Record<IncomeStatus, { base: number; device: number }> = {
+  'general': { base: CO_PAY_RATES.general.care, device: CO_PAY_RATES.general.device },
+  'mid-low': { base: CO_PAY_RATES.midLow.care, device: CO_PAY_RATES.midLow.device },
+  'low': { base: CO_PAY_RATES.low.care, device: CO_PAY_RATES.low.device },
 };
 
 /**

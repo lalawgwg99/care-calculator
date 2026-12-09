@@ -153,6 +153,7 @@ export default function HiddenSavingsPanel({
           {savings.taxTotalDeduction === 0 && (
             <p className="text-[13px] text-ink2 py-2">勾選「子女有列報扶養長輩」後，才會算稅務減免</p>
           )}
+          <p className="text-[12px] text-ink2 pt-2">免稅額與扣除額用 115 年度（2026 年所得）標準：免稅額 101,000 元，滿 70 歲加碼至 151,500 元僅限本人、配偶及受扶養直系尊親屬；身心障礙特別扣除額 227,000 元。</p>
           {hasLongTermCareQualification && taxBracket >= 0.2 && (
             <p className="text-[12px] text-ink2 pt-2">適用稅率達 20% 時，長照特別扣除額受排富條款限制，本試算已不計入該 18 萬元。</p>
           )}

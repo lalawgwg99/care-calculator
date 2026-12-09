@@ -577,7 +577,7 @@ export default function FinancialReport({
                 step: "1",
                 title: "打長照專線",
                 desc: "告知長輩狀況，預約照管專員到府評估",
-                cta: (<span className="inline-flex items-center gap-1.5"><Icon name="phone" size={15} /> 1966（免費）</span>),
+                cta: (<span className="inline-flex items-center gap-1.5"><Icon name="phone" size={15} /> 1966（前 5 分鐘免費）</span>),
                 href: "tel:1966",
               },
               {
@@ -622,7 +622,7 @@ export default function FinancialReport({
         {/* LINE 分享 */}
         <a
           href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(SITE_URL)}&text=${encodeURIComponent(
-            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月；5 年政府共補助 ${formatMoney(total5YearGov)}。你也可以試算：${SITE_URL} 長照專線 1966 免費諮詢`
+            `我用長照計算機試算了「${getCareTypeName(careType)}」的費用：政府每月補助 ${formatMoney(monthlyGovSubsidy)}，家庭自付約 ${formatMoney(totalMonthlyBurden)}/月；5 年政府共補助 ${formatMoney(total5YearGov)}。你也可以試算：${SITE_URL} 長照專線 1966（前 5 分鐘免費）`
           )}`}
           target="_blank"
           rel="noopener noreferrer"
@@ -654,7 +654,7 @@ export default function FinancialReport({
               elderlyAssets > 0 ? `  長輩積蓄可撐：${monthsFromAssets} 個月` : '',
               ``,
               `試算工具：${SITE_URL}`,
-              `長照專線 1966（免費）`,
+              `長照專線 1966（前 5 分鐘免費）`,
             ].filter(Boolean).join('\n');
 
             window.gtag?.('event', 'report_shared', { method: 'share' in navigator ? 'native' : 'clipboard', care_type: careType });
