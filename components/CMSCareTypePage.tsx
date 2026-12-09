@@ -5,7 +5,7 @@ import { CMS_LEVEL_INFO, CARE_TYPE_INFO, INCOME_TYPE_INFO, CMS_LEVELS_STR, CARE_
 import { CMS_UNIQUE_CONTENT } from '@/constants/cmsUniqueContent';
 import CMSUniqueSection from '@/components/CMSUniqueSection';
 import { absoluteUrl, pageAlternates } from '@/lib/site';
-import { ASSISTIVE_DEVICE_GROUPS, TRANSPORT_REGIONS } from '@/lib/policyData';
+import { ASSISTIVE_DEVICE_GROUPS, TRANSPORT_REGIONS, copayAmount } from '@/lib/policyData';
 
 interface PageProps {
   params: { level: string; 'care-type': string };
@@ -91,18 +91,19 @@ function calculateSubsidy(level: CMSLevel, careType: CareType, incomeType: Incom
 
   const baseSubsidy = Math.round(levelInfo.subsidy * careInfo.subsidyRate);
   const copayRate = incomeInfo.copayRate;
-  const actualSubsidy = Math.round(baseSubsidy * (1 - copayRate));
-  const copay = baseSubsidy - actualSubsidy;
+  // 自付依給付辦法附表五備註小數點後無條件捨去；補助＝額度−自付
+  const copay = copayAmount(baseSubsidy, copayRate);
+  const actualSubsidy = baseSubsidy - copay;
 
   const defaultTransportQuota = TRANSPORT_REGIONS.region1.monthlyQuota;
   const transportCopayRate = incomeType === 'general' ? TRANSPORT_REGIONS.region1.copayGeneral : incomeType === 'mid-low' ? TRANSPORT_REGIONS.region1.copayMidLow : 0;
-  const transportCopay = levelInfo.hasTransport ? Math.round(defaultTransportQuota * transportCopayRate) : 0;
+  const transportCopay = levelInfo.hasTransport ? copayAmount(defaultTransportQuota, transportCopayRate) : 0;
   const transportSubsidy = levelInfo.hasTransport ? defaultTransportQuota - transportCopay : 0;
   const assistiveDeviceQuota = level >= 2 ? ASSISTIVE_DEVICE_GROUPS.group1.threeYearQuota : 0;
   const respiteYearly = levelInfo.respite;
   const respiteMonthly = Math.round(respiteYearly / 12);
-  const respiteSubsidy = Math.round(respiteMonthly * (1 - copayRate));
-  const respiteCopay = respiteMonthly - respiteSubsidy;
+  const respiteCopay = copayAmount(respiteYearly / 12, copayRate);
+  const respiteSubsidy = respiteMonthly - respiteCopay;
 
   return {
     baseSubsidy,
