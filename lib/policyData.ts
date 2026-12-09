@@ -77,6 +77,12 @@ export const CO_PAY_RATES = {
   low: { care: 0, device: 0 },
 } as const;
 
+// 部分負擔金額：依《長期照顧服務申請及給付辦法》附表五備註，小數點後無條件捨去。
+// 政府補助＝額度−自付（不要用額度×補助比率四捨五入，會差 1 元）。
+export function copayAmount(quota: number, rate: number): number {
+  return Math.floor(quota * rate);
+}
+
 // 115 年度（2026 年所得，2027 年 5 月申報）：財政部 114-11-27 台財稅字第 11404664070 號公告。
 // 70 歲加碼限本人、配偶及受扶養直系尊親屬；受扶養未成年子女免稅額同為 151,500。
 export const TAX_POLICY_2026_INCOME = {

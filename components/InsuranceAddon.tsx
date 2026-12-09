@@ -2,7 +2,7 @@
 
 import Icon, { type IconName } from "@/components/Icon";
 import { useState, useMemo } from "react";
-import { CMS_CARE_QUOTAS } from "@/lib/policyData";
+import { CMS_CARE_QUOTAS, copayAmount } from "@/lib/policyData";
 
 declare global {
   interface Window { gtag?: (...args: unknown[]) => void; }
@@ -34,13 +34,13 @@ export default function InsuranceAddon({
   const [insurance, setInsurance] = useState(10000);
   const [incomeType, setIncomeType] = useState<"general" | "mid-low" | "low">("general");
 
-  const govShare = 1 - SELF_PAY_RATE[incomeType];
   const totalCost = CMS_TYPICAL_COSTS[cmsLevel] ?? 0;
 
   const quota = CMS_CARE_QUOTAS[cmsLevel as keyof typeof CMS_CARE_QUOTAS] ?? 0;
+  // 補助＝額度−自付；自付依給付辦法附表五備註小數點後無條件捨去（copayAmount）
   const govSubsidy = useMemo(() => {
-    return Math.min(totalCost, Math.round(quota * govShare));
-  }, [quota, govShare, totalCost]);
+    return Math.min(totalCost, quota - copayAmount(quota, SELF_PAY_RATE[incomeType]));
+  }, [quota, incomeType, totalCost]);
   const quotaCopay = Math.max(0, Math.min(totalCost, quota) - govSubsidy);
   const overQuota = Math.max(0, totalCost - quota);
 
