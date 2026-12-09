@@ -60,7 +60,7 @@ export default function EmergencyAccordion() {
                 {
                   num: "3",
                   title: "申請緊急喘息服務",
-                  desc: "長輩已有長照資格，打 1966 申請「緊急喘息」，最快 24 小時內安排替代照顧。",
+                  desc: "長輩已有長照資格，立即洽個管師（A 單位）或打 1966 詢問臨時喘息調度；實際到場時效依各縣市人力與床位量能，沒有法定的 24 小時保證。急需替代人力可併洽勞動部自費「多元陪伴照顧服務」。",
                   cta: null,
                   ctaIcon: null,
                   href: null,

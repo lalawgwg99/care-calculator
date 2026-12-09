@@ -42,7 +42,9 @@ const FOREIGN_CAREGIVER_REAL_COSTS = [
   { label: "就業安定費（一般家庭看護工）", amount: FOREIGN_CAREGIVER_2026.employmentStabilityFee },
   { label: "健保費（2026 第一級雇主負擔估算）", amount: FOREIGN_CAREGIVER_2026.employerNhiEstimate },
   { label: "休假日工作加給估算（每月 4 日）", amount: 2668 },
-  { label: "仲介費月攤+機票費月攤", amount: 800 },
+  { label: "職災保險（雇主全額負擔）", amount: 56 },
+  { label: "意外險月攤（年費約 400）", amount: 33 },
+  { label: "仲介服務費月攤（法定上限每年 2,000）", amount: 167 },
 ];
 const FOREIGN_REAL_MONTHLY = FOREIGN_CAREGIVER_REAL_COSTS.reduce((s, i) => s + i.amount, 0);
 
@@ -308,7 +310,7 @@ export default function FinancialReport({
                         當月入住達該月日曆天數一半即認列 1 個月，不再需要全年累計 180 天。
                       </p>
                       <p className="text-[13px] text-ink2 leading-relaxed">
-                        <strong className="text-ink">撥款時程：</strong>一年撥款兩次——1–8 月份預計 11 月底前核撥，9–12 月份預計隔年 1 月底前核撥。
+                        <strong className="text-ink">撥款時程：</strong>按月認列、一年分兩期檢核撥付（上半年、下半年），實際入帳依各縣市審核進度；115 年度申請受理至 12 月 16 日。
                         追溯自 2026/1/1，2026/9/14 起開放申請。
                       </p>
                     </div>

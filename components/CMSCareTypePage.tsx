@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const title = `CMS第${level}級${careInfo.name}補助多少錢？長照3.0每月補助與自付額試算`;
   const generalCalc = calculateSubsidy(level, careType as CareType, 'general');
   const description = generalCalc
-    ? `CMS 第${level}級選${careInfo.name}：政府每月補助約 $${generalCalc.actualSubsidy.toLocaleString()}、一般戶自付約 $${generalCalc.copay.toLocaleString()}。含交通、喘息、輔具額度與三種收入身分對照。`
+    ? `CMS 第${level}級選${careInfo.name}：政府每月補助約 $${generalCalc.actualSubsidy.toLocaleString()}、第三類（一般戶）自付約 $${generalCalc.copay.toLocaleString()}。含交通、喘息、輔具額度與三類長照身分對照。`
     : `CMS 第${level}級選${careInfo.name}：補助與自付金額、三種收入身分對照，含交通、喘息、輔具額度。`;
   const pathname = `/cms${level}/${careType}`;
 
@@ -159,7 +159,7 @@ export default function CMSCareTypePage({ params }: PageProps) {
         <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
           <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-5 sm:px-8 py-5 sm:py-6 border-b border-orange-100/50">
             <h2 className="text-[22px] font-bold text-apple-gray-900">
-              {careInfo.name}補助計算（一般戶）
+              {careInfo.name}補助計算（第三類・一般戶）
             </h2>
             <p className="text-[15px] text-amber-800/60 mt-1">
               {levelInfo.name} | 自負額比例 {level === 1 ? '無補助' : '16%'}
@@ -173,7 +173,7 @@ export default function CMSCareTypePage({ params }: PageProps) {
                   CMS 第 1 級還沒有長照給付
                 </h3>
                 <p className="text-[15px] text-apple-gray-500">
-                  第 1 級是輕度失能，四包錢（照顧服務、交通接送、輔具、喘息）都要 2 級以上才有。<br />
+                  第 1 級是未失能，不納入長照給付範圍；四包錢（照顧服務、交通接送、輔具、喘息）都要 2 級以上才有。可以先用社區巷弄長照站（C 據點）的預防延緩失能服務。<br />
                   現在能做的是打 1966，請照管中心轉介社區據點（共餐、健康促進、延緩失能課程）；狀況變差時可以申請複評。
                 </p>
               </div>

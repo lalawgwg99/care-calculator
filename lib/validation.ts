@@ -14,7 +14,7 @@ export const CareBudgetInputSchema = z.object({
     .min(1, 'CMS 等級請選 1–8 級')
     .max(8, 'CMS 等級請選 1–8 級'),
   incomeStatus: z.enum(['general', 'mid-low', 'low'], {
-    message: '收入身分請選一般戶、長照中低收入戶（第二類）或低收入戶',
+    message: '長照身分別請選第三類（一般戶）、第二類（中低老人津貼／身障生活補助）或第一類（列冊低收、中低收）',
   }),
   careType: z.enum(['home-care', 'day-care', 'foreign-caregiver', 'institution'], {
     message: '照顧方式請選居家照顧、日間照顧、外籍看護或住宿機構',

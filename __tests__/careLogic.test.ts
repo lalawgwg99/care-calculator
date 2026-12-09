@@ -300,16 +300,16 @@ describe('careLogic 核心計算邏輯測試', () => {
 
   describe('輔助函數測試', () => {
     test('getCMSLevelName 返回正確名稱', () => {
-      expect(getCMSLevelName(1)).toBe('輕度失能');
+      expect(getCMSLevelName(1)).toBe('未失能');
       expect(getCMSLevelName(3)).toBe('中度失能');
       expect(getCMSLevelName(5)).toBe('重度失能');
       expect(getCMSLevelName(7)).toBe('極重度失能');
     });
 
     test('getIncomeStatusName 返回正確名稱', () => {
-      expect(getIncomeStatusName('general')).toBe('一般戶');
-      expect(getIncomeStatusName('mid-low')).toBe('長照中低收入戶（第二類）');
-      expect(getIncomeStatusName('low')).toBe('低收入戶');
+      expect(getIncomeStatusName('general')).toBe('第三類（一般戶）');
+      expect(getIncomeStatusName('mid-low')).toBe('第二類（中低老人津貼／身障生活補助）');
+      expect(getIncomeStatusName('low')).toBe('第一類（列冊低收、中低收）');
     });
 
     test('getCareTypeName 返回正確名稱', () => {

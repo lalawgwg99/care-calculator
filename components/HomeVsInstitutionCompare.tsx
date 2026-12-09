@@ -132,9 +132,9 @@ export default function HomeVsInstitutionCompare() {
                 onChange={(e) => setIncomeStatus(e.target.value as IncomeStatus)}
                 className="mt-1 w-full rounded-lg border border-apple-gray-200 px-3 py-2 text-[15px] text-apple-gray-900 focus:outline-none focus:ring-2 focus:ring-teal-500/40"
               >
-                <option value="general">一般戶</option>
-                <option value="mid-low">長照中低收入戶（第二類）</option>
-                <option value="low">低收入戶</option>
+                <option value="general">第三類（一般戶）</option>
+                <option value="mid-low">第二類（中低老人津貼／身障生活補助）</option>
+                <option value="low">第一類（列冊低收、中低收）</option>
               </select>
             </label>
             <label className="block">

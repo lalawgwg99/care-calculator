@@ -18,7 +18,7 @@ function fmt(n: number) {
 const CMS_TYPICAL_COSTS: Record<number, number> = {
   2: 12000, 3: 18000, 4: 25000, 5: 32000, 6: 42000, 7: 55000, 8: 70000,
 };
-// 自付比例（與本站試算一致）：一般戶 16%、中低收入戶 5%、低收入戶 0%
+// 自付比例（與本站試算一致，給付辦法第 14 條）：第三類 16%、第二類 5%、第一類 0%
 const SELF_PAY_RATE = { general: 0.16, "mid-low": 0.05, low: 0 } as const;
 
 interface InsuranceAddonProps {
@@ -101,7 +101,7 @@ export default function InsuranceAddon({
                 incomeType === t ? "text-brand border-brand" : "text-ink2 border-transparent hover:text-ink"
               }`}
             >
-              {t === "general" ? "一般戶" : t === "mid-low" ? "中低收入" : "低收入戶"}
+              {t === "general" ? "第三類（一般戶）" : t === "mid-low" ? "第二類" : "第一類（列冊低收、中低收）"}
             </button>
           ))}
         </div>

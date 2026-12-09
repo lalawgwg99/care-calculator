@@ -21,7 +21,8 @@ interface PathwayComparisonProps {
 }
 
 // 外籍看護真實月支出（含薪資、安定費、健保、加班、仲介）
-const FOREIGN_CAREGIVER_EXTRA = 26896;
+// 外看每月現金支出（與外看工具頁口徑一致）：月薪 20,000＋休假加給 2,668＋就安費 2,000＋健保 1,428＋職災 56＋意外險月攤 33＋仲介服務費月攤 167
+const FOREIGN_CAREGIVER_EXTRA = 26352;
 
 export default function PathwayComparison({ cmsLevel, incomeStatus, transportRegion, assistiveDeviceGroup, onSelectPathway, initialSelectedPathway, isExistingResident, hasModerateDisabilityCert, onExistingResidentChange, onDisabilityCertChange }: PathwayComparisonProps) {
   const options = { transportRegion, assistiveDeviceGroup, isExistingResident, hasModerateDisabilityCert };
@@ -232,7 +233,7 @@ export default function PathwayComparison({ cmsLevel, incomeStatus, transportReg
               還不需要用到長照補助
             </h2>
             <p className="text-[16px] text-ink2 leading-relaxed mb-5 max-w-xl">
-              CMS 第 1 級是輕度失能，<strong className="text-ink">還沒到補助門檻</strong>（要 CMS 2 級以上）。現在可以先做這些事：
+              CMS 第 1 級是未失能，<strong className="text-ink">不納入長照給付範圍</strong>（要 CMS 2 級以上才有給付）。現在可以先做這些事：
             </p>
             <ul>
               {[

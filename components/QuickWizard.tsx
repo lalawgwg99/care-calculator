@@ -29,9 +29,9 @@ const CMS_OPTIONS: Option<CMSLevel>[] = [
 ];
 
 const INCOME_OPTIONS: Option<IncomeStatus>[] = [
-  { value: "general", title: "一般家庭", desc: "沒有中低收、低收證明" },
-  { value: "mid-low", title: "長照中低收入戶（第二類）", desc: "領中低收入老人津貼或身障生活補助。列冊中低收入戶算第一類，免自付。" },
-  { value: "low", title: "低收入戶", desc: "有縣市政府核定的證明" },
+  { value: "general", title: "第三類（一般戶）", desc: "不屬於第一、二類的一般家庭" },
+  { value: "mid-low", title: "第二類", desc: "領中低收入老人生活津貼（第 2 款）或身心障礙者生活補助。列冊中低收入戶算第一類，免自付。" },
+  { value: "low", title: "第一類", desc: "列冊低收入戶、中低收入戶，或領中低收入老人生活津貼第 1 款。免部分負擔。" },
 ];
 
 const QUESTIONS = ["長輩現在主要在哪裡接受照顧？", "長輩的生活自理狀況比較像哪一種？", "家裡的收入狀況是？"];

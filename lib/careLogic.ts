@@ -223,7 +223,7 @@ export function isValidCareType(type: string): type is CareType {
  */
 export function getCMSLevelName(level: CMSLevel): string {
   const names: Record<CMSLevel, string> = {
-    1: '輕度失能',
+    1: '未失能',
     2: '輕度失能',
     3: '中度失能',
     4: '中度失能',
@@ -240,12 +240,12 @@ export function getCMSLevelName(level: CMSLevel): string {
  */
 export function getIncomeStatusName(status: IncomeStatus): string {
   const names: Record<IncomeStatus, string> = {
-    'general': '一般戶',
-    // 給付辦法第 14 條：5% 的是第二類「長照中低收入戶」（領中低收入老人
-    // 津貼第 2 款或身障生活補助者）；列冊中低收入戶屬第一類、免部分負擔。
-    // 舊稱「中低收入戶」易誤導，2026-11-09 稽核改稱第二類。
-    'mid-low': '長照中低收入戶（第二類）',
-    'low': '低收入戶',
+    // 給付辦法第 14 條長照身分別：第一類＝列冊低收入戶、中低收入戶或領
+    // 中低收入老人生活津貼第 1 款者（免部分負擔）；第二類＝領中低收入
+    // 老人生活津貼第 2 款或身心障礙者生活補助者；第三類＝其他（一般戶）。
+    'general': '第三類（一般戶）',
+    'mid-low': '第二類（中低老人津貼／身障生活補助）',
+    'low': '第一類（列冊低收、中低收）',
   };
   return names[status];
 }

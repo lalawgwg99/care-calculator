@@ -54,8 +54,8 @@ export interface SubsidyRuleData {
 export const CMS_LEVELS: CMSLevelData[] = [
   {
     level: 1,
-    name: "輕度失能",
-    description: "日常生活活動能力輕微受限",
+    name: "未失能",
+    description: "身體或心智未失能，不納入長照給付範圍",
   },
   {
     level: 2,

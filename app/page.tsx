@@ -23,9 +23,9 @@ declare global {
 const STORAGE_KEY = "care-calc-last-v1";
 const WIZARD_KEY = "care-calc-wizard-v1";
 const INCOME_LABELS: Record<IncomeStatus, string> = {
-  general: "一般戶",
-  "mid-low": "中低收入",
-  low: "低收入戶",
+  general: "第三類（一般戶）",
+  "mid-low": "第二類（中低老人津貼／身障生活補助）",
+  low: "第一類（列冊低收、中低收）",
 };
 const StepLoader = () => (
   <div className="flex justify-center items-center py-24" role="status" aria-label="載入中">
@@ -550,7 +550,7 @@ export default function Home() {
               </div>
             </div>
             <p className="text-[12px] text-ink2 mt-4">
-              補助合計包含照顧、交通和喘息（喘息為年額度按月攤算；交通以第一區 30% 試算，其他分區自付較低）。實際帳單依各照顧組合逐項計算、部分負擔小數無條件捨去，金額以照管中心核定為準。
+              以上為額度用滿的上限估算：補助合計包含照顧、交通和喘息（喘息為年額度按月攤算；交通以第一區 30% 試算，其他分區自付較低）。實際帳單依各照顧組合單次逐項計算、部分負擔小數無條件捨去，實付不會高於這裡的自付上限，金額以照管中心核定為準。
             </p>
           </div>
         </section>

@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `CMS 第${level}級補助多少錢？長照 ${levelInfo.name} 補助試算 | 長照3.0`,
-    description: `CMS 第${level}級（${levelInfo.name}）照顧服務額度每月 $${levelInfo.subsidy.toLocaleString()}。這頁列交通、輔具、喘息額度，點進四種照顧方式看一般戶、中低收入戶、低收入戶各要自付多少。`,
+    description: `CMS 第${level}級（${levelInfo.name}）照顧服務額度每月 $${levelInfo.subsidy.toLocaleString()}。這頁列交通、輔具、喘息額度，點進四種照顧方式看第三類（一般戶）、第二類、第一類（列冊低收、中低收）各要自付多少。`,
     alternates: pageAlternates(pathname),
     keywords: [
       `CMS第${level}級補助`,
@@ -101,7 +101,7 @@ export default function CMSLevelPage({ params }: PageProps) {
               第{level}級補助總覽
             </h2>
             <p className="text-[15px] text-amber-800/60 mt-1">
-              {levelInfo.name} | 一般戶自負額16%
+              {levelInfo.name} | 第三類（一般戶）自付 16%
             </p>
           </div>
           <div className="p-5 sm:p-8">

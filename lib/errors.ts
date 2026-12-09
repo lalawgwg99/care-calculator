@@ -23,7 +23,7 @@ export const ErrorMessages = {
   INVALID_INCOME_STATUS: {
     code: 'INVALID_INCOME_STATUS',
     message: 'Invalid income status',
-    userMessage: '先選收入身分：一般戶、長照中低收入戶（第二類）或低收入戶。',
+    userMessage: '先選長照身分別：第三類（一般戶）、第二類（中低老人津貼／身障生活補助）或第一類（列冊低收、中低收）。',
   },
   INVALID_CARE_TYPE: {
     code: 'INVALID_CARE_TYPE',

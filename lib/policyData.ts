@@ -30,10 +30,10 @@ export const TRANSPORT_REGIONS: Record<
   { label: string; monthlyQuota: number; description: string; copayGeneral: number; copayMidLow: number }
 > = {
   // 部分負擔比率：《長期照顧服務申請及給付辦法》附表五（第一區 30%/10%、第二區 27%/9%、第三區 25%/8%、第四區 21%/7%）
-  region1: { label: "第一區", monthlyQuota: 1680, description: "一般戶自付 30%・中低收 10%", copayGeneral: 0.30, copayMidLow: 0.10 },
-  region2: { label: "第二區", monthlyQuota: 1840, description: "一般戶自付 27%・中低收 9%", copayGeneral: 0.27, copayMidLow: 0.09 },
-  region3: { label: "第三區", monthlyQuota: 2000, description: "一般戶自付 25%・中低收 8%", copayGeneral: 0.25, copayMidLow: 0.08 },
-  region4: { label: "第四區", monthlyQuota: 2400, description: "原鄉、離島等指定地區・一般戶自付 21%・中低收 7%", copayGeneral: 0.21, copayMidLow: 0.07 },
+  region1: { label: "第一區", monthlyQuota: 1680, description: "第三類自付 30%・第二類 10%・第一類 0%", copayGeneral: 0.30, copayMidLow: 0.10 },
+  region2: { label: "第二區", monthlyQuota: 1840, description: "第三類自付 27%・第二類 9%・第一類 0%", copayGeneral: 0.27, copayMidLow: 0.09 },
+  region3: { label: "第三區", monthlyQuota: 2000, description: "第三類自付 25%・第二類 8%・第一類 0%", copayGeneral: 0.25, copayMidLow: 0.08 },
+  region4: { label: "第四區", monthlyQuota: 2400, description: "原鄉、離島等指定地區・第三類自付 21%・第二類 7%・第一類 0%", copayGeneral: 0.21, copayMidLow: 0.07 },
 };
 
 export const ASSISTIVE_DEVICE_GROUPS: Record<
