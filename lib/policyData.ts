@@ -115,16 +115,6 @@ export function caregiverOvertimeDailyWage(monthlyWage: number): number {
   return Math.round(monthlyWage / 30);
 }
 
-/**
- * 部分負擔金額：依《長期照顧服務申請及給付辦法》附表五備註
- * 「部分負擔費用以小數點後無條件捨去計算」——自付額 = floor(額度 × 自付比率)，
- * 政府補助 = 額度 − 自付額。不可用四捨五入（CMS4 一般戶：18,580×16%=2,972.8，
- * 官方自付 2,972、補助 15,608；四捨五入會變 2,973/15,607，差 1 元）。
- */
-export function copayAmount(quota: number, copayRate: number): number {
-  return Math.floor(quota * copayRate);
-}
-
 export function getRespiteYearlyQuota(cmsLevel: number): number {
   if (cmsLevel >= 7 && cmsLevel <= 8) return RESPITE_YEARLY_QUOTAS.highNeed;
   if (cmsLevel >= 2 && cmsLevel <= 6) return RESPITE_YEARLY_QUOTAS.standard;

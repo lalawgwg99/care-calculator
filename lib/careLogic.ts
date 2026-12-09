@@ -4,7 +4,6 @@ import {
   CO_PAY_RATES,
   POLICY_VERSION,
   TRANSPORT_REGIONS,
-  copayAmount,
   getRespiteYearlyQuota,
   type AssistiveDeviceGroup,
   type TransportRegion,
@@ -133,9 +132,14 @@ export function calculateCareBudget(
     baseQuota = baseQuota * 0.3;
   }
 
-  // 計算第一包錢的補助與自付額（部分負擔無條件捨去，見 policyData.copayAmount）
-  const outOfPocketCare = copayAmount(baseQuota, rates.base);
-  const subsidyCare = baseQuota - outOfPocketCare;
+  // 部分負擔捨入：依《長期照顧服務申請及給付辦法》附表五備註「小數點後無條件捨去」，
+  // 逐包捨去自付額，補助＝額度－自付（不用四捨五入，避免與官方結算差 1 元）
+  const copayOf = (quota: number, rate: number) => Math.floor(quota * rate);
+  const subsidyOf = (quota: number, rate: number) => quota - copayOf(quota, rate);
+
+  // 計算第一包錢的補助與自付額
+  const subsidyCare = subsidyOf(baseQuota, rates.base);
+  const outOfPocketCare = copayOf(baseQuota, rates.base);
 
   // ========================================================================
   // 第二包：交通接送服務 (每月額度)
@@ -148,8 +152,8 @@ export function calculateCareBudget(
 
   if (hasTransport) {
     const transportQuota = transportQuotaMonthly;
-    outOfPocketTransport = copayAmount(transportQuota, transportCopayRate);
-    subsidyTransport = transportQuota - outOfPocketTransport;
+    subsidyTransport = subsidyOf(transportQuota, transportCopayRate);
+    outOfPocketTransport = copayOf(transportQuota, transportCopayRate);
   }
 
   // ========================================================================
@@ -160,14 +164,17 @@ export function calculateCareBudget(
   const respiteQuotaYearly = getRespiteYearlyQuota(cmsLevel);
 
   const respiteQuotaMonthly = respiteQuotaYearly / 12;
-  const outOfPocketRespite = copayAmount(respiteQuotaMonthly, rates.base);
-  const subsidyRespite = Math.round(respiteQuotaMonthly) - outOfPocketRespite;
+  const subsidyRespite = subsidyOf(respiteQuotaMonthly, rates.base);
+  const outOfPocketRespite = copayOf(respiteQuotaMonthly, rates.base);
 
   // ========================================================================
-  // 總結每月費用
+  // 總結每月費用（自付逐包捨去後加總；補助加總後捨去小數，維持整數元）
   // ========================================================================
-  const totalSubsidyMonthly = subsidyCare + subsidyTransport + subsidyRespite;
-  const outOfPocketMonthly = outOfPocketCare + outOfPocketTransport + outOfPocketRespite;
+  const totalSubsidyMonthly = Math.floor(
+    subsidyCare + subsidyTransport + subsidyRespite
+  );
+  const outOfPocketMonthly =
+    outOfPocketCare + outOfPocketTransport + outOfPocketRespite;
 
   // ========================================================================
   // 第三包：輔具及居家無障礙環境改善 (三年額度)
