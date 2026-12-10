@@ -422,10 +422,6 @@ export default function CareReport() {
 
       {/* 相關工具 */}
       <section className="mt-5 grid sm:grid-cols-2 gap-3 print:hidden">
-        <Link href="/tools/discharge-checklist" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
-          <div className="font-semibold text-[14px] text-apple-gray-900">出院準備倒數待辦清單</div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">出院前 7 天到出院後 3 天的待辦，逐項打勾</div>
-        </Link>
         <Link href="/tools/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">在宅 vs 機構總成本比較</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">改耗材、請假天數、機構月費，細調兩邊的每月總自付</div>

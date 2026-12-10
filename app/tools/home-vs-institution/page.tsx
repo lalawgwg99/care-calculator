@@ -87,13 +87,13 @@ export default function HomeVsInstitutionPage() {
           <div className="font-semibold text-[14px] text-apple-gray-900">長照四包錢主試算</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">先算政府每月補助多少、自付多少</div>
         </Link>
-        <Link href="/tools/facility-costs" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
-          <div className="font-semibold text-[14px] text-apple-gray-900">機構費用行情</div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">各縣市官方核定的護理之家收費上限</div>
+        <Link href="/tools/institution-subsidy" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
+          <div className="font-semibold text-[14px] text-apple-gray-900">住宿機構補助試算</div>
+          <div className="text-[12px] text-apple-gray-500 mt-1">選資格、月費和月數，算每年補助與每月實付</div>
         </Link>
-        <Link href="/tools/facility-checklist" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
-          <div className="font-semibold text-[14px] text-apple-gray-900">機構挑選檢核表</div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">參觀機構前、中、後要確認的事項</div>
+        <Link href="/blog/institution-vs-home-care-comparison" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
+          <div className="font-semibold text-[14px] text-apple-gray-900">住機構 vs 在家照顧怎麼選</div>
+          <div className="text-[12px] text-apple-gray-500 mt-1">費用、照顧人力、生活品質一次比清楚</div>
         </Link>
       </section>
     </main>
