@@ -20,6 +20,9 @@ export default function Footer() {
             <p className="text-[12px] text-ink3 leading-relaxed">
               資料依據：衛生福利部公開資訊｜最後核對 {POLICY_VERSION}
             </p>
+            <p className="text-[12px] text-ink3 leading-relaxed mt-2">
+              聯絡我們：<a href="mailto:mumu9988@muse.ai" className="hover:underline underline-offset-4">mumu9988@muse.ai</a>
+            </p>
           </div>
 
           {/* 中欄：快速連結 */}
