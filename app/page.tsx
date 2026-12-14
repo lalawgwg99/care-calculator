@@ -399,9 +399,9 @@ export default function Home() {
         <div>
           {([
             { href: "/insurance", icon: "shield", label: "保險補充計算", desc: "長照保險補不補得起缺口" },
-            { href: "/tools/foreign-caregiver", icon: "users", label: "外籍看護費用與資格", desc: "先測資格，再算每月要付多少" },
-            { href: "/tools/institution-subsidy", icon: "coins", label: "住宿機構補助試算", desc: "選資格、月費和月數，算每年補助" },
-            { href: "/tools/home-vs-institution", icon: "scale", label: "在宅 vs 機構總成本比較", desc: "兩邊每月實付並排比" },
+            { href: "https://taicalc.com/care/foreign-caregiver", icon: "users", label: "外籍看護費用與資格", desc: "先測資格，再算每月要付多少" },
+            { href: "https://taicalc.com/care/institution-subsidy", icon: "coins", label: "住宿機構補助試算", desc: "選資格、月費和月數，算每年補助" },
+            { href: "https://taicalc.com/care/home-vs-institution", icon: "scale", label: "在宅 vs 機構總成本比較", desc: "兩邊每月實付並排比" },
           ] as { href: string; icon: IconName; label: string; desc: string }[]).map((tool) => (
             <Link
               key={tool.href}

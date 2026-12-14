@@ -1,5 +1,14 @@
-https://care.taicalc.com/* https://carepilot1966.com/:splat 301
-http://care.taicalc.com/* https://carepilot1966.com/:splat 301
+# 2026-12-14：care.taicalc.com 子網域改指 TaiCalc 長照專區（host 限定，不影響 carepilot1966.com 本站）
+https://care.taicalc.com/tools/foreign-caregiver https://taicalc.com/care/foreign-caregiver 301
+https://care.taicalc.com/tools/institution-subsidy https://taicalc.com/care/institution-subsidy 301
+https://care.taicalc.com/tools/home-vs-institution https://taicalc.com/care/home-vs-institution 301
+https://care.taicalc.com/blog/foreign-caregiver-cost-2026 https://taicalc.com/blog/foreign-caregiver-cost-2026 301
+https://care.taicalc.com/blog/institution-subsidy-18k-2026-new https://taicalc.com/blog/institution-subsidy-18k-2026-new 301
+https://care.taicalc.com/blog/ltc-4-packages-explained https://taicalc.com/blog/ltc-4-packages-explained 301
+https://care.taicalc.com/blog/cms-benefit-chart-2026 https://taicalc.com/blog/cms-benefit-chart-2026 301
+https://care.taicalc.com/blog/institution-vs-home-care-comparison https://taicalc.com/blog/institution-vs-home-care-comparison 301
+https://care.taicalc.com/* https://taicalc.com/care 301
+http://care.taicalc.com/* https://taicalc.com/care 301
 # 2026-11-22：舊站四包錢試算頁已下架（GSC 13 筆 /tools/four-package?cms= 皆 404，其中「四包錢試算」查詢排名 3.7），導回首頁試算器
 /tools/four-package* / 301
 
@@ -23,18 +32,18 @@ http://care.taicalc.com/* https://carepilot1966.com/:splat 301
 /tools/dementia-guide /blog/dementia-care-subsidy-guide 301
 /tools/dementia-sim /blog/dementia-care-subsidy-guide 301
 /tools/discharge-checklist /tools/care-report 301
-/tools/facility-checklist /tools/home-vs-institution 301
-/tools/facility-costs /tools/home-vs-institution 301
+/tools/facility-checklist https://taicalc.com/care/home-vs-institution 301
+/tools/facility-costs https://taicalc.com/care/home-vs-institution 301
 /tools/medical-prep /tools/care-report 301
 /tools/reablement /blog/cms-level-assessment-guide 301
 
 # 2026-12-10 瘦身方案 A：下架部落格 24 篇
 /blog/emergency-discharge-care-plan /tools/care-report 301
 /blog/stroke-recovery-care-plan /blog/cms-level-assessment-guide 301
-/blog/assistive-device-subsidy-guide /blog/ltc-4-packages-explained 301
+/blog/assistive-device-subsidy-guide https://taicalc.com/blog/ltc-4-packages-explained 301
 /blog/mutual-respite-care-2026 /blog/respite-care-application-guide 301
-/blog/ltc-transport-subsidy-guide /blog/ltc-4-packages-explained 301
-/blog/ltc-3-0-ten-year-plan-guide /blog/ltc-4-packages-explained 301
+/blog/ltc-transport-subsidy-guide https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/ltc-3-0-ten-year-plan-guide https://taicalc.com/blog/ltc-4-packages-explained 301
 /blog/family-caregiver-support-services-guide /blog/respite-care-application-guide 301
 /blog/small-scale-multifunctional-services-guide /blog/daycare-cost-guide 301
 /blog/pac-post-acute-care-guide /blog/cms-level-assessment-guide 301
@@ -42,15 +51,25 @@ http://care.taicalc.com/* https://carepilot1966.com/:splat 301
 /blog/advance-care-planning-guide /blog 301
 /blog/hospice-intent-form-guide /blog 301
 /blog/foreign-caregiver-transfer-vs-recruitment /blog/foreign-caregiver-application-guide 301
-/blog/home-care-ba-codes-guide /blog/ltc-4-packages-explained 301
-/blog/family-care-home-bc-codes-guide /blog/ltc-4-packages-explained 301
-/blog/professional-services-c-codes-guide /blog/ltc-4-packages-explained 301
+/blog/home-care-ba-codes-guide https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/family-care-home-bc-codes-guide https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/professional-services-c-codes-guide https://taicalc.com/blog/ltc-4-packages-explained 301
 /blog/respite-service-g-codes-guide /blog/respite-care-application-guide 301
-/blog/aa-codes-surcharge-guide /blog/ltc-4-packages-explained 301
-/blog/bd-codes-community-services-guide /blog/ltc-4-packages-explained 301
-/blog/ef-codes-assistive-device-guide /blog/ltc-4-packages-explained 301
+/blog/aa-codes-surcharge-guide https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/bd-codes-community-services-guide https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/ef-codes-assistive-device-guide https://taicalc.com/blog/ltc-4-packages-explained 301
 /blog/frailty-prevention-guide /blog/cms-level-assessment-guide 301
 /blog/ltc-insurance-vs-public-ltc-guide /insurance 301
-/blog/care-institution-evaluation-guide /blog/institution-vs-home-care-comparison 301
+/blog/care-institution-evaluation-guide https://taicalc.com/blog/institution-vs-home-care-comparison 301
 /blog/indigenous-rural-long-term-care-guide /blog 301
 /blog/dementia-bpsd-care-guide /blog/dementia-care-subsidy-guide 301
+
+# 2026-12-14：核心 3 工具＋5 文章搬 TaiCalc 長照專區（頁面內容保留，只加跳轉）
+/tools/foreign-caregiver https://taicalc.com/care/foreign-caregiver 301
+/tools/institution-subsidy https://taicalc.com/care/institution-subsidy 301
+/tools/home-vs-institution https://taicalc.com/care/home-vs-institution 301
+/blog/foreign-caregiver-cost-2026 https://taicalc.com/blog/foreign-caregiver-cost-2026 301
+/blog/institution-subsidy-18k-2026-new https://taicalc.com/blog/institution-subsidy-18k-2026-new 301
+/blog/ltc-4-packages-explained https://taicalc.com/blog/ltc-4-packages-explained 301
+/blog/cms-benefit-chart-2026 https://taicalc.com/blog/cms-benefit-chart-2026 301
+/blog/institution-vs-home-care-comparison https://taicalc.com/blog/institution-vs-home-care-comparison 301

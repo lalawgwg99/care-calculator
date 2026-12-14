@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-// 2026-12-10 瘦身：工具 18 支留 5 支（首頁試算＋以下 4 支），其餘已下架並 301 導向。
+// 2026-12-10 瘦身留 5 支；2026-12-14 外看／機構補助／在宅 vs 機構搬 TaiCalc 長照專區，連結直接指新網址、舊網址 301。
 const TOOL_GROUPS = [
   {
     title: "費用試算",
@@ -29,19 +29,19 @@ const TOOL_GROUPS = [
         desc: "輸入等級與收入身分，30 秒算出政府補助多少、自己要貼多少",
       },
       {
-        href: "/tools/home-vs-institution",
+        href: "https://taicalc.com/care/home-vs-institution",
         icon: "scale" as IconName,
         title: "在宅 vs 機構總成本比較",
         desc: "輸入等級與機構月費，兩邊每月實付並排比",
       },
       {
-        href: "/tools/foreign-caregiver",
+        href: "https://taicalc.com/care/foreign-caregiver",
         icon: "users" as IconName,
         title: "外籍看護費用與資格",
         desc: "先測資格，再算每月要付多少；含休假與管理提醒",
       },
       {
-        href: "/tools/institution-subsidy",
+        href: "https://taicalc.com/care/institution-subsidy",
         icon: "coins" as IconName,
         title: "住宿式機構補助試算器",
         desc: "選資格、月費和月數，算每年補助與每月實付",

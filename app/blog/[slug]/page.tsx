@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { BLOG_POSTS, getBlogPost, type BlogPost, type ContentBlock } from "@/constants/blogPosts";
+import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC, getBlogPost, type BlogPost, type ContentBlock } from "@/constants/blogPosts";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 import { POLICY_SOURCES, POLICY_VERSION } from "@/lib/policyData";
 
@@ -295,7 +295,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             {getRelatedPosts(post).map((related) => (
               <Link
                 key={related.slug}
-                href={`/blog/${related.slug}`}
+                href={MOVED_BLOG_TO_TAICALC[related.slug] ?? `/blog/${related.slug}`}
                 className="bg-white rounded-[14px] p-5 border border-apple-gray-200/60 shadow-sm hover:shadow-apple-warm hover:border-orange-200/60 transition-all group"
               >
                 <span className="text-[11px] font-semibold bg-orange-50 text-orange-600 px-2 py-0.5 rounded-md">

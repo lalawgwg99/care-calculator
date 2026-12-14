@@ -1,5 +1,5 @@
 import { MetadataRoute } from "next";
-import { BLOG_POSTS } from "@/constants/blogPosts";
+import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC } from "@/constants/blogPosts";
 import { SITE_URL } from "@/lib/site";
 
 const BASE_URL = SITE_URL;
@@ -35,7 +35,8 @@ const CMS_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // 博客文章条目
-  const blogEntries = BLOG_POSTS.map((post) => ({
+  // 已搬 TaiCalc 的文章不進 sitemap（舊網址 301 過去）
+  const blogEntries = BLOG_POSTS.filter((post) => !(post.slug in MOVED_BLOG_TO_TAICALC)).map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
     lastModified: new Date(post.updatedAt),
     changeFrequency: "monthly" as const,
@@ -82,24 +83,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
-    // 工具子页面
-    {
-      url: `${BASE_URL}/tools/home-vs-institution`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+    // 工具子页面（外看／機構補助／在宅 vs 機構已搬 TaiCalc，舊網址 301，不進 sitemap）
     {
       url: `${BASE_URL}/tools/care-report`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/foreign-caregiver`,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/tools/institution-subsidy`,
       changeFrequency: "monthly",
       priority: 0.7,
     },

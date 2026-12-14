@@ -71,11 +71,11 @@ export default function InstitutionSubsidyPage() {
       </section>
 
       <section className="mt-8 grid sm:grid-cols-2 gap-3">
-        <Link href="/tools/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
+        <Link href="https://taicalc.com/care/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">在宅 vs 機構總成本比較</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">把補助扣進去，算兩邊每月實際要付多少</div>
         </Link>
-        <Link href="/blog/institution-vs-home-care-comparison" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
+        <Link href="https://taicalc.com/blog/institution-vs-home-care-comparison" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">住機構 vs 在家照顧怎麼選</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">費用、照顧人力、生活品質一次比清楚</div>
         </Link>

@@ -127,7 +127,7 @@ export default function ForeignCaregiverPage() {
           <div className="font-semibold text-[14px] text-apple-gray-900">長照四包錢主試算</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">選「外籍看護」模式，看長照補助還剩多少</div>
         </Link>
-        <Link href="/tools/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
+        <Link href="https://taicalc.com/care/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">在宅 vs 機構總成本比較</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">還在猶豫照顧方式？先比兩邊每月實付差多少</div>
         </Link>

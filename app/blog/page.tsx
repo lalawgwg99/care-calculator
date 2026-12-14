@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Icon from "@/components/Icon";
-import { BLOG_POSTS } from "@/constants/blogPosts";
+import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC } from "@/constants/blogPosts";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -49,7 +49,7 @@ export default function BlogListPage() {
           {BLOG_POSTS.map((post) => (
             <Link
               key={post.slug}
-              href={`/blog/${post.slug}`}
+              href={MOVED_BLOG_TO_TAICALC[post.slug] ?? `/blog/${post.slug}`}
               className="group bg-white rounded-[14px] shadow-sm hover:shadow-apple-warm border border-apple-gray-200/50 hover:border-orange-200/60 transition-all overflow-hidden"
             >
               {/* Category accent bar */}

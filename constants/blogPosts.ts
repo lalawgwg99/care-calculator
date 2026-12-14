@@ -254,7 +254,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "失智症長輩可以去日間照顧中心嗎？", a: "可以，且有失智症專屬的「失智日照中心」，環境設計、活動設計都針對失智者需求規劃。每月自付費用依縣市及收入身分不同，約 NT$3,000～NT$8,000。" },
       { q: "照顧失智症家人，照顧者自己可以獲得什麼支援？", a: "照顧者可申請喘息服務（政府補助）讓自己短暫休息；參加各縣市「家庭照顧者支持服務」中的支持團體與技巧訓練課程（免費）；打 0800-507-272 問諮詢與支持。" },
     ],
-    relatedToolHref: "/tools/home-vs-institution",
+    relatedToolHref: "https://taicalc.com/care/home-vs-institution",
     relatedToolLabel: "查看失智症照顧進程與費用預測",
   },
 
@@ -715,7 +715,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "外籍看護休假時，家人可以申請喘息嗎？", a: "可以。第四包喘息服務是依資格另外計算的，不從 30% 裡扣：CMS 2–6 級每年 NT$32,340、CMS 7–8 級每年 NT$48,510。看護休假前先和個管師排進計畫，額度用完就沒有了。" },
       { q: "交通、輔具補助會因為請了外看而打折嗎？", a: "不會打 30% 折。第二包交通接送、第三包輔具及無障礙改善是依資格另外計算的，額度與自付比例和無外看家庭相同，實際以照顧計畫核定為準。" },
     ],
-    relatedToolHref: "/tools/foreign-caregiver",
+    relatedToolHref: "https://taicalc.com/care/foreign-caregiver",
     relatedToolLabel: "試算外籍看護雇主每月真實成本",
   },
 
@@ -812,10 +812,20 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "看護入境後，雇主最容易忽略的時限是什麼？", a: "三個時限：入國後 3 日內通報當地主管機關、3 個工作日內安排入國健康檢查、15 日內向勞動部申請聘僱許可。實務上多數家庭委託仲介辦理，但逾期責任仍在雇主身上，建議入境當天就把三個日期寫進行事曆，並向仲介確認每一件都已送件。" },
       { q: "請了外籍看護，還能用長照服務嗎？", a: "可以，但給付額度會按比例折算，不是全額給付。折算方式與試算範例見本站《請了外籍看護，長照補助還能用嗎？》一文。決定請看護之前，先把那篇對照自家的 CMS 等級算一遍，再決定要看護全包、還是看護加長照服務混搭。" },
     ],
-    relatedToolHref: "/tools/foreign-caregiver",
+    relatedToolHref: "https://taicalc.com/care/foreign-caregiver",
     relatedToolLabel: "試算外籍看護雇主每月真實成本",
   },
 ];
+
+// 2026-12-14：核心 3 工具＋5 文章搬 TaiCalc 長照專區，CarePilot 對應頁 301 過去
+// （public/_redirects）。文章內容保留不刪；站內連結直接指新網址，避免先跳轉一圈。
+export const MOVED_BLOG_TO_TAICALC: Record<string, string> = {
+  "foreign-caregiver-cost-2026": "https://taicalc.com/blog/foreign-caregiver-cost-2026",
+  "institution-subsidy-18k-2026-new": "https://taicalc.com/blog/institution-subsidy-18k-2026-new",
+  "ltc-4-packages-explained": "https://taicalc.com/blog/ltc-4-packages-explained",
+  "cms-benefit-chart-2026": "https://taicalc.com/blog/cms-benefit-chart-2026",
+  "institution-vs-home-care-comparison": "https://taicalc.com/blog/institution-vs-home-care-comparison",
+};
 
 export function getBlogPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
