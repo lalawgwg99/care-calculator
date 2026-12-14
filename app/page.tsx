@@ -429,10 +429,10 @@ export default function Home() {
       <section className="bg-blockwarm">
         <div className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
           <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink mb-3">
-            照顧日記：每天記，週末看摘要
+            照顧日記：每天記一分鐘
           </h2>
           <p className="text-[16px] text-ink2 leading-relaxed max-w-xl mb-6">
-            每天花 1 分鐘記下長輩的食慾、精神和狀況。週末 AI 整理成摘要，狀況有變化會提醒你回診時跟醫生提。
+            每天花 1 分鐘記下長輩的食慾、精神和狀況。記一週，變化就看得出來，回診時也能講給醫生聽。
           </p>
           <Link
             href="/diary"

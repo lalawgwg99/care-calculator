@@ -72,9 +72,6 @@ export default function DiaryClient() {
   const [weekOffset, setWeekOffset] = useState(0);
   const [store, setStore] = useState<Store>({});
   const [ready, setReady] = useState(false);
-  const [summary, setSummary] = useState<string | null>(null);
-  const [summarizing, setSummarizing] = useState(false);
-  const [sumError, setSumError] = useState<string | null>(null);
 
   useEffect(() => {
     setStore(loadStore());
@@ -119,47 +116,8 @@ export default function DiaryClient() {
     [weekKey]
   );
 
-  useEffect(() => {
-    setSummary(null);
-    setSumError(null);
-  }, [weekKey]);
-
   const filledDays = days.filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey);
   const isEmptyWeek = filledDays.length === 0;
-
-  const handleSummary = async () => {
-    if (summarizing || filledDays.length === 0) return;
-    setSummarizing(true);
-    setSumError(null);
-    try {
-      const payloadDays = days
-        .filter((d, i) => hasData(d) && dateKey(weekDates[i]) <= todayKey)
-        .map((d) => ({
-          appetite: d.appetite < 0 ? 1 : d.appetite,
-          mood: d.mood < 0 ? 1 : d.mood,
-          fall: d.fall,
-          note: d.note.trim().slice(0, 100),
-        }));
-      const res = await fetch("https://ai.taicalc.com/api/ai", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ task: "diary-summary", payload: { days: payloadDays } }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || typeof data.text !== "string" || !data.text) {
-        throw new Error(typeof data.error === "string" ? data.error : "ai error");
-      }
-      setSummary(data.text);
-    } catch (e: any) {
-      setSumError(
-        e?.message === "ai not configured"
-          ? "AI 功能還沒開通，請晚點再試一次。"
-          : "AI 現在有點忙，晚點再試一次就好。"
-      );
-    } finally {
-      setSummarizing(false);
-    }
-  };
 
   const segBtn = (
     active: boolean,
@@ -209,7 +167,7 @@ export default function DiaryClient() {
         <div className="flex items-start gap-2.5 bg-white rounded-[14px] border border-apple-gray-200/60 px-4 py-3.5 mb-5">
           <span className="shrink-0 text-apple-gray-500"><Icon name="lock" size={18} /></span>
           <p className="text-[13px] text-apple-gray-500 leading-relaxed">
-            記錄存在你的手機或瀏覽器裡。換手機或清掉瀏覽器資料，記錄不會跟著過去；只有你按下「AI 本週摘要」時，本週內容才會傳送處理。
+            記錄存在你的手機或瀏覽器裡，不會傳送到網路。換手機或清掉瀏覽器資料，記錄不會跟著過去。
           </p>
         </div>
 
@@ -362,56 +320,6 @@ export default function DiaryClient() {
             );
           })}
 
-        {/* AI summary */}
-        {ready && !isEmptyWeek && (
-          <div className="mt-6">
-            <button
-              type="button"
-              onClick={handleSummary}
-              disabled={summarizing}
-              className="w-full py-4 rounded-[14px] bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[17px] font-bold shadow-md shadow-orange-200/50 hover:shadow-lg transition-shadow disabled:opacity-60 disabled:cursor-wait"
-            >
-              {summarizing ? "AI 整理中…" : "AI 本週摘要"}
-            </button>
-            <p className="mt-2 text-center text-[12px] text-apple-gray-400">
-              按下後，本週日記內容會傳送給外部 AI 服務產生摘要。
-            </p>
-
-            {sumError && (
-              <div className="mt-4 bg-white rounded-[14px] border border-apple-gray-200/60 p-5 text-center">
-                <p className="text-[15px] text-apple-gray-600 mb-3">{sumError}</p>
-                <button
-                  type="button"
-                  onClick={handleSummary}
-                  className="px-5 py-2.5 rounded-full bg-apple-gray-100 text-[14px] font-semibold text-apple-gray-700 hover:bg-apple-gray-200 transition-all"
-                >
-                  再試一次
-                </button>
-              </div>
-            )}
-
-            {summary && !summarizing && (
-              <div className="mt-4 bg-gradient-to-br from-amber-50 to-orange-50 rounded-[14px] border border-orange-200/60 p-5 sm:p-6">
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="text-apple-orange"><Icon name="note" size={20} /></span>
-                  <h2 className="text-[16px] font-bold text-apple-gray-900">本週摘要</h2>
-                </div>
-                <p className="text-[15px] text-apple-gray-700 leading-relaxed whitespace-pre-wrap">
-                  {summary}
-                </p>
-                <p className="mt-4 pt-4 border-t border-orange-200/60 text-[12px] text-apple-gray-500 leading-relaxed">
-                  AI 摘要供參考，不是醫療建議；有疑慮請問醫生。
-                </p>
-              </div>
-            )}
-
-            {!summary && !sumError && !summarizing && (
-              <p className="mt-3 text-center text-[13px] text-apple-gray-400 leading-relaxed">
-                AI 會把這週記錄整理成幾句話；有異常變化，會提醒你回診時跟醫生提。
-              </p>
-            )}
-          </div>
-        )}
       </div>
     </main>
   );
