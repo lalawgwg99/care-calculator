@@ -33,14 +33,6 @@ const TAIWAN_CITIES = [
 // CMS等级页面 - 长尾关键词优化
 const CMS_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8];
 
-// 照护方式页面
-const CARE_TYPES = [
-  { name: "居家照顧", slug: "home-care" },
-  { name: "日間照顧", slug: "day-care" },
-  { name: "外籍看護", slug: "foreign-caregiver" },
-  { name: "住宿機構", slug: "institution" },
-];
-
 export default function sitemap(): MetadataRoute.Sitemap {
   // 博客文章条目
   const blogEntries = BLOG_POSTS.map((post) => ({
@@ -56,15 +48,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly" as const,
     priority: 0.6,
   }));
-
-  // CMS等级专项页面 (长尾关键词)
-  const cmsLevelEntries = CMS_LEVELS.flatMap((level) =>
-    CARE_TYPES.map((care) => ({
-      url: `${BASE_URL}/cms${level}/${care.slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.5,
-    }))
-  );
 
   return [
     // 首页 - 最高优先级
@@ -101,54 +84,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     // 工具子页面
     {
-      url: `${BASE_URL}/tools/conditions`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/caregiverhealth`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/daily`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/tools/reablement`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/tools/burnout-check`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/tools/caregiver-comm`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/tools/dementia-sim`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/tools/medical-prep`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
       url: `${BASE_URL}/tools/home-vs-institution`,
       changeFrequency: "monthly",
       priority: 0.8,
-    },
-    {
-      url: `${BASE_URL}/tools/discharge-checklist`,
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
     {
       url: `${BASE_URL}/tools/care-report`,
@@ -161,27 +99,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
-      url: `${BASE_URL}/tools/facility-costs`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/facility-checklist`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/dementia-guide`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
       url: `${BASE_URL}/tools/institution-subsidy`,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/tools/barthel-check`,
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -198,8 +116,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     // 县市GEO定位页面
     ...cityEntries,
-    // CMS等级+照护方式组合页面
-    ...cmsLevelEntries,
     // 博客文章
     ...blogEntries,
   ];

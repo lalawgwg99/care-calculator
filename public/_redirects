@@ -2,3 +2,55 @@ https://care.taicalc.com/* https://carepilot1966.com/:splat 301
 http://care.taicalc.com/* https://carepilot1966.com/:splat 301
 # 2026-11-22：舊站四包錢試算頁已下架（GSC 13 筆 /tools/four-package?cms= 皆 404，其中「四包錢試算」查詢排名 3.7），導回首頁試算器
 /tools/four-package* / 301
+
+# 2026-12-10 瘦身方案 A：CMS 子路由併入主頁（照顧方式改頁內切換）
+/cms1/* /cms1 301
+/cms2/* /cms2 301
+/cms3/* /cms3 301
+/cms4/* /cms4 301
+/cms5/* /cms5 301
+/cms6/* /cms6 301
+/cms7/* /cms7 301
+/cms8/* /cms8 301
+
+# 2026-12-10 瘦身方案 A：下架工具 13 支
+/tools/barthel-check /blog/cms-level-assessment-guide 301
+/tools/burnout-check /blog/respite-care-application-guide 301
+/tools/caregiver-comm /tools/care-report 301
+/tools/caregiverhealth /blog/respite-care-application-guide 301
+/tools/conditions /blog/cms-level-assessment-guide 301
+/tools/daily /tools/care-report 301
+/tools/dementia-guide /blog/dementia-care-subsidy-guide 301
+/tools/dementia-sim /blog/dementia-care-subsidy-guide 301
+/tools/discharge-checklist /tools/care-report 301
+/tools/facility-checklist /tools/home-vs-institution 301
+/tools/facility-costs /tools/home-vs-institution 301
+/tools/medical-prep /tools/care-report 301
+/tools/reablement /blog/cms-level-assessment-guide 301
+
+# 2026-12-10 瘦身方案 A：下架部落格 24 篇
+/blog/emergency-discharge-care-plan /tools/care-report 301
+/blog/stroke-recovery-care-plan /blog/cms-level-assessment-guide 301
+/blog/assistive-device-subsidy-guide /blog/ltc-4-packages-explained 301
+/blog/mutual-respite-care-2026 /blog/respite-care-application-guide 301
+/blog/ltc-transport-subsidy-guide /blog/ltc-4-packages-explained 301
+/blog/ltc-3-0-ten-year-plan-guide /blog/ltc-4-packages-explained 301
+/blog/family-caregiver-support-services-guide /blog/respite-care-application-guide 301
+/blog/small-scale-multifunctional-services-guide /blog/daycare-cost-guide 301
+/blog/pac-post-acute-care-guide /blog/cms-level-assessment-guide 301
+/blog/home-medical-care-and-hospice-guide /blog 301
+/blog/advance-care-planning-guide /blog 301
+/blog/hospice-intent-form-guide /blog 301
+/blog/foreign-caregiver-transfer-vs-recruitment /blog/foreign-caregiver-application-guide 301
+/blog/home-care-ba-codes-guide /blog/ltc-4-packages-explained 301
+/blog/family-care-home-bc-codes-guide /blog/ltc-4-packages-explained 301
+/blog/professional-services-c-codes-guide /blog/ltc-4-packages-explained 301
+/blog/respite-service-g-codes-guide /blog/respite-care-application-guide 301
+/blog/aa-codes-surcharge-guide /blog/ltc-4-packages-explained 301
+/blog/bd-codes-community-services-guide /blog/ltc-4-packages-explained 301
+/blog/ef-codes-assistive-device-guide /blog/ltc-4-packages-explained 301
+/blog/frailty-prevention-guide /blog/cms-level-assessment-guide 301
+/blog/ltc-insurance-vs-public-ltc-guide /insurance 301
+/blog/care-institution-evaluation-guide /blog/institution-vs-home-care-comparison 301
+/blog/indigenous-rural-long-term-care-guide /blog 301
+/blog/dementia-bpsd-care-guide /blog/dementia-care-subsidy-guide 301

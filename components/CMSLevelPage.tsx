@@ -1,17 +1,11 @@
 import Icon, { type IconName } from "@/components/Icon";
 import type { Metadata } from "next";
 import Link from 'next/link';
-import { CMS_LEVELS, CMS_LEVELS_STR, CARE_TYPES, CMS_LEVEL_INFO, type CMSLevel } from '@/constants/pseoData';
+import { CMS_LEVELS, CMS_LEVELS_STR, CMS_LEVEL_INFO, type CMSLevel } from '@/constants/pseoData';
 import { CMS_UNIQUE_CONTENT } from '@/constants/cmsUniqueContent';
 import CMSUniqueSection from '@/components/CMSUniqueSection';
+import CMSCareTypeTabs from '@/components/CMSCareTypeTabs';
 import { absoluteUrl, pageAlternates } from '@/lib/site';
-
-const CARE_TYPE_NAMES: Record<string, { name: string; desc: string }> = {
-  'home-care': { name: '居家照顧', desc: '專業照服員到宅服務' },
-  'day-care': { name: '日間照顧', desc: '白天日照中心、晚上回家' },
-  'foreign-caregiver': { name: '外籍看護', desc: '聘僱外籍監護工' },
-  'institution': { name: '住宿機構', desc: '全日型長照機構' },
-};
 
 export interface PageProps {
   params: { level: string };
@@ -39,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: `CMS 第${level}級補助多少錢？長照 ${levelInfo.name} 補助試算 | 長照3.0`,
-    description: `CMS 第${level}級（${levelInfo.name}）照顧服務額度每月 $${levelInfo.subsidy.toLocaleString()}。這頁列交通、輔具、喘息額度，點進四種照顧方式看第三類（一般戶）、第二類、第一類（列冊低收、中低收）各要自付多少。`,
+    description: `CMS 第${level}級（${levelInfo.name}）照顧服務額度每月 $${levelInfo.subsidy.toLocaleString()}。這頁列交通、輔具、喘息額度，下方切換四種照顧方式，看第三類（一般戶）、第二類、第一類（列冊低收、中低收）各要自付多少。`,
     alternates: pageAlternates(pathname),
     keywords: [
       `CMS第${level}級補助`,
@@ -138,40 +132,11 @@ export default function CMSLevelPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* Care Type Comparison */}
+        {/* Care Type Comparison：照顧方式頁內切換（2026-12-10 瘦身，子路由已刪） */}
         <h3 className="text-[22px] font-bold text-apple-gray-900 mb-4 text-center">
           四種照顧方式補助比較
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-6">
-          {CARE_TYPES.map((type) => (
-            <Link
-              key={type}
-              href={`/cms${level}/${type}`}
-              className="bg-white rounded-[14px] p-5 sm:p-6 border border-apple-gray-200/50 hover:shadow-apple-warm hover:border-orange-200/60 transition-all group"
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <h4 className="text-[17px] font-bold text-apple-gray-900 group-hover:text-amber-800 transition-colors">
-                    {CARE_TYPE_NAMES[type]?.name}
-                  </h4>
-                  <p className="text-[13px] text-apple-gray-500 mt-1">
-                    {CARE_TYPE_NAMES[type]?.desc}
-                  </p>
-                </div>
-                <span className="text-[18px] text-apple-orange group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </div>
-              <div className="text-[14px] text-apple-gray-600">
-                {type === 'foreign-caregiver'
-                  ? '第一包額度 × 30%'
-                  : type === 'institution'
-                    ? (level >= 4 ? '住宿補助每月最高 $15,000' : '住宿補助另計（未達 4 級 $0）')
-                    : '第一包完整額度'}
-              </div>
-            </Link>
-          ))}
-        </div>
+        <CMSCareTypeTabs level={level} />
 
         {/* 該級獨有內容（差異化：降低模板重複率） */}
         {CMS_UNIQUE_CONTENT[`cms${level}`] && (

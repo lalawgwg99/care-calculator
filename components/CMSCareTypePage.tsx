@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 // 计算补助金额
-function calculateSubsidy(level: CMSLevel, careType: CareType, incomeType: IncomeType) {
+export function calculateSubsidy(level: CMSLevel, careType: CareType, incomeType: IncomeType) {
   const levelInfo = CMS_LEVEL_INFO[level];
   const careInfo = CARE_TYPE_INFO[careType];
   const incomeInfo = INCOME_TYPE_INFO[incomeType];
@@ -120,9 +120,8 @@ function calculateSubsidy(level: CMSLevel, careType: CareType, incomeType: Incom
   };
 }
 
-export default function CMSCareTypePage({ params }: PageProps) {
-  const level = parseCMSLevel(params.level);
-  const careType = params['care-type'] as CareType;
+/** 照顧方式內容本體（不含頁首）：cmsN 主頁以頁內切換共用，舊子路由已刪（2026-12-10 瘦身）。 */
+export function CMSCareTypeBody({ level, careType }: { level: CMSLevel; careType: CareType }) {
   const levelInfo = CMS_LEVEL_INFO[level];
   const careInfo = CARE_TYPE_INFO[careType];
 
@@ -131,30 +130,7 @@ export default function CMSCareTypePage({ params }: PageProps) {
   }
 
   return (
-    <main className="min-h-screen bg-apple-gray-50 pb-16">
-      {/* Header */}
-      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-10 pb-10 text-center border-b border-orange-100/50">
-        <div className="max-w-3xl mx-auto">
-          <nav className="text-sm text-amber-700 mb-4">
-            <Link href="/" className="hover:underline">首頁</Link>
-            <span className="mx-2">/</span>
-            <Link href={`/cms${level}`} className="hover:underline">CMS 第{level}級</Link>
-            <span className="mx-2">/</span>
-            <span>{careInfo.name}</span>
-          </nav>
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
-            <Icon name="chart" size={15} /> 長照3.0補助試算
-          </div>
-          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-normal text-apple-gray-900 mb-3 leading-tight">
-            CMS 第{level}級<br />
-            <span className="text-apple-orange mr-[0.04em]">{careInfo.name}</span>補助多少？
-          </h1>
-          <p className="text-[15px] text-amber-900/70 leading-relaxed">
-            {careInfo.description}
-          </p>
-        </div>
-      </section>
-
+      <>
       {/* Subsidy Calculation */}
       <section className="max-w-4xl lg:max-w-6xl mx-auto px-4 pt-8">
         <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
@@ -314,24 +290,47 @@ export default function CMSCareTypePage({ params }: PageProps) {
           </Link>
         </div>
 
-        {/* Related Links */}
-        <div className="mt-6">
-          <h3 className="text-[18px] font-bold text-apple-gray-900 mb-3">相關頁面</h3>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {CARE_TYPES.filter(t => t !== careType).map((type) => (
-              <Link
-                key={type}
-                href={`/cms${level}/${type}`}
-                className="bg-white rounded-[16px] p-4 border border-apple-gray-200/50 hover:border-orange-200/60 transition-all text-center group"
-              >
-                <div className="text-[14px] font-semibold text-apple-gray-700 group-hover:text-amber-800 transition-colors">
-                  {CARE_TYPE_INFO[type].name}
-                </div>
-              </Link>
-            ))}
+      </section>
+      </>
+  );
+}
+
+export default function CMSCareTypePage({ params }: PageProps) {
+  const level = parseCMSLevel(params.level);
+  const careType = params['care-type'] as CareType;
+  const levelInfo = CMS_LEVEL_INFO[level];
+  const careInfo = CARE_TYPE_INFO[careType];
+
+  if (!levelInfo || !careInfo) {
+    return <div className="p-8 text-center">無效的頁面參數</div>;
+  }
+
+  return (
+    <main className="min-h-screen bg-apple-gray-50 pb-16">
+      {/* Header */}
+      <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-10 pb-10 text-center border-b border-orange-100/50">
+        <div className="max-w-3xl mx-auto">
+          <nav className="text-sm text-amber-700 mb-4">
+            <Link href="/" className="hover:underline">首頁</Link>
+            <span className="mx-2">/</span>
+            <Link href={`/cms${level}`} className="hover:underline">CMS 第{level}級</Link>
+            <span className="mx-2">/</span>
+            <span>{careInfo.name}</span>
+          </nav>
+          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm rounded-full px-4 py-2 shadow-sm mb-4 border border-orange-100 text-[13px] font-semibold text-amber-800">
+            <Icon name="chart" size={15} /> 長照3.0補助試算
           </div>
+          <h1 className="text-[28px] sm:text-[36px] font-bold tracking-normal text-apple-gray-900 mb-3 leading-tight">
+            CMS 第{level}級<br />
+            <span className="text-apple-orange mr-[0.04em]">{careInfo.name}</span>補助多少？
+          </h1>
+          <p className="text-[15px] text-amber-900/70 leading-relaxed">
+            {careInfo.description}
+          </p>
         </div>
       </section>
+
+      <CMSCareTypeBody level={level} careType={careType} />
     </main>
   );
 }
