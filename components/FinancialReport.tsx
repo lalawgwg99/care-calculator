@@ -82,6 +82,7 @@ export default function FinancialReport({
   const [monthlyIncome, setMonthlyIncome] = useState(45000);
   const [showForeignBreakdown, setShowForeignBreakdown] = useState(false);
   const [showInstitutionBreakdown, setShowInstitutionBreakdown] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
   const isForeignCaregiver = careType === "foreign-caregiver";
   const isInstitution = careType === "institution";
@@ -661,21 +662,40 @@ export default function FinancialReport({
 
             window.gtag?.('event', 'report_shared', { method: 'share' in navigator ? 'native' : 'clipboard', care_type: careType });
 
-            if (navigator.share) {
-              navigator.share({ title: '長照財務試算', text: summary, url: SITE_URL }).catch(() => {});
-            } else {
-              navigator.clipboard.writeText(summary).then(() => {
-                const btn = document.activeElement as HTMLButtonElement;
-                const original = btn?.textContent;
-                if (btn) {
-                  btn.textContent = '已複製';
-                  setTimeout(() => { btn.textContent = original; }, 2000);
+            const copySummary = async () => {
+              try {
+                await navigator.clipboard.writeText(summary);
+                setCopyState("copied");
+              } catch {
+                // iPhone Safari 等環境 clipboard 可能被擋，退回舊式複製
+                try {
+                  const ta = document.createElement("textarea");
+                  ta.value = summary;
+                  ta.style.position = "fixed";
+                  ta.style.opacity = "0";
+                  document.body.appendChild(ta);
+                  ta.select();
+                  const ok = document.execCommand("copy");
+                  document.body.removeChild(ta);
+                  setCopyState(ok ? "copied" : "failed");
+                } catch {
+                  setCopyState("failed");
                 }
+              }
+              setTimeout(() => setCopyState("idle"), 3000);
+            };
+
+            if (navigator.share) {
+              navigator.share({ title: '長照財務試算', text: summary, url: SITE_URL }).catch((err) => {
+                // 使用者自己取消分享不算失敗；其他錯誤退回複製摘要
+                if ((err as Error)?.name !== "AbortError") copySummary();
               });
+            } else {
+              copySummary();
             }
           }}
         >
-          <Icon name="share" size={17} /> 複製摘要
+          <Icon name="share" size={17} /> {copyState === "copied" ? "摘要已複製" : "複製摘要"}
         </button>
 
         <button
@@ -685,6 +705,11 @@ export default function FinancialReport({
           <Icon name="refresh" size={17} /> 重新評估
         </button>
       </div>
+      {copyState === "failed" && (
+        <p className="text-[14px] text-red-700 leading-relaxed pb-4">
+          複製失敗，你可以截圖傳給家人，或直接用上面的 LINE 按鈕傳送。
+        </p>
+      )}
     </div>
   );
 }
