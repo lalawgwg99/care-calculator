@@ -206,7 +206,7 @@ export default function Home() {
 
   // 進度列（非首頁步驟）：文字＋細進度線，不用卡片
   const renderProgressHeader = () => (
-    <section className="max-w-5xl mx-auto px-4 pt-6">
+    <section className="max-w-5xl lg:max-w-6xl mx-auto px-4 pt-6">
       <div className="flex items-baseline justify-between gap-3 mb-2">
         <p className="text-[13px] text-ink2" aria-live="polite">
           第 {currentStepIndex + 1} 步，共 {FLOW_STEPS.length} 步 · {FLOW_STEPS[currentStepIndex].title}
@@ -236,7 +236,7 @@ export default function Home() {
   const renderLandingPage = () => (
     <div className="w-full">
       {/* ====== HERO：左對齊宣言式，無框 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-10 sm:pt-14 pb-10">
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-10">
         <p className="text-[12px] tracking-[0.14em] text-ink2 mb-4">
           台灣長照 3.0 · 資料核對至 {POLICY_VERSION}
         </p>
@@ -265,7 +265,7 @@ export default function Home() {
       {/* ====== RESUME BANNER：色塊帶，無邊框 ====== */}
       {showResumeBanner && cmsLevel && incomeStatus && (
         <section className="bg-blockwarm">
-          <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <p className="text-[15px] text-ink">
               <span className="font-semibold">繼續上次試算</span>
               <span className="text-ink2 ml-2">CMS {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]}</span>
@@ -289,7 +289,7 @@ export default function Home() {
       )}
 
       {/* ====== 01 設定條件 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 pt-10 pb-10" id="calculator">
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 pb-10" id="calculator">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">01</p>
         <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">設定條件</h2>
         <p className="text-[15px] text-ink2 mb-6">3 個問題，答完直接看結果和四種比較。</p>
@@ -394,7 +394,7 @@ export default function Home() {
       <CaregiverTips />
 
       {/* ====== 常用工具：行列 ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
         <h2 className="text-[24px] font-bold tracking-tight text-ink mb-4">常用工具</h2>
         <div>
           {([
@@ -427,7 +427,7 @@ export default function Home() {
 
       {/* ====== 照顧日記：整段色塊 ====== */}
       <section className="bg-blockwarm">
-        <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+        <div className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
           <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-ink mb-3">
             照顧日記：每天記，週末看摘要
           </h2>
@@ -444,7 +444,7 @@ export default function Home() {
       </section>
 
       {/* ====== TRUST / FOOTER ====== */}
-      <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-8">
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-8">
         <p className="text-[13px] text-ink2 leading-relaxed">
           政策數字最後核對：<strong className="text-ink">{POLICY_VERSION}</strong>。實際補助以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">查看官方額度表</a>，或打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>。
         </p>
@@ -474,7 +474,7 @@ export default function Home() {
       ? calculateCareBudget(cmsLevel, incomeStatus, bandPathway, { transportRegion, assistiveDeviceGroup, isExistingResident, hasModerateDisabilityCert })
       : null;
     return (
-    <div className="w-full max-w-5xl mx-auto px-4">
+    <div className="w-full max-w-5xl lg:max-w-6xl mx-auto px-4">
       <button
         onClick={() => { setCurrentStep('landing'); window.scrollTo(0, 0); }}
         className="inline-flex items-center min-h-[44px] text-[15px] text-ink2 hover:text-ink transition-colors"
@@ -585,7 +585,7 @@ export default function Home() {
   const renderCartStep = () => {
     if (!currentResult) return null;
     return (
-      <div className="w-full max-w-3xl lg:max-w-5xl mx-auto px-4">
+      <div className="w-full max-w-3xl lg:max-w-6xl mx-auto px-4">
         <button
           onClick={() => setCurrentStep('pathway')}
           className="inline-flex items-center min-h-[44px] text-[15px] text-ink2 hover:text-ink transition-colors"
@@ -617,7 +617,7 @@ export default function Home() {
   const renderReportStep = () => {
     if (!currentResult || !selectedPathway) return null;
     return (
-      <div className="w-full max-w-3xl lg:max-w-4xl mx-auto px-4">
+      <div className="w-full max-w-3xl lg:max-w-6xl mx-auto px-4">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">05</p>
         <h2 className="text-[28px] font-bold tracking-tight text-ink mb-6">財務報表</h2>
         <FinancialReport

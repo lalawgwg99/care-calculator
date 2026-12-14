@@ -19,7 +19,7 @@ export default function NavBar() {
 
   return (
     <nav className="sticky top-0 z-50 bg-headerbg backdrop-blur-xl border-b border-hairline">
-      <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div className="max-w-5xl lg:max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 font-bold text-[17px] text-ink hover:opacity-80 transition-opacity min-h-[44px]">
           <Image src="/logo-mark.svg" alt="CarePilot 長照領航員 Logo" width={24} height={24} className="rounded-[7px]" priority />

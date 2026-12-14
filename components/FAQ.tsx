@@ -42,7 +42,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+    <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
       <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
         <span className="text-brand"><Icon name="chat" size={26} /></span> 常見問題
       </h2>

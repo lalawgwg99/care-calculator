@@ -27,7 +27,7 @@ const TIPS = [
 export default function CaregiverTips() {
   return (
     <section className="bg-blockwarm">
-      <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-10">
+      <div className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
         <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
           <span className="text-brand"><Icon name="heart" size={26} /></span> 給照顧者的提醒
         </h2>

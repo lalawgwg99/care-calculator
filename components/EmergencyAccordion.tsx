@@ -7,7 +7,7 @@ export default function EmergencyAccordion() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="max-w-3xl lg:max-w-4xl mx-auto px-4 py-2">
+    <div className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-2">
       <button
         onClick={() => setOpen(!open)}
         aria-expanded={open}
