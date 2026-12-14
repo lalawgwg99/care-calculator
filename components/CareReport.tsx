@@ -3,6 +3,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import Icon from "@/components/Icon";
+import { SITE_URL } from "@/lib/site";
+
+declare global {
+  interface Window { gtag?: (...args: unknown[]) => void; }
+}
 import {
   calculateCareBudget,
   getCMSLevelName,
@@ -43,9 +48,23 @@ export default function CareReport() {
     const param = new URLSearchParams(window.location.search).get("discharge");
     return resolveDischargeDate(param, loadDischargeState()?.dischargeDate);
   });
-  const [cmsLevel, setCmsLevel] = useState<CMSLevel | null>(null);
-  const [incomeStatus, setIncomeStatus] = useState<IncomeStatus>("general");
-  const [carePlan, setCarePlan] = useState<"home" | "institution" | "undecided">("undecided");
+  // 分享連結帶入的參數（家人點開看到同一份報告書）：?cms=&income=&plan=
+  const [cmsLevel, setCmsLevel] = useState<CMSLevel | null>(() => {
+    if (typeof window === "undefined") return null;
+    const n = Number(new URLSearchParams(window.location.search).get("cms"));
+    return n >= 1 && n <= 8 ? (n as CMSLevel) : null;
+  });
+  const [incomeStatus, setIncomeStatus] = useState<IncomeStatus>(() => {
+    if (typeof window === "undefined") return "general";
+    const v = new URLSearchParams(window.location.search).get("income");
+    return v === "mid-low" || v === "low" ? v : "general";
+  });
+  const [carePlan, setCarePlan] = useState<"home" | "institution" | "undecided">(() => {
+    if (typeof window === "undefined") return "undecided";
+    const v = new URLSearchParams(window.location.search).get("plan");
+    return v === "home" || v === "institution" ? v : "undecided";
+  });
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [facilityFee, setFacilityFee] = useState(45000);
   const [facilityExtras, setFacilityExtras] = useState(2000);
   const [homeConsumables, setHomeConsumables] = useState(3000);
@@ -95,6 +114,41 @@ export default function CareReport() {
     });
 
   const handlePrint = () => window.print();
+
+  // 分享連結帶目前填的狀況，家人點開就是同一份報告書
+  const shareParams = new URLSearchParams({ discharge: dischargeDate });
+  if (cmsLevel) shareParams.set("cms", String(cmsLevel));
+  if (incomeStatus !== "general") shareParams.set("income", incomeStatus);
+  if (carePlan !== "undecided") shareParams.set("plan", carePlan);
+  const shareUrl = `${SITE_URL}/tools/care-report?${shareParams.toString()}`;
+  const shareText =
+    cmsLevel && homeTotal !== null && facilityTotal !== null
+      ? `這是我們家的照顧報告書${discharge ? `：預計 ${formatDateZh(discharge)} 出院` : ""}，CMS ${cmsLevel} 級，在宅每月自付約 $${fmt(homeTotal)}、住機構約 $${fmt(facilityTotal)}。點開看待辦時程和應備文件，一起討論怎麼安排：${shareUrl}`
+      : `這是我們家的照顧報告書${discharge ? `：預計 ${formatDateZh(discharge)} 出院` : ""}，裡面有出院待辦時程和應備文件清單。點開一起看：${shareUrl}`;
+
+  const handleCopyLink = async () => {
+    window.gtag?.("event", "report_shared", { method: "clipboard", care_type: "care-report" });
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopyState("copied");
+    } catch {
+      // iPhone Safari 等環境 clipboard 可能被擋，退回舊式複製
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = shareUrl;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        setCopyState(ok ? "copied" : "failed");
+      } catch {
+        setCopyState("failed");
+      }
+    }
+    setTimeout(() => setCopyState("idle"), 3000);
+  };
 
   const carePlanLabel = carePlan === "home" ? "在宅照顧" : carePlan === "institution" ? "住宿式機構" : "尚未決定";
   const respiteYearly = cmsLevel ? getRespiteYearlyQuota(cmsLevel) : 0;
@@ -419,6 +473,40 @@ export default function CareReport() {
           </p>
         </section>
       </div>
+
+      {/* 傳給家人（螢幕專用，不列印） */}
+      <section className="mt-8 print:hidden">
+        <h3 className="font-bold text-[18px] text-apple-gray-900">傳給家人一起看</h3>
+        <p className="mt-1 text-[14px] text-apple-gray-500 leading-relaxed">
+          長照怎麼安排，通常是全家一起決定。把這份報告書傳到家族 LINE 群，家人點開就是同一份，不用重新填。
+        </p>
+        <div className="mt-4 flex flex-col sm:flex-row gap-3">
+          <a
+            href={`https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => window.gtag?.("event", "report_shared", { method: "line", care_type: "care-report" })}
+            className="flex-1 inline-flex items-center justify-center gap-2.5 min-h-[52px] px-7 bg-[#06C755] hover:bg-[#05b34c] text-white text-[16px] font-semibold rounded-full transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M19.365 9.89c.50 0 .906.406.906.906s-.406.907-.906.907H17.78v1.047h1.585c.5 0 .906.406.906.907s-.406.906-.906.906H16.875a.906.906 0 0 1-.906-.906V9.89c0-.5.406-.906.906-.906h2.49zm-5.023 0c.5 0 .906.406.906.906v3.767a.906.906 0 0 1-1.812 0V9.89c0-.5.406-.906.906-.906zm-2.1 0c.5 0 .906.406.906.906v2.338l-1.835-2.867a.906.906 0 0 0-.78-.44.906.906 0 0 0-.906.906v3.767a.906.906 0 0 0 1.812 0v-2.328l1.835 2.867c.164.25.44.4.734.4h.027a.906.906 0 0 0 .906-.906V9.89a.906.906 0 0 0-.7-.882zm-4.53.906v3.767a.906.906 0 0 1-.905.906H5.22a.906.906 0 0 1 0-1.812h1.582V9.89a.906.906 0 0 1 1.812 0zM12 2C6.477 2 2 6.145 2 11.25c0 4.57 3.67 8.385 8.647 9.107.336.072.793.22.909.506.104.26.068.668.033.93l-.147.882c-.045.26-.207 1.02.894.556 1.1-.463 5.938-3.497 8.1-5.99C21.683 15.294 22 13.323 22 11.25 22 6.145 17.523 2 12 2z"/>
+            </svg>
+            傳到 LINE 給家人
+          </a>
+          <button
+            onClick={handleCopyLink}
+            className="flex-1 inline-flex items-center justify-center gap-2 min-h-[52px] px-7 bg-teal-600 hover:bg-teal-700 text-white text-[16px] font-semibold rounded-full transition-colors"
+          >
+            <Icon name="share" size={17} />
+            {copyState === "copied" ? "連結已複製" : "複製連結"}
+          </button>
+        </div>
+        {copyState === "failed" && (
+          <p className="mt-3 text-[14px] text-red-700 leading-relaxed">
+            複製失敗，請長按瀏覽器網址列手動複製，或直接用上面的 LINE 按鈕傳送。
+          </p>
+        )}
+      </section>
 
       {/* 相關工具 */}
       <section className="mt-5 grid sm:grid-cols-2 gap-3 print:hidden">
