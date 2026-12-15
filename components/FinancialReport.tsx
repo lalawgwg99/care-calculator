@@ -24,6 +24,15 @@ declare global {
   interface Window { gtag?: (...args: unknown[]) => void; }
 }
 
+// 常用輔具（蝦皮商品連結，聯盟網 Ad Link 自動轉分潤；2026-12-15 實測在售）
+const ASSISTIVE_DEVICE_LINKS = [
+  { href: "https://shopee.tw/product/5585436/18290504700", label: "便盆椅／沐浴椅", desc: "恆伸鋁合金可收合，可架在傳統馬桶上，洗澡如廁一張搞定" },
+  { href: "https://shopee.tw/product/5818161/9698419699", label: "馬桶增高器", desc: "光星 NOVA 有扶手、高度三段可調，起身坐下膝蓋少出力" },
+  { href: "https://shopee.tw/product/5585436/1710542952", label: "單支拐杖（鋁製）", desc: "光星鋁合金拐杖，高度可調，台灣製" },
+  { href: "https://shopee.tw/product/101928539/2277232749", label: "助行器", desc: "恆伸鋁合金ㄇ型助行器，可折疊收合" },
+  { href: "https://shopee.tw/product/5585436/64132475", label: "輪椅", desc: "康揚鋁合金輪椅飛揚 100，居家外出都適用" },
+];
+
 interface FinancialReportProps {
   careType: CareType;
   monthlyGovSubsidy: number;
@@ -710,6 +719,36 @@ export default function FinancialReport({
           複製失敗，你可以截圖傳給家人，或直接用上面的 LINE 按鈕傳送。
         </p>
       )}
+
+      {/* ====== 常用輔具 ====== */}
+      <section className="pt-6 pb-4" aria-label="常用輔具">
+        <h2 className="text-[22px] font-bold tracking-tight text-ink mb-2">常用輔具</h2>
+        <p className="text-[14px] text-ink2 leading-relaxed mb-2">
+          輔具補助第一組三年 40,000 元、一般戶自付 30%，實際核定以照管中心為準。
+          先申請評估、核定項目再買，補助才領得到；急用先買也可以，核銷方式先問照管中心。
+        </p>
+        <ul>
+          {ASSISTIVE_DEVICE_LINKS.map((item) => (
+            <li key={item.href} className="border-b border-hairline">
+              <a
+                href={item.href}
+                rel="sponsored nofollow noopener"
+                target="_blank"
+                className="flex min-h-[52px] items-center justify-between gap-4 py-3 group"
+              >
+                <span>
+                  <span className="block text-[15px] font-semibold text-ink group-hover:text-brand transition-colors">{item.label}</span>
+                  <span className="block mt-0.5 text-[14px] leading-relaxed text-ink2">{item.desc}</span>
+                </span>
+                <span aria-hidden="true" className="text-ink2">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-[13px] leading-relaxed text-ink2">
+          以上連結含分潤，你用同樣價格購買，站方獲得小額回饋。
+        </p>
+      </section>
     </div>
   );
 }

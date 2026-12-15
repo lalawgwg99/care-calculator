@@ -308,6 +308,14 @@ export default function RootLayout({
           </main>
         </ErrorBoundary>
         <Footer />
+        {/* Affiliates.One 聯盟網 Ad Link（與 TaiCalc/Home365 同一支，自動把蝦皮等通路連結轉分潤） */}
+        <Script id="affiliates-one-adlink" strategy="afterInteractive">{`
+          var ConverlyCustomData = {channelId: null};
+          var s = document.createElement('script');
+          s.async = true; s.defer = true;
+          s.src = 'https://cdn.adotone.com/production/adlinks/4ea56ffe4bad67dafd901913775122aea1146c6fa54272db72d29a95b0e9190f.js';
+          document.body.appendChild(s);
+        `}</Script>
       </body>
     </html>
   );
