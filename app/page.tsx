@@ -521,7 +521,7 @@ export default function Home() {
             <p className="text-[15px] text-ink2 leading-relaxed mb-4">
               先講一個詞：CMS 是失能等級，數字越大，代表需要人幫忙的地方越多，補助也越多。
               {bandPathway !== "institution"
-                ? "政府的補助分四包，每包用途不一樣。下面一包一條，綠色是政府出的，紅色是你自己要出的那份。"
+                ? "政府的補助分四包，每包用途不一樣。下面一包一條，橘色是政府出的，紅色是你自己要出的那份。"
                 : "住機構不走四包錢，是每月固定補助一筆。下面這條就是月費怎麼分。"}
             </p>
             <p className="text-[14px] text-ink2">政府每月補助</p>
