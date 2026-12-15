@@ -376,4 +376,37 @@ describe('careLogic 核心計算邏輯測試', () => {
       }
     });
   });
+
+  describe('四包錢逐包明細（首頁橫條圖用）', () => {
+    test('CMS 第 4 級，一般戶，居家照顧：明細加總＝總額', () => {
+      const result = calculateCareBudget(4, 'general', 'home-care');
+      const b = result.breakdown;
+
+      // 照顧：額度 $18,580，政府 $15,608，自己出 $2,972（附表五備註無條件捨去）
+      expect(b.care).toEqual({ quota: 18580, subsidy: 15608, copay: 2972 });
+      // 交通第一區：額度 $1,680，政府 $1,176，自己出 $504
+      expect(b.transport).toEqual({ quota: 1680, subsidy: 1176, copay: 504 });
+      // 喘息：年額 $32,340，月攤 $2,695，政府 $2,264，自己出 $431
+      expect(b.respiteYearlyQuota).toBe(32340);
+      expect(b.respiteMonthly).toEqual({ quota: 2695, subsidy: 2264, copay: 431 });
+      // 輔具第一組：3 年 $40,000，一般戶自己出 30%＝$12,000，政府 $28,000
+      expect(b.assistive).toEqual({ quota: 40000, subsidy: 28000, copay: 12000 });
+
+      // 明細加總必須等於首頁總額：補助 $19,048、自付 $3,907
+      expect(result.totalSubsidyMonthly).toBe(19048);
+      expect(result.outOfPocketMonthly).toBe(3907);
+      expect(b.care.subsidy + b.transport.subsidy + b.respiteMonthly.subsidy)
+        .toBe(result.totalSubsidyMonthly);
+      expect(b.care.copay + b.transport.copay + b.respiteMonthly.copay)
+        .toBe(result.outOfPocketMonthly);
+    });
+
+    test('住機構不走四包錢，明細全為 0', () => {
+      const result = calculateCareBudget(4, 'general', 'institution');
+      expect(result.breakdown.care.quota).toBe(0);
+      expect(result.breakdown.transport.quota).toBe(0);
+      expect(result.breakdown.respiteYearlyQuota).toBe(0);
+      expect(result.breakdown.assistive.quota).toBe(0);
+    });
+  });
 });

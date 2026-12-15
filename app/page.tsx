@@ -8,7 +8,6 @@ import { type CMSLevel, type IncomeStatus, type CareType, calculateCareBudget } 
 import { CONDITION_OPTIONS, type ConditionId } from "@/lib/conditionProfiles";
 import {
   ASSISTIVE_DEVICE_GROUPS,
-  CMS_CARE_QUOTAS,
   POLICY_SOURCES,
   POLICY_VERSION,
   TRANSPORT_REGIONS,
@@ -38,6 +37,7 @@ const PathwayComparison = dynamic(() => import("@/components/PathwayComparison")
 const ServiceCart = dynamic(() => import("@/components/ServiceCart"), { loading: StepLoader });
 const FinancialReport = dynamic(() => import("@/components/FinancialReport"), { loading: StepLoader });
 const ApplicationGuide = dynamic(() => import("@/components/ApplicationGuide"), { loading: StepLoader });
+import FourPackagesChart, { InstitutionBar } from "@/components/FourPackagesChart";
 import FAQ from "@/components/FAQ";
 import QuickWizard, { type WizardProgress } from "@/components/QuickWizard";
 import CaregiverTips from "@/components/CaregiverTips";
@@ -244,7 +244,8 @@ export default function Home() {
           長照一個月，<br />到底要花多少錢？
         </h1>
         <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-7 animation-fade-in">
-          輸入失能等級和收入狀況，30 秒算出政府補助多少、自己要貼多少。居家、日照、機構、外看，四種方式一次比給你看。
+          回答 3 個問題，30 秒算給你看：政府每月補助多少，你家要自己貼多少。
+          在家顧、白天去日照、住機構、請外看，四種方式一次比清楚。
         </p>
         <button
           onClick={scrollToCalculator}
@@ -291,8 +292,8 @@ export default function Home() {
       {/* ====== 01 設定條件 ====== */}
       <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 pb-10" id="calculator">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">01</p>
-        <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">設定條件</h2>
-        <p className="text-[15px] text-ink2 mb-6">3 個問題，答完直接看結果和四種比較。</p>
+        <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">先回答 3 個問題</h2>
+        <p className="text-[15px] text-ink2 mb-6">答完直接看結果，不用先懂任何術語。等級和額度，我們幫你換算好。</p>
 
         <QuickWizard
           onComplete={handleQuickComplete}
@@ -322,7 +323,7 @@ export default function Home() {
                     <option key={value} value={value}>{region.label}・每月 {region.monthlyQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-ink2 mt-2">分區以照管中心依居住鄉鎮核定為準。</span>
+                <span className="block text-[13px] text-ink2 mt-2">你住哪個鄉鎮，就歸哪一區。最後由照管中心（負責評估和核定補助的單位）確認。</span>
               </label>
               <label className="block">
                 <span className="block text-[15px] font-semibold text-ink mb-2">輔具額度組別</span>
@@ -335,7 +336,7 @@ export default function Home() {
                     <option key={value} value={value}>{group.short}・3 年 {group.threeYearQuota.toLocaleString()} 元</option>
                   ))}
                 </select>
-                <span className="block text-[12px] text-ink2 mt-2">第二組 2026/7/1 上路：居家無障礙上限 2 萬、須甲類輔具評估人員開立報告；第一、二組二擇一，舊案須滿 3 年才能換組。能不能用以核定為準。</span>
+                <span className="block text-[13px] text-ink2 mt-2">輔具就是輪椅、助行器、浴室扶手這類。第二組 2026/7/1 才上路：居家無障礙改善最多 2 萬，要有甲類輔具評估人員的報告。兩組只能選一組，已經在用第一組的要滿 3 年才能換。能不能用，以核定為準。</span>
               </label>
             </div>
 
@@ -445,8 +446,11 @@ export default function Home() {
 
       {/* ====== TRUST / FOOTER ====== */}
       <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-8">
-        <p className="text-[13px] text-ink2 leading-relaxed">
-          政策數字最後核對：<strong className="text-ink">{POLICY_VERSION}</strong>。實際補助以照管中心核定為準。<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">查看官方額度表</a>，或打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>。
+        <p className="text-[14px] text-ink2 leading-relaxed">
+          這裡的金額最後核對到 <strong className="text-ink">{POLICY_VERSION}</strong>。
+          實際能領多少，要等照管中心評估核定。
+          想看官方額度表，<a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="inline-block py-[13px] -my-[13px] font-semibold text-brand hover:underline underline-offset-2">點這裡</a>；
+          想直接問人，打 <a href="tel:1966" className="inline-block py-[13px] -my-[13px] font-bold text-brand hover:underline underline-offset-2">1966</a>，前 5 分鐘免費。
         </p>
       </section>
 
@@ -485,7 +489,7 @@ export default function Home() {
       {/* CMS 等級切換：大數字選列 */}
       <div className="mt-2 mb-8">
         <p className="text-[14px] text-ink2 mb-3">
-          現在用 <strong className="text-ink">CMS {cmsLevel} 級</strong>試算。知道核定等級？直接改：
+          現在用 <strong className="text-ink">CMS {cmsLevel} 級</strong>試算。CMS 是失能等級，數字越大，需要人幫忙越多。已經知道核定等級？直接點數字改：
         </p>
         <div className="flex items-center justify-between" role="group" aria-label="CMS 等級">
           {([1, 2, 3, 4, 5, 6, 7, 8] as CMSLevel[]).map((l) => (
@@ -514,43 +518,33 @@ export default function Home() {
               CMS 第 {cmsLevel} 級 · {INCOME_LABELS[incomeStatus]} · {pathwayLabel[bandPathway]}
               {!selectedPathway && "（先用居家照顧算，下面可換方式比）"}
             </p>
+            <p className="text-[15px] text-ink2 leading-relaxed mb-4">
+              先講一個詞：CMS 是失能等級，數字越大，代表需要人幫忙的地方越多，補助也越多。
+              {bandPathway !== "institution"
+                ? "政府的補助分四包，每包用途不一樣。下面一包一條，綠色是政府出的，紅色是你自己要出的那份。"
+                : "住機構不走四包錢，是每月固定補助一筆。下面這條就是月費怎麼分。"}
+            </p>
             <p className="text-[14px] text-ink2">政府每月補助</p>
-            <p className="text-[48px] leading-[1.1] font-bold text-brand tabular-nums mb-5">
+            <p className="text-[48px] leading-[1.1] font-bold text-brand tabular-nums mb-2">
               {formatMoney(bandResult.totalSubsidyMonthly)}
               <span className="text-[18px] font-medium text-ink2 ml-2">/月</span>
             </p>
-            <div>
+            <p className="text-[16px] text-ink mb-4">
+              你家每月自己出{" "}
+              <span className="text-[24px] font-bold text-outOfPocket tabular-nums">{formatMoney(bandResult.outOfPocketMonthly)}</span>
               {bandPathway !== "institution" && (
-                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
-                  <span className="text-[15px] text-ink">照顧服務額度</span>
-                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(CMS_CARE_QUOTAS[cmsLevel])}</span>
-                </div>
+                <span className="text-[14px] text-ink2">（這就是常說的「部分負擔」，不用想太複雜，就是自己要出的那份）</span>
               )}
-              {bandPathway === "institution" && (
-                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
-                  <span className="text-[15px] text-ink">機構平均月費</span>
-                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.outOfPocketMonthly + bandResult.totalSubsidyMonthly)}</span>
-                </div>
-              )}
-              {bandResult.transportQuotaMonthly > 0 && (
-                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
-                  <span className="text-[15px] text-ink">交通接送額度</span>
-                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.transportQuotaMonthly)}</span>
-                </div>
-              )}
-              {bandResult.assistiveDeviceQuota > 0 && (
-                <div className="flex items-baseline justify-between gap-4 min-h-[52px] border-b border-hairline">
-                  <span className="text-[15px] text-ink">輔具額度（三年）</span>
-                  <span className="text-[17px] font-semibold text-ink tabular-nums">{formatMoney(bandResult.assistiveDeviceQuota)}</span>
-                </div>
-              )}
-              <div className="flex items-baseline justify-between gap-4 min-h-[56px]">
-                <span className="text-[16px] font-semibold text-ink">家庭每月自付</span>
-                <span className="text-[24px] font-bold text-outOfPocket tabular-nums">{formatMoney(bandResult.outOfPocketMonthly)}</span>
-              </div>
-            </div>
-            <p className="text-[12px] text-ink2 mt-4">
-              以上為額度用滿的上限估算：補助合計包含照顧、交通和喘息（喘息為年額度按月攤算；交通以第一區 30% 試算，其他分區自付較低）。實際帳單依各照顧組合單次逐項計算、部分負擔小數無條件捨去，實付不會高於這裡的自付上限，金額以照管中心核定為準。
+            </p>
+            {bandPathway === "institution" ? (
+              <InstitutionBar subsidy={bandResult.totalSubsidyMonthly} copay={bandResult.outOfPocketMonthly} />
+            ) : (
+              <FourPackagesChart result={bandResult} isForeignCaregiver={bandPathway === "foreign-caregiver"} />
+            )}
+            <p className="text-[14px] text-ink2 leading-relaxed mt-4">
+              這裡算的是「額度全部用滿」的情況，所以你出的錢是上限，實際用多少付多少，不會比這個多。
+              喘息是年額度，上面每月補助已經把它攤到每個月了。
+              最後能用多少，要等照管中心（負責評估和核定補助的單位）評估完才算數。
             </p>
           </div>
         </section>

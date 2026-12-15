@@ -21,6 +21,13 @@ export type CMSLevel = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 export type IncomeStatus = 'general' | 'mid-low' | 'low';
 export type CareType = 'home-care' | 'day-care' | 'foreign-caregiver' | 'institution';
 
+/** 單一包錢的明細：額度＝政府補助＋你自己出的那份（部分負擔） */
+export interface PackageBreakdown {
+  quota: number;
+  subsidy: number; // 政府出多少
+  copay: number;   // 你自己出多少
+}
+
 export interface CareResult {
   totalSubsidyMonthly: number;  // 政府每月出多少
   outOfPocketMonthly: number;   // 民眾每月自付額
@@ -30,6 +37,18 @@ export interface CareResult {
   transportRegion: TransportRegion;
   assistiveDeviceGroup: AssistiveDeviceGroup;
   policyVersion: string;
+  /**
+   * 四包錢逐包明細（呈現用，數字與上面總額同一套計算）：
+   * care／transport 為每月；respiteMonthly 為年額度按月攤算（年額度另見 respiteYearlyQuota）；
+   * assistive 為 3 年額度。住宿機構不適用四包錢，四包皆為 0。
+   */
+  breakdown: {
+    care: PackageBreakdown;
+    transport: PackageBreakdown;
+    respiteMonthly: PackageBreakdown;
+    respiteYearlyQuota: number;
+    assistive: PackageBreakdown;
+  };
 }
 
 export interface CareCalculationOptions {
@@ -113,6 +132,13 @@ export function calculateCareBudget(
       transportRegion,
       assistiveDeviceGroup,
       policyVersion: POLICY_VERSION,
+      breakdown: {
+        care: { quota: 0, subsidy: 0, copay: 0 },
+        transport: { quota: 0, subsidy: 0, copay: 0 },
+        respiteMonthly: { quota: 0, subsidy: 0, copay: 0 },
+        respiteYearlyQuota: 0,
+        assistive: { quota: 0, subsidy: 0, copay: 0 },
+      },
     };
   }
 
@@ -184,6 +210,9 @@ export function calculateCareBudget(
   const assistiveDeviceQuota = cmsLevel >= 2
     ? ASSISTIVE_DEVICE_GROUPS[assistiveDeviceGroup].threeYearQuota
     : 0;
+  // 輔具自付：第一組一般戶 30%（40,000 額度自己出 12,000），同樣無條件捨去
+  const outOfPocketAssistive = copayOf(assistiveDeviceQuota, rates.device);
+  const subsidyAssistive = assistiveDeviceQuota - outOfPocketAssistive;
 
   return {
     totalSubsidyMonthly,
@@ -194,6 +223,25 @@ export function calculateCareBudget(
     transportRegion,
     assistiveDeviceGroup,
     policyVersion: POLICY_VERSION,
+    breakdown: {
+      care: { quota: baseQuota, subsidy: subsidyCare, copay: outOfPocketCare },
+      transport: {
+        quota: hasTransport ? transportQuotaMonthly : 0,
+        subsidy: subsidyTransport,
+        copay: outOfPocketTransport,
+      },
+      respiteMonthly: {
+        quota: respiteQuotaMonthly,
+        subsidy: subsidyRespite,
+        copay: outOfPocketRespite,
+      },
+      respiteYearlyQuota: respiteQuotaYearly,
+      assistive: {
+        quota: assistiveDeviceQuota,
+        subsidy: subsidyAssistive,
+        copay: outOfPocketAssistive,
+      },
+    },
   };
 }
 

@@ -158,7 +158,7 @@ export default function CareReport() {
 
       {/* 輸入區（螢幕專用，不列印） */}
       <section className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-5 print:hidden">
-        <h2 className="font-bold text-[16px] text-apple-gray-900 mb-4">填入長輩的狀況，報告書自動帶入數字</h2>
+        <h2 className="font-bold text-[16px] text-apple-gray-900 mb-4">先填長輩的狀況，下面自動幫你算</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           <label className="block">
             <span className="text-[13px] text-apple-gray-600">長輩稱呼（選填，只顯示在報告書上）</span>
@@ -181,7 +181,7 @@ export default function CareReport() {
           </label>
           <div>
             <div className="text-[13px] text-apple-gray-600 mb-2">
-              失能等級（CMS）{cmsLevel ? `：${cmsLevel} 級・${getCMSLevelName(cmsLevel)}` : "（未選）"}
+              失能等級 CMS（數字越大，需要人幫忙越多）{cmsLevel ? `：${cmsLevel} 級・${getCMSLevelName(cmsLevel)}` : "（未選）"}
             </div>
             <div className="grid grid-cols-8 gap-1.5">
               {([1, 2, 3, 4, 5, 6, 7, 8] as CMSLevel[]).map((lv) => (
@@ -196,7 +196,7 @@ export default function CareReport() {
                 </button>
               ))}
             </div>
-            <p className="mt-2 text-[12px] text-apple-gray-400">還不知道等級？先用首頁主試算估，或打 1966 請照管中心評估。</p>
+            <p className="mt-2 text-[12px] text-apple-gray-400">還不知道幾級？先回首頁回答 3 個問題估一下。或打 1966，請照管中心（負責評估和核定補助的單位）到家裡評。</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <label className="block">
@@ -225,7 +225,7 @@ export default function CareReport() {
             </label>
           </div>
           <p className="mt-2 text-[12px] text-apple-gray-400 leading-relaxed">
-            註：列冊中低收入戶屬第一類、免部分負擔；第二類指領中低收入老人津貼或身障生活補助者（部分負擔 5%）。
+            先講清楚：部分負擔就是你自己要出的那份。列冊中低收入戶算第一類，這份不用出。第二類是領中低收入老人津貼或身障生活補助的人，自己出 5%。
           </p>
           <label className="block">
             <span className="text-[13px] text-apple-gray-600">機構月費（可依實際報價修改）</span>
@@ -335,7 +335,7 @@ export default function CareReport() {
           </p>
         )}
         <section className="mt-5">
-          <h3 className="font-bold text-[16px] text-apple-gray-900">一、出院待辦時程</h3>
+          <h3 className="font-bold text-[16px] text-apple-gray-900">一、出院前後要辦的事</h3>
           {PHASE_ORDER.map((phase) => {
             const tasks = timeline.filter((t) => t.phase === phase);
             if (tasks.length === 0) return null;
@@ -371,10 +371,10 @@ export default function CareReport() {
 
         {/* 二、成本對照表 */}
         <section className="mt-6">
-          <h3 className="font-bold text-[16px] text-apple-gray-900">二、在宅 vs 機構每月成本對照</h3>
+          <h3 className="font-bold text-[16px] text-apple-gray-900">二、住家裡還是住機構，每月各花多少</h3>
           {cmsLevel === null || home === null || institution === null || homeTotal === null || facilityTotal === null || diff === null ? (
             <p className="mt-2 text-[13px] text-apple-gray-500 leading-relaxed">
-              先在上方選 CMS 等級，才會顯示成本對照。
+              先在上面選 CMS 等級，這裡才會算給你看。
             </p>
           ) : (
             <>
@@ -388,7 +388,7 @@ export default function CareReport() {
                 </thead>
                 <tbody className="text-apple-gray-700">
                   <tr className="border-b border-apple-gray-100">
-                    <td className="py-2 pr-2">長照服務部分負擔</td>
+                    <td className="py-2 pr-2">長照服務你自己出的那份</td>
                     <td className="py-2 pr-2 text-right tabular-nums">${fmt(home.outOfPocketMonthly)}</td>
                     <td className="py-2 text-right tabular-nums">—</td>
                   </tr>
@@ -398,7 +398,7 @@ export default function CareReport() {
                     <td className="py-2 text-right tabular-nums">${fmt(Math.max(0, facilityFee - subsidyApplied))}</td>
                   </tr>
                   <tr className="border-b border-apple-gray-100">
-                    <td className="py-2 pr-2">耗材／另計自費</td>
+                    <td className="py-2 pr-2">尿布等耗材／另外要付的</td>
                     <td className="py-2 pr-2 text-right tabular-nums">${fmt(homeConsumables)}</td>
                     <td className="py-2 text-right tabular-nums">${fmt(facilityExtras)}</td>
                   </tr>
@@ -408,24 +408,24 @@ export default function CareReport() {
                     <td className="py-2 text-right tabular-nums">—</td>
                   </tr>
                   <tr className="border-b-2 border-apple-gray-200 font-bold text-apple-gray-900">
-                    <td className="py-2 pr-2">每月總自付</td>
+                    <td className="py-2 pr-2">每月自己總共要出</td>
                     <td className="py-2 pr-2 text-right tabular-nums">${fmt(homeTotal)}</td>
                     <td className="py-2 text-right tabular-nums">${fmt(facilityTotal)}</td>
                   </tr>
                 </tbody>
               </table>
               <p className="mt-2 text-[13px] text-apple-gray-700">
-                {diff > 0 ? `機構每月較省 $${fmt(diff)}（每年約 $${fmt(diff * 12)}）` : diff < 0 ? `在宅每月較省 $${fmt(Math.abs(diff))}（每年約 $${fmt(Math.abs(diff) * 12)}）` : "兩邊每月總自付相同"}
+                {diff > 0 ? `機構每月較省 $${fmt(diff)}（每年約 $${fmt(diff * 12)}）` : diff < 0 ? `在宅每月較省 $${fmt(Math.abs(diff))}（每年約 $${fmt(Math.abs(diff) * 12)}）` : "兩邊每月自己出的錢一樣"}
                 。政府另補助在宅長照服務約 ${fmt(home.totalSubsidyMonthly)}/月。
               </p>
               <ul className="mt-2 space-y-1 text-[12px] text-apple-gray-500 leading-relaxed list-disc pl-5">
-                {respiteYearly > 0 && <li>喘息服務年額度 ${fmt(respiteYearly)}（CMS {cmsLevel} 級），未併入上表月費。</li>}
+                {respiteYearly > 0 && <li>喘息服務是讓照顧的家人休息、換別人來顧幾天的服務。每年額度 ${fmt(respiteYearly)}（CMS {cmsLevel} 級），沒有算進上面月費。</li>}
                 <li>
-                  輔具及居家無障礙每 3 年額度 ${fmt(ASSISTIVE_DEVICE_GROUPS.group1.threeYearQuota)}（第一組）／
+                  輔具（輪椅、扶手這類）和居家無障礙改善，每 3 年額度 ${fmt(ASSISTIVE_DEVICE_GROUPS.group1.threeYearQuota)}（第一組）／
                   ${fmt(ASSISTIVE_DEVICE_GROUPS.group2.threeYearQuota)}（第二組），以核定為準，未併入上表月費。
                 </li>
-                <li>住宿補助一年分 2 期撥付，是事後補助款；上表以每月攤算方便比較，實際現金流請留意撥款時間。</li>
-                <li>在宅試算假設長照服務使用至核定額度上限；實際金額以照管中心核定計畫、機構契約為準。</li>
+                <li>機構補助一年分 2 次撥，是事後才給的錢。上面先攤到每月方便你比，實際入帳時間要留意。</li>
+                <li>住家裡的算法，是假設額度全部用滿。實際用多少付多少，最後以照管中心核定的計畫和機構契約為準。</li>
               </ul>
             </>
           )}
@@ -433,7 +433,7 @@ export default function CareReport() {
 
         {/* 三、應備文件 */}
         <section className="mt-6">
-          <h3 className="font-bold text-[16px] text-apple-gray-900">三、應備文件清單</h3>
+          <h3 className="font-bold text-[16px] text-apple-gray-900">三、要帶的文件</h3>
           <ul className="mt-2 space-y-1.5">
             {DISCHARGE_DOCS.map((doc) => {
               const done = docsChecked.has(doc.label);
@@ -461,10 +461,10 @@ export default function CareReport() {
 
         {/* 免責與來源 */}
         <section className="mt-6 border-t border-apple-gray-200 pt-4">
-          <h3 className="font-bold text-[14px] text-apple-gray-900">免責聲明</h3>
+          <h3 className="font-bold text-[14px] text-apple-gray-900">先講清楚</h3>
           <p className="mt-1.5 text-[12px] text-apple-gray-500 leading-relaxed">{DISCHARGE_DISCLAIMER}</p>
           <p className="mt-1.5 text-[12px] text-apple-gray-500 leading-relaxed">
-            這份報告書只供參考，不是醫療建議。你輸入的資料只存在你的瀏覽器，不會上傳。金額和政策以衛福部最新公告為準
+            這份報告書是幫你整理和試算，不是醫療建議。你填的資料只存在你的瀏覽器，不會上傳。金額和政策以衛福部最新公告為準
             （政策資料版本 {POLICY_VERSION}）。出院後怎麼接長照，看{" "}
             <a href={DISCHARGE_SOURCES.dischargePlan} target="_blank" rel="noopener noreferrer" className="text-teal-700 underline">
               1966 長照專區
@@ -512,7 +512,7 @@ export default function CareReport() {
       <section className="mt-5 grid sm:grid-cols-2 gap-3 print:hidden">
         <Link href="https://taicalc.com/care/home-vs-institution" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">在宅 vs 機構總成本比較</div>
-          <div className="text-[12px] text-apple-gray-500 mt-1">改耗材、請假天數、機構月費，細調兩邊的每月總自付</div>
+          <div className="text-[12px] text-apple-gray-500 mt-1">改耗材、請假天數、機構月費，再細算兩邊每月自己要出多少</div>
         </Link>
       </section>
     </div>

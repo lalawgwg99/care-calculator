@@ -82,7 +82,7 @@ export default function CMSLevelPage({ params }: PageProps) {
             <span className="text-apple-orange mr-[0.04em]">{levelInfo.name}</span>補助多少？
           </h1>
           <p className="text-[16px] text-amber-900/70 leading-relaxed">
-            第{level}級每月補助多少、自付多少，這頁一次列清楚。金額依衛福部額度，實際資格以照管中心核定為準。
+            CMS 是失能等級，數字越大，需要人幫忙越多。第 {level} 級每月政府補助多少、你家要自己出多少，這頁一次列給你看。最後能用多少，以照管中心（負責評估和核定補助的單位）核定為準。
           </p>
         </div>
       </section>
@@ -92,37 +92,37 @@ export default function CMSLevelPage({ params }: PageProps) {
         <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
           <div className="bg-gradient-to-r from-amber-50 to-orange-50 px-5 sm:px-8 py-5 sm:py-6 border-b border-orange-100/50">
             <h2 className="text-[22px] font-bold text-apple-gray-900">
-              第{level}級補助總覽
+              第 {level} 級的四包錢
             </h2>
             <p className="text-[15px] text-amber-800/60 mt-1">
-              {levelInfo.name} | 第三類（一般戶）自付 16%
+              {levelInfo.name}。政府補助分四包，每包用途不一樣。一般家庭（第三類）自己出 16%，這就是常說的「部分負擔」。
             </p>
           </div>
           <div className="p-5 sm:p-8">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
               <div className="bg-green-50 rounded-[14px] p-4 sm:p-5 border border-green-200 text-center">
-                <div className="text-[13px] text-green-700 font-medium mb-2">照顧服務</div>
+                <div className="text-[14px] text-green-700 font-semibold mb-1">照顧服務</div><div className="text-[12px] text-green-700/80 mb-2">照服員到家幫忙，或去日照中心</div>
                 <div className="text-[24px] font-bold text-green-900">
                   {info.monthly > 0 ? `$${info.monthly.toLocaleString()}` : '$0'}
                 </div>
                 <div className="text-[11px] text-green-600 mt-1">/月</div>
               </div>
               <div className={`${info.transport ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'} rounded-[14px] p-4 sm:p-5 border text-center`}>
-                <div className={`text-[13px] ${info.transport ? 'text-blue-700' : 'text-gray-500'} font-medium mb-2`}>交通接送</div>
+                <div className={`text-[13px] ${info.transport ? 'text-blue-700' : 'text-gray-500'} font-medium mb-2`}>交通接送</div><div className="text-[12px] text-blue-700/80 mb-2">去醫院、去日照的接送車</div>
                 <div className={`text-[24px] font-bold ${info.transport ? 'text-blue-900' : 'text-gray-400'}`}>
                   {info.transport ? '$1,680～2,400' : '無'}
                 </div>
                 <div className={`text-[11px] ${info.transport ? 'text-blue-600' : 'text-gray-400'} mt-1`}>{info.transport ? '/月' : '需2級以上'}</div>
               </div>
               <div className="bg-purple-50 rounded-[14px] p-4 sm:p-5 border border-purple-200 text-center">
-                <div className="text-[13px] text-purple-700 font-medium mb-2">輔具額度</div>
+                <div className="text-[13px] text-purple-700 font-medium mb-2">輔具額度</div><div className="text-[12px] text-purple-700/80 mb-2">輪椅、助行器、浴室扶手</div>
                 <div className="text-[24px] font-bold text-purple-900">
                   {level >= 2 ? '$40,000～60,000' : '$0'}
                 </div>
                 <div className="text-[11px] text-purple-600 mt-1">每3年</div>
               </div>
               <div className="bg-amber-50 rounded-[14px] p-4 sm:p-5 border border-amber-200 text-center">
-                <div className="text-[13px] text-amber-700 font-medium mb-2">喘息服務</div>
+                <div className="text-[13px] text-amber-700 font-medium mb-2">喘息服務</div><div className="text-[12px] text-amber-700/80 mb-2">讓照顧的家人休息幾天</div>
                 <div className="text-[24px] font-bold text-amber-900">
                   {info.respite}
                 </div>
@@ -134,7 +134,7 @@ export default function CMSLevelPage({ params }: PageProps) {
 
         {/* Care Type Comparison：照顧方式頁內切換（2026-12-10 瘦身，子路由已刪） */}
         <h3 className="text-[22px] font-bold text-apple-gray-900 mb-4 text-center">
-          四種照顧方式補助比較
+          四種方式，各要花多少
         </h3>
         <CMSCareTypeTabs level={level} />
 
@@ -146,10 +146,10 @@ export default function CMSLevelPage({ params }: PageProps) {
         {/* CTA */}
         <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-6 sm:p-8 border border-orange-100/60 text-center">
           <h3 className="text-[20px] font-bold text-apple-gray-900 mb-3">
-            算你家實際要付多少
+            換算成你家的數字
           </h3>
           <p className="text-[15px] text-amber-900/70 mb-4">
-            選收入身分，馬上看政府補助與每月自付。
+            選一下家裡的收入狀況，馬上看政府出多少、你家每月出多少。
           </p>
           <Link
             href={`/?cms=${level}`}

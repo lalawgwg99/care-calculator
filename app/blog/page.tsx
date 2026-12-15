@@ -35,10 +35,10 @@ export default function BlogListPage() {
             長照知識庫
           </div>
           <h1 className="text-[32px] sm:text-[40px] font-bold tracking-tight text-apple-gray-900 mb-3 leading-tight">
-            把複雜的長照制度<br />說清楚、算明白
+            長照的錢和申請，<br />一篇一篇講給你聽
           </h1>
           <p className="text-[16px] text-amber-900/70 leading-relaxed">
-            每篇都標更新日期，數字對過主管機關公開資料。
+            不用先懂術語。遇到不懂的詞，文章裡會先講白話。每篇都標更新日期。
           </p>
         </div>
       </section>
@@ -72,7 +72,7 @@ export default function BlogListPage() {
                 <h2 className="text-[16px] font-bold text-apple-gray-900 mb-2 leading-snug group-hover:text-amber-800 transition-colors line-clamp-2">
                   {post.title}
                 </h2>
-                <p className="text-[13px] text-apple-gray-500 leading-relaxed line-clamp-3 mb-3">
+                <p className="text-[14px] text-apple-gray-500 leading-relaxed line-clamp-3 mb-3">
                   {post.description}
                 </p>
 
@@ -95,7 +95,7 @@ export default function BlogListPage() {
 
         {/* CTA */}
         <div className="mt-8 bg-gradient-to-r from-amber-50 to-orange-50 rounded-[14px] p-6 sm:p-8 border border-orange-100/60 text-center">
-          <p className="text-[15px] text-amber-900/70 mb-3">直接算你家的數字</p>
+          <p className="text-[15px] text-amber-900/70 mb-3">不想看文章？直接算你家的數字</p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-8 py-3.5 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-bold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
