@@ -290,7 +290,23 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', { page_path: window.location.pathname });
+              // 內部流量標記：自己人的裝置開一次 https://carepilot1966.com/?internal=1
+              // 就會記住，之後的瀏覽都標成 internal，GA 後台篩選器可排除；
+              // 開 ?internal=0 可清除。一般訪客沒旗標，完全不受影響。
+              try {
+                var internalParam = new URLSearchParams(window.location.search).get('internal');
+                if (internalParam === '1') localStorage.setItem('carepilot_internal', '1');
+                else if (internalParam === '0') localStorage.removeItem('carepilot_internal');
+              } catch (e) {}
+              var gaConfig = {
+                page_path: window.location.pathname,
+                // 跨網域串連：與 TaiCalc 長照專區互點時延續同一工作階段
+                linker: { domains: ['carepilot1966.com', 'taicalc.com'] }
+              };
+              try {
+                if (localStorage.getItem('carepilot_internal') === '1') gaConfig.traffic_type = 'internal';
+              } catch (e) {}
+              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}', gaConfig);
             `}</Script>
           </>
         )}
