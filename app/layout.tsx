@@ -294,6 +294,14 @@ export default function RootLayout({
             `}</Script>
           </>
         )}
+        {/* Cloudflare Web Analytics（與 GA 對照分真人/機器人；只在正式站裝，preview 不送） */}
+        {process.env.NEXT_PUBLIC_GA_ID && (
+          <Script
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon='{"token": "9a6f764c9f704c04a5f3d7a43a5c45c3"}'
+          />
+        )}
         {/* 無障礙：跳至主要內容 */}
         <a
           href="#main-content"
