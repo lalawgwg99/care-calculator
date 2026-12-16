@@ -294,14 +294,8 @@ export default function RootLayout({
             `}</Script>
           </>
         )}
-        {/* Cloudflare Web Analytics（與 GA 對照分真人/機器人；只在正式站裝，preview 不送） */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <Script
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            strategy="afterInteractive"
-            data-cf-beacon='{"token": "9a6f764c9f704c04a5f3d7a43a5c45c3"}'
-          />
-        )}
+        {/* Cloudflare Web Analytics 由 Pages 自動注入（2026-12-16 健檢確認邊緣已注入一份，
+            手動再埋會雙份重複計數，故不在此手動載入 beacon） */}
         {/* 無障礙：跳至主要內容 */}
         <a
           href="#main-content"
