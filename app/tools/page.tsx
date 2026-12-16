@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "實用工具 | CarePilot 長照領航員",
+  title: "實用工具",
   description: "首頁補助試算、在宅 vs 機構比較、外籍看護費用試算、住宿機構補助試算、免費照顧報告書——長照家庭常用的免費工具，都在這頁。",
   alternates: pageAlternates("/tools"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "長照實用工具 | CarePilot 長照領航員",
     description: "補助試算、費用比較、外籍看護、機構補助、照顧報告書，免費工具都在這頁。",
     type: "website",

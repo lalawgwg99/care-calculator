@@ -43,6 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `CMS${level}級`,
     ],
     openGraph: {
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
       title: `CMS 第${level}級 長照補助試算`,
       description: `CMS 第${level}級照顧服務額度每月 $${levelInfo.subsidy.toLocaleString()}，補助與自付一次看。`,
       url: absoluteUrl(pathname),

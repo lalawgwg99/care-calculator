@@ -5,10 +5,11 @@ import LegalNavigator from "@/components/LegalNavigator";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "保險補充 & 法律引導 | CarePilot 長照領航員",
+  title: "保險補充 & 法律引導",
   description: "輸入每月保險給付，算長照費用還差多少；下半頁列監護宣告、安養信託、遺囑的辦理步驟與要備的文件。",
   alternates: pageAlternates("/insurance"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "保險補充與法律引導 | CarePilot 長照領航員",
     description: "輸入每月保險給付算缺口；下半頁列監護宣告、安養信託、遺囑步驟。",
     type: "website",

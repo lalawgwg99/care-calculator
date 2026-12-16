@@ -25,6 +25,7 @@ export async function generateMetadata(
     authors: [{ name: "CarePilot 長照領航員" }],
     alternates: pageAlternates(pathname),
     openGraph: {
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
       title: post.title,
       description: post.description,
       type: "article",

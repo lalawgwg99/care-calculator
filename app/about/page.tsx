@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     "CarePilot 長照領航員是台灣的長照補助試算站。輸入失能等級和收入身分，30 秒算出政府補助多少、自己要付多少。",
   alternates: pageAlternates("/about"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "關於我們 | CarePilot 長照領航員",
     description: "這個站是誰做的、資料從哪來、數字多久核對一次，都寫在這裡。",
     url: absoluteUrl("/about"),

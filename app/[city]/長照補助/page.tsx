@@ -203,6 +203,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       `${cityInfo.name}輔具補助`,
     ],
     openGraph: {
+      images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
       title,
       description,
       type: 'website',

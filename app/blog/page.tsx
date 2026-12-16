@@ -5,12 +5,13 @@ import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC } from "@/constants/blogPosts";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "長照知識庫｜費用試算、補助申請、照顧攻略 | CarePilot 長照領航員",
+  title: "長照知識庫｜費用試算、補助申請、照顧攻略",
   description:
     "外籍看護費用試算、長照四包錢說明、機構與居家比較、失智症補助、喘息服務申請、CMS 評估——把長照制度講清楚。",
   keywords: ["長照知識", "長照補助說明", "照顧資源", "長照文章", "台灣長照3.0"],
   alternates: pageAlternates("/blog"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "長照知識庫 | CarePilot 長照領航員",
     description: "外籍看護費用、四包錢補助、機構選擇、失智症照顧，一篇一篇講清楚。",
     locale: "zh_TW",

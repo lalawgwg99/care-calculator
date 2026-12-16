@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "免費照顧報告書｜出院待辦＋成本對照＋應備文件，一頁印出來帶著走 | CarePilot 長照領航員",
+  title: "免費照顧報告書｜出院待辦＋成本對照＋應備文件，一頁印出來帶著走",
   description:
     "把出院待辦、在宅 vs 機構每月成本、應備文件整理成一頁，可列印成 PDF 帶去醫院或照管中心。免費，不用註冊。",
   alternates: pageAlternates("/tools/care-report"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "免費照顧報告書 | CarePilot 長照領航員",
     description: "待辦時程、成本對照、應備文件整理成一頁，可列印成 PDF 帶著走。",
     type: "website",

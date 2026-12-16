@@ -4,10 +4,11 @@ import Icon from "@/components/Icon";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "資源搜尋 | CarePilot 長照領航員",
+  title: "資源搜尋",
   description: "選縣市或打關鍵字，找政府服務、機構、支持團體與法律資源的電話和官網。",
   alternates: pageAlternates("/search"),
   openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
     title: "台灣長照資源搜尋 | CarePilot 長照領航員",
     description: "用縣市或關鍵字找長照資源的聯絡方式。",
     type: "website",
