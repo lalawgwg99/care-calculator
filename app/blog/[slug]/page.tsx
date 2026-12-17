@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Icon from "@/components/Icon";
+import BlogCalculatorCta from "@/components/BlogCalculatorCta";
 import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC, getBlogPost, type BlogPost, type ContentBlock } from "@/constants/blogPosts";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 import { POLICY_SOURCES, POLICY_VERSION } from "@/lib/policyData";
@@ -234,6 +235,18 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           </p>
         </header>
 
+        {/* 首段前試算入口：熱門文章多數人看不到文末，入口先給 */}
+        {(post.relatedToolHref === "/" ||
+          post.relatedToolHref.startsWith("/?") ||
+          post.relatedToolHref.startsWith("https://taicalc.com/care/")) && (
+          <BlogCalculatorCta
+            slug={post.slug}
+            href={post.relatedToolHref}
+            label={post.relatedToolLabel}
+            position="top"
+          />
+        )}
+
         {/* Article Body */}
         <article className="max-w-3xl mx-auto px-4 py-6">
           {post.content.map((block, i) => renderBlock(block, i))}
@@ -270,24 +283,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         )}
 
         {/* Tool CTA */}
-        <section className="max-w-3xl mx-auto px-4">
-          <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 rounded-[14px] p-8 border border-orange-100/60 text-center">
-            <div className="mb-2 flex justify-center text-apple-orange"><Icon name="heart" size={30} /></div>
-            <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">
-              算算你家的數字
-            </h2>
-            <p className="text-[14px] text-amber-800/70 mb-4 leading-relaxed">
-              輸入長輩的失能等級和收入身分，約 30 秒算出補助和自付的大概金額。
-            </p>
-            <Link
-              href={post.relatedToolHref}
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-apple-orange to-apple-pink text-white text-[16px] font-bold rounded-full shadow-lg shadow-orange-200/50 hover:shadow-xl transition-shadow"
-            >
-              <Icon name="calculator" size={20} />{post.relatedToolLabel}
-            </Link>
-            <p className="text-[12px] text-amber-800/40 mt-3">不用註冊</p>
-          </div>
-        </section>
+        <BlogCalculatorCta
+          slug={post.slug}
+          href={post.relatedToolHref}
+          label={post.relatedToolLabel}
+          position="bottom"
+        />
 
         {/* Related articles */}
         <section className="max-w-3xl mx-auto px-4 mt-8">

@@ -195,7 +195,7 @@ export function CMSCareTypeBody({ level, careType }: { level: CMSLevel; careType
                         <h4 className="text-[15px] font-bold text-rose-900 mb-1">住宿機構補助另計</h4>
                         <p className="text-[13px] text-rose-800 leading-relaxed">
                           住機構不走四包錢，補助是另一套：CMS 4 級以上（或中度以上身障證明）每月 NT$15,000、全年最高 NT$180,000（2026 年 9 月新制，按月認列）；2023/1/1 前已入住、未達 4 級的既有住民每月 NT$5,000。CMS 1～3 級新入住沒有這筆補助。
-                          {' '}<Link href="https://taicalc.com/blog/institution-subsidy-18k-2026-new" className="font-bold underline">查看 2026 年新制申請攻略 →</Link>
+                          {' '}<Link href="https://taicalc.com/care" className="font-bold underline">查看 2026 年新制申請攻略 →</Link>
                         </p>
                       </div>
                     </div>

@@ -83,9 +83,19 @@ export default function Home() {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const [isCalculatorInView, setIsCalculatorInView] = useState(false);
 
-  // 讀取上次試算
+  // 讀取上次試算；網址帶 ?cms=&income= 時以網址為準（文章頁 CTA 預填）
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const cmsParam = Number(params.get("cms"));
+      const incomeParam = params.get("income");
+      const hasCms = Number.isInteger(cmsParam) && cmsParam >= 1 && cmsParam <= 8;
+      const hasIncome = incomeParam === "general" || incomeParam === "mid-low" || incomeParam === "low";
+      if (hasCms || hasIncome) {
+        if (hasCms) setCmsLevel(cmsParam as CMSLevel);
+        if (hasIncome) setIncomeStatus(incomeParam as IncomeStatus);
+        return;
+      }
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const { cmsLevel: c, incomeStatus: i, transportRegion: t, assistiveDeviceGroup: a } = JSON.parse(saved);

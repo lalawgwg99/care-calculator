@@ -820,11 +820,11 @@ export const BLOG_POSTS: BlogPost[] = [
 // 2026-12-14：核心 3 工具＋5 文章搬 TaiCalc 長照專區，CarePilot 對應頁 301 過去
 // （public/_redirects）。文章內容保留不刪；站內連結直接指新網址，避免先跳轉一圈。
 export const MOVED_BLOG_TO_TAICALC: Record<string, string> = {
-  "foreign-caregiver-cost-2026": "https://taicalc.com/blog/foreign-caregiver-cost-2026",
-  "institution-subsidy-18k-2026-new": "https://taicalc.com/blog/institution-subsidy-18k-2026-new",
-  "ltc-4-packages-explained": "https://taicalc.com/blog/ltc-4-packages-explained",
-  "cms-benefit-chart-2026": "https://taicalc.com/blog/cms-benefit-chart-2026",
-  "institution-vs-home-care-comparison": "https://taicalc.com/blog/institution-vs-home-care-comparison",
+  "foreign-caregiver-cost-2026": "https://taicalc.com/care",
+  "institution-subsidy-18k-2026-new": "https://taicalc.com/care",
+  "ltc-4-packages-explained": "https://taicalc.com/care",
+  "cms-benefit-chart-2026": "https://taicalc.com/care",
+  "institution-vs-home-care-comparison": "https://taicalc.com/care",
 };
 
 export function getBlogPost(slug: string): BlogPost | undefined {
