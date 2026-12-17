@@ -41,6 +41,7 @@ import FourPackagesChart, { InstitutionBar } from "@/components/FourPackagesChar
 import FAQ from "@/components/FAQ";
 import QuickWizard, { type WizardProgress } from "@/components/QuickWizard";
 import CaregiverTips from "@/components/CaregiverTips";
+import HeroAmbientVideo from "@/components/HeroAmbientVideo";
 import EmergencyAccordion from "@/components/EmergencyAccordion";
 
 type WizardStep = 'landing' | 'pathway' | 'cart' | 'report';
@@ -245,8 +246,9 @@ export default function Home() {
   // ========== STEP 1: LANDING PAGE ========== //
   const renderLandingPage = () => (
     <div className="w-full">
-      {/* ====== HERO：左對齊宣言式，無框 ====== */}
-      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-10">
+      {/* ====== HERO：左對齊宣言式，無框；桌機右側氛圍短片，手機在試算入口下方 ====== */}
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 sm:pt-14 pb-10 lg:grid lg:grid-cols-12 lg:gap-12 lg:items-center">
+        <div className="lg:col-span-7">
         <p className="text-[12px] tracking-[0.14em] text-ink2 mb-4">
           台灣長照 3.0 · 資料核對至 {POLICY_VERSION}
         </p>
@@ -270,6 +272,10 @@ export default function Home() {
           >
             先看看有哪些工具
           </Link>
+        </div>
+        </div>
+        <div className="mt-8 lg:mt-0 lg:col-span-5">
+          <HeroAmbientVideo />
         </div>
       </section>
 
