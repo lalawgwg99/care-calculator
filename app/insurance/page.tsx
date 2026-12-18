@@ -3,6 +3,7 @@ import InsuranceAddon from "@/components/InsuranceAddon";
 import Icon from "@/components/Icon";
 import LegalNavigator from "@/components/LegalNavigator";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
+import { webApplicationSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "保險補充 & 法律引導",
@@ -18,8 +19,15 @@ export const metadata: Metadata = {
 };
 
 export default function InsurancePage() {
+  const appSchema = webApplicationSchema({
+    name: "保險補充與法律準備",
+    description: "輸入每月保險給付，算長照費用還差多少；下半頁列監護宣告、安養信託、遺囑的辦理步驟與要備的文件。",
+    url: absoluteUrl("/insurance"),
+  });
+
   return (
     <main className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10 space-y-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
       {/* Header */}
       <div className="text-center mb-2">
         <div className="inline-flex items-center gap-2 bg-blue-100 rounded-full px-4 py-2 mb-4">

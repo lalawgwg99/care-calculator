@@ -4,6 +4,7 @@ import CaregiverPayslip from "@/components/CaregiverPayslip";
 import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 import { POLICY_SOURCES } from "@/lib/policyData";
+import { faqPageSchema, webApplicationSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "外籍看護薪資單產生器｜雙語明細印出來簽收，加班費自動算",
@@ -39,8 +40,17 @@ const FAQS = [
 ];
 
 export default function CaregiverPayslipPage() {
+  const appSchema = webApplicationSchema({
+    name: "外籍看護薪資單產生器",
+    description:
+      "每月發薪給外籍看護，填月薪和休假未休天數，自動算加班費（月薪÷30）、扣健保自付，產出中文＋印尼文/越南文/英文雙語薪資單，可列印簽收、複製文字、傳 LINE。免費，不用註冊。",
+    url: absoluteUrl("/tools/caregiver-payslip"),
+  });
+
   return (
     <main className="max-w-4xl lg:max-w-6xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(FAQS)) }} />
       <div className="mb-8 print:hidden">
         <div className="inline-flex items-center gap-2 bg-teal-100 rounded-full px-4 py-2 mb-4">
           <Icon name="receipt" size={18} />
@@ -50,6 +60,7 @@ export default function CaregiverPayslipPage() {
           外籍看護薪資單產生器
         </h1>
         <p className="text-[15px] text-apple-gray-500 max-w-2xl leading-relaxed">
+          外籍家庭看護月薪下限 20,000 元，休假未休加班費以月薪÷30 計算（月薪 20,000 元時每天 667 元）。
           每月發薪給看護，填月薪和休假未休天數，加班費、健保扣款自動算好，
           產出中文＋印尼文／越南文／英文的雙語明細，印出來讓他簽收。
           免費、不用註冊，資料只存在你的手機裡。

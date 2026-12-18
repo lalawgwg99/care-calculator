@@ -3,6 +3,7 @@ import FamilySplit from "@/components/FamilySplit";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
+import { faqPageSchema, webApplicationSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "照顧費家人分攤｜兄弟姊妹分攤長輩照顧費，結算表傳 LINE",
@@ -34,8 +35,17 @@ const FAQS = [
 ];
 
 export default function FamilySplitPage() {
+  const appSchema = webApplicationSchema({
+    name: "照顧費家人分攤",
+    description:
+      "外籍看護薪資、機構月費、輔具醫療，兄弟姊妹怎麼分？填家人和比例、記下誰先付，自動算每人應出多少、誰轉給誰，結算表一鍵傳到家族 LINE 群組。免費，不用註冊。",
+    url: absoluteUrl("/tools/family-split"),
+  });
+
   return (
     <main className="max-w-4xl lg:max-w-6xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(FAQS)) }} />
       <div className="mb-8">
         <div className="inline-flex items-center gap-2 bg-teal-100 rounded-full px-4 py-2 mb-4">
           <Icon name="users" size={18} />
@@ -45,6 +55,7 @@ export default function FamilySplitPage() {
           照顧費家人分攤
         </h1>
         <p className="text-[15px] text-apple-gray-500 max-w-2xl leading-relaxed">
+          照顧費先講好比例再記帳：例如三位家人平均分攤每月 26,352 元的外籍看護總費用，每人每月出 8,784 元。
           照顧長輩的錢，兄弟姊妹最容易因為「誰出得多」吵架。
           先講好比例、記下誰先付了什麼，這裡自動算每人應出多少、誰轉給誰，
           結算表傳到家族 LINE 群組，全家看同一份。免費、不用註冊。

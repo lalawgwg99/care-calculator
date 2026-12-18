@@ -3,6 +3,7 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import { BLOG_POSTS, MOVED_BLOG_TO_TAICALC } from "@/constants/blogPosts";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
+import { itemListSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "長照知識庫｜費用試算、補助申請、照顧攻略",
@@ -27,8 +28,16 @@ const CATEGORY_COLORS: Record<string, string> = {
 };
 
 export default function BlogListPage() {
+  const listSchema = itemListSchema(
+    BLOG_POSTS.map((post) => ({
+      name: post.title,
+      url: MOVED_BLOG_TO_TAICALC[post.slug] ?? absoluteUrl(`/blog/${post.slug}`),
+    }))
+  );
+
   return (
     <main className="min-h-screen bg-apple-gray-50 pb-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
       {/* Header */}
       <section className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 px-4 pt-10 pb-10 text-center border-b border-orange-100/50">
         <div className="max-w-2xl mx-auto">

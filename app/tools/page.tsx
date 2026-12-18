@@ -2,6 +2,7 @@ import Icon, { type IconName } from "@/components/Icon";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
+import { itemListSchema } from "@/lib/structuredData";
 
 export const metadata: Metadata = {
   title: "實用工具",
@@ -77,8 +78,18 @@ const TOOL_GROUPS = [
 ];
 
 export default function ToolsPage() {
+  const listSchema = itemListSchema(
+    TOOL_GROUPS.flatMap((group) =>
+      group.tools.map((tool) => ({
+        name: tool.title,
+        url: tool.href.startsWith("http") ? tool.href : absoluteUrl(tool.href),
+      }))
+    )
+  );
+
   return (
     <main className="max-w-4xl lg:max-w-6xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listSchema) }} />
       {/* Header */}
       <div className="text-center mb-8">
         <div className="inline-flex items-center gap-2 bg-amber-100 rounded-full px-4 py-2 mb-3">

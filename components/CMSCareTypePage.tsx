@@ -271,7 +271,7 @@ export function CMSCareTypeBody({ level, careType }: { level: CMSLevel; careType
 
         {/* 該級＋該照顧方式獨有內容（差異化：降低模板重複率） */}
         {CMS_UNIQUE_CONTENT[`cms${level}/${careType}`] && (
-          <CMSUniqueSection content={CMS_UNIQUE_CONTENT[`cms${level}/${careType}`]} />
+          <CMSUniqueSection content={CMS_UNIQUE_CONTENT[`cms${level}/${careType}`]} faqSchema={false} />
         )}
 
         {/* CTA */}

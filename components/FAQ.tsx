@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Icon from "./Icon";
+import { faqPageSchema } from "@/lib/structuredData";
 
 const FAQ_ITEMS = [
   {
@@ -47,6 +48,7 @@ export default function FAQ() {
 
   return (
     <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 py-10">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema(FAQ_ITEMS)) }} />
       <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
         <span className="text-brand"><Icon name="chat" size={26} /></span> 常見問題
       </h2>

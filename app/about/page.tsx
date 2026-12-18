@@ -27,8 +27,24 @@ const SOURCES = [
 ];
 
 export default function AboutPage() {
+  const aboutSchema = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    name: "關於 CarePilot",
+    description:
+      "CarePilot 長照領航員是台灣的長照補助試算站。輸入失能等級和收入身分，30 秒算出政府補助多少、自己要付多少。",
+    url: absoluteUrl("/about"),
+    inLanguage: "zh-TW",
+    mainEntity: {
+      "@type": "Organization",
+      name: "CarePilot 長照領航員",
+      url: absoluteUrl("/"),
+    },
+  };
+
   return (
     <main className="max-w-3xl mx-auto px-4 pt-8 pb-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       {/* 麵包屑 */}
       <nav className="text-[13px] text-apple-gray-400 mb-5" aria-label="麵包屑">
         <Link href="/" className="hover:text-apple-gray-700">首頁</Link>

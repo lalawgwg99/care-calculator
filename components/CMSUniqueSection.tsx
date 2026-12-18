@@ -5,7 +5,7 @@ import type { CMSUniqueContent } from "@/constants/cmsUniqueContent";
  * CMS 模板頁差異化區塊：為被 Google 標為重複的頁面渲染「該頁獨有」內容。
  * 包含常見問題（＋FAQ JSON-LD）、實際費用案例、申請情境差異三段。
  */
-export default function CMSUniqueSection({ content }: { content: CMSUniqueContent }) {
+export default function CMSUniqueSection({ content, faqSchema = true }: { content: CMSUniqueContent; faqSchema?: boolean }) {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -18,10 +18,12 @@ export default function CMSUniqueSection({ content }: { content: CMSUniqueConten
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* 常見問題 */}
       <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-6">
