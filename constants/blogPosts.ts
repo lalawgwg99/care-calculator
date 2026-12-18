@@ -327,7 +327,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "CMS幾級", "長照評估標準", "居家評估",
     ],
     publishedAt: "2026-03-01",
-    updatedAt: "2026-03-01",
+    updatedAt: "2026-12-18",
     readingMinutes: 7,
     category: "補助制度",
     tags: ["CMS評估", "失能等級", "長照申請"],
@@ -376,7 +376,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { q: "CMS 評估多久有效？", a: "CMS 評估結果通常有效期 1 年。失能狀況改變時（如中風後、手術後），可隨時申請重新評估。等級調升通常可在下個服務月起生效。" },
       { q: "剛出院可以立刻申請 CMS 評估嗎？", a: "可以。剛出院或剛發生重大疾病的長輩，建議盡快申請評估（打 1966）。部分縣市有「出院準備」機制，可由醫院社工協助銜接長照資源。" },
     ],
-    relatedToolHref: "/",
+    relatedToolHref: "/?estimate=1",
     relatedToolLabel: "不知道等級？30 秒自我評估",
   },
   // ─── 7 ────────────────────────────────────────────────────────────────────

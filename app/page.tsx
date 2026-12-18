@@ -88,6 +88,12 @@ export default function Home() {
   useEffect(() => {
     try {
       const params = new URLSearchParams(window.location.search);
+      // 文章頁「不知道等級？自我評估」CTA 帶 ?estimate=1：直接開自我評估，
+      // 不讓訪客在首頁自己找入口；完成後等級自動帶進試算。
+      if (params.get("estimate") === "1") {
+        setEstimatorFromWizard(true);
+        setShowEstimatorModal(true);
+      }
       const cmsParam = Number(params.get("cms"));
       const incomeParam = params.get("income");
       const hasCms = Number.isInteger(cmsParam) && cmsParam >= 1 && cmsParam <= 8;
