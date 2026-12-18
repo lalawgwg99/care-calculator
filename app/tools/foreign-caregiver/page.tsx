@@ -123,6 +123,10 @@ export default function ForeignCaregiverPage() {
       </section>
 
       <section className="mt-8 grid sm:grid-cols-2 gap-3">
+        <Link href="/tools/caregiver-payslip" className="bg-teal-50 rounded-[14px] shadow-apple border border-teal-100 p-4 hover:shadow-apple-hover transition-shadow">
+          <div className="font-semibold text-[14px] text-teal-900">外籍看護薪資單產生器</div>
+          <div className="text-[12px] text-teal-800/70 mt-1">每月發薪填休假未休天數，雙語明細自動算、印出來簽收</div>
+        </Link>
         <Link href="/" className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 p-4 hover:shadow-apple-hover transition-shadow">
           <div className="font-semibold text-[14px] text-apple-gray-900">長照四包錢主試算</div>
           <div className="text-[12px] text-apple-gray-500 mt-1">選「外籍看護」模式，看長照補助還剩多少</div>

@@ -1,0 +1,706 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Icon from "@/components/Icon";
+import {
+  AGENCY_FEE_CAPS,
+  PAYSLIP_LABELS,
+  WORKER_NHI_MONTHLY_COPAY,
+  buildPayslipText,
+  computeEmployerCost,
+  computePayslip,
+  countSundays,
+  formatMonthLabel,
+  type PayslipLanguage,
+} from "@/lib/caregiverPayslip";
+import { FOREIGN_CAREGIVER_2026 } from "@/lib/policyData";
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
+const STORAGE_KEY = "carepilot_payslip_settings";
+
+const LANGUAGES: { value: PayslipLanguage; label: string }[] = [
+  { value: "id", label: "印尼文" },
+  { value: "vi", label: "越南文" },
+  { value: "en", label: "英文" },
+];
+
+function currentMonthValue(): string {
+  const now = new Date();
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+
+function money(n: number): string {
+  return `$${n.toLocaleString()}`;
+}
+
+interface SavedSettings {
+  name?: string;
+  monthlyWage?: number;
+  language?: PayslipLanguage;
+  nhiCopayEnabled?: boolean;
+  agencyFee?: number;
+  bonusLabel?: string;
+  otherDeductionLabel?: string;
+  stabilityFeeExempt?: boolean;
+}
+
+function Stepper({
+  label,
+  hint,
+  value,
+  min,
+  max,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  value: number;
+  min: number;
+  max: number;
+  onChange: (v: number) => void;
+}) {
+  const btn =
+    "w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-md border border-apple-gray-300 text-[20px] font-semibold text-apple-gray-700 bg-white disabled:opacity-30 active:bg-teal-50";
+  return (
+    <div className="flex items-center justify-between gap-3 py-3 border-b border-hairline last:border-b-0">
+      <div className="min-w-0">
+        <div className="text-[15px] font-medium text-apple-gray-900">{label}</div>
+        {hint && <div className="text-[13px] text-apple-gray-500 mt-0.5">{hint}</div>}
+      </div>
+      <div className="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          aria-label={`${label}減少一天`}
+          className={btn}
+          disabled={value <= min}
+          onClick={() => onChange(Math.max(min, value - 1))}
+        >
+          −
+        </button>
+        <span className="w-12 text-center text-[17px] font-bold text-apple-gray-900 tabular-nums">
+          {value} 天
+        </span>
+        <button
+          type="button"
+          aria-label={`${label}增加一天`}
+          className={btn}
+          disabled={value >= max}
+          onClick={() => onChange(Math.min(max, value + 1))}
+        >
+          ＋
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Toggle({
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  label: string;
+  hint?: string;
+  checked: boolean;
+  onChange: (v: boolean) => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      onClick={() => onChange(!checked)}
+      className="w-full flex items-center justify-between gap-3 py-3 border-b border-hairline last:border-b-0 text-left min-h-[44px]"
+    >
+      <span className="min-w-0">
+        <span className="block text-[15px] font-medium text-apple-gray-900">{label}</span>
+        {hint && <span className="block text-[13px] text-apple-gray-500 mt-0.5">{hint}</span>}
+      </span>
+      <span
+        aria-hidden="true"
+        className={`relative w-12 h-7 shrink-0 rounded-full transition-colors ${checked ? "bg-teal-600" : "bg-apple-gray-300"}`}
+      >
+        <span
+          className={`absolute top-0.5 w-6 h-6 rounded-full bg-white shadow transition-all ${checked ? "left-[22px]" : "left-0.5"}`}
+        />
+      </span>
+    </button>
+  );
+}
+
+const inputClass =
+  "w-full min-h-[48px] rounded-md border border-apple-gray-300 bg-white px-3 text-[16px] text-apple-gray-900 outline-none focus:border-teal-600";
+const labelClass = "block text-[14px] font-medium text-apple-gray-700 mb-1.5";
+
+export default function CaregiverPayslip() {
+  const [month, setMonth] = useState(currentMonthValue);
+  const [name, setName] = useState("");
+  const [monthlyWage, setMonthlyWage] = useState<number>(
+    FOREIGN_CAREGIVER_2026.contractMonthlyWage,
+  );
+  const [language, setLanguage] = useState<PayslipLanguage>("id");
+  const [restDaysWorked, setRestDaysWorked] = useState(0);
+  const [annualLeaveCashDays, setAnnualLeaveCashDays] = useState(0);
+  const [bonusAmount, setBonusAmount] = useState(0);
+  const [bonusLabel, setBonusLabel] = useState("");
+  const [nhiCopayEnabled, setNhiCopayEnabled] = useState(true);
+  const [agencyFee, setAgencyFee] = useState(0);
+  const [otherDeductionAmount, setOtherDeductionAmount] = useState(0);
+  const [otherDeductionLabel, setOtherDeductionLabel] = useState("");
+  const [stabilityFeeExempt, setStabilityFeeExempt] = useState(false);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const hydrated = useRef(false);
+
+  // 帶入上次設定（月薪、姓名、語言、扣款習慣）；月份永遠預設當月
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const saved = JSON.parse(raw) as SavedSettings;
+        if (typeof saved.name === "string") setName(saved.name);
+        if (typeof saved.monthlyWage === "number" && saved.monthlyWage > 0)
+          setMonthlyWage(saved.monthlyWage);
+        if (saved.language === "id" || saved.language === "vi" || saved.language === "en")
+          setLanguage(saved.language);
+        if (typeof saved.nhiCopayEnabled === "boolean")
+          setNhiCopayEnabled(saved.nhiCopayEnabled);
+        if (typeof saved.agencyFee === "number" && saved.agencyFee >= 0)
+          setAgencyFee(saved.agencyFee);
+        if (typeof saved.bonusLabel === "string") setBonusLabel(saved.bonusLabel);
+        if (typeof saved.otherDeductionLabel === "string")
+          setOtherDeductionLabel(saved.otherDeductionLabel);
+        if (typeof saved.stabilityFeeExempt === "boolean")
+          setStabilityFeeExempt(saved.stabilityFeeExempt);
+      }
+    } catch {
+      // localStorage 不可用就用預設值
+    }
+    hydrated.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated.current) return;
+    try {
+      const settings: SavedSettings = {
+        name,
+        monthlyWage,
+        language,
+        nhiCopayEnabled,
+        agencyFee,
+        bonusLabel,
+        otherDeductionLabel,
+        stabilityFeeExempt,
+      };
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      // 存不進去不影響使用
+    }
+  }, [
+    name,
+    monthlyWage,
+    language,
+    nhiCopayEnabled,
+    agencyFee,
+    bonusLabel,
+    otherDeductionLabel,
+    stabilityFeeExempt,
+  ]);
+
+  const result = useMemo(
+    () =>
+      computePayslip(
+        {
+          monthlyWage,
+          restDaysWorked,
+          annualLeaveCashDays,
+          bonusAmount,
+          bonusLabel,
+          nhiCopayEnabled,
+          agencyFee,
+          otherDeductionAmount,
+          otherDeductionLabel,
+        },
+        language,
+      ),
+    [
+      monthlyWage,
+      restDaysWorked,
+      annualLeaveCashDays,
+      bonusAmount,
+      bonusLabel,
+      nhiCopayEnabled,
+      agencyFee,
+      otherDeductionAmount,
+      otherDeductionLabel,
+      language,
+    ],
+  );
+
+  const employerCost = useMemo(
+    () => computeEmployerCost(result.netPay, { stabilityFeeExempt }),
+    [result.netPay, stabilityFeeExempt],
+  );
+
+  const sundays = useMemo(() => {
+    const match = /^(\d{4})-(\d{2})$/.exec(month);
+    if (!match) return null;
+    return countSundays(Number(match[1]), Number(match[2]));
+  }, [month]);
+
+  const payslipText = buildPayslipText({ monthValue: month, name, language, result });
+  const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(payslipText)}`;
+
+  const trackGenerate = (action: "print" | "copy" | "line") => {
+    window.gtag?.("event", "payslip_generate", { action });
+  };
+
+  const handlePrint = () => {
+    trackGenerate("print");
+    window.print();
+  };
+
+  const handleCopy = async () => {
+    trackGenerate("copy");
+    try {
+      await navigator.clipboard.writeText(payslipText);
+      setCopyState("copied");
+    } catch {
+      // iPhone Safari 等環境 clipboard 可能被擋，退回舊式複製
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = payslipText;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        setCopyState(ok ? "copied" : "failed");
+      } catch {
+        setCopyState("failed");
+      }
+    }
+    setTimeout(() => setCopyState("idle"), 3000);
+  };
+
+  const parseMoney = (raw: string): number => {
+    const n = Number(raw.replace(/[^\d]/g, ""));
+    return Number.isFinite(n) ? n : 0;
+  };
+
+  const labels = PAYSLIP_LABELS;
+
+  return (
+    <div>
+      <div className="grid lg:grid-cols-2 gap-10 items-start">
+        {/* ===== 輸入區（不列印） ===== */}
+        <div className="print:hidden">
+          <section aria-label="基本資料">
+            <h2 className="text-[18px] font-bold text-apple-gray-900 mb-4">1. 基本資料</h2>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label htmlFor="payslip-month" className={labelClass}>
+                  薪資月份
+                </label>
+                <input
+                  id="payslip-month"
+                  type="month"
+                  className={inputClass}
+                  value={month}
+                  suppressHydrationWarning
+                  onChange={(e) => setMonth(e.target.value)}
+                />
+              </div>
+              <div>
+                <label htmlFor="payslip-wage" className={labelClass}>
+                  約定月薪（元）
+                </label>
+                <input
+                  id="payslip-wage"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  className={inputClass}
+                  value={monthlyWage || ""}
+                  placeholder="20000"
+                  onChange={(e) => setMonthlyWage(parseMoney(e.target.value))}
+                />
+              </div>
+            </div>
+            <p className="text-[13px] text-apple-gray-500 mt-2">
+              家事移工月薪下限 $20,000（勞動力發展署）。契約約定更高就填契約金額。
+            </p>
+            <div className="mt-4">
+              <label htmlFor="payslip-name" className={labelClass}>
+                看護姓名（選填）
+              </label>
+              <input
+                id="payslip-name"
+                type="text"
+                className={inputClass}
+                value={name}
+                placeholder="例：Sari"
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
+            <div className="mt-4">
+              <span className={labelClass}>薪資單語言（中文＋一種外文）</span>
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label="薪資單語言">
+                {LANGUAGES.map((l) => (
+                  <button
+                    key={l.value}
+                    type="button"
+                    aria-pressed={language === l.value}
+                    onClick={() => setLanguage(l.value)}
+                    className={`min-h-[48px] rounded-md border text-[15px] font-semibold transition-colors ${
+                      language === l.value
+                        ? "bg-teal-700 border-teal-700 text-white"
+                        : "bg-white border-apple-gray-300 text-apple-gray-700 active:bg-teal-50"
+                    }`}
+                  >
+                    {l.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="加項" className="mt-10">
+            <h2 className="text-[18px] font-bold text-apple-gray-900 mb-1">2. 這個月多給的</h2>
+            <p className="text-[14px] text-apple-gray-500 mb-2">
+              休假沒休、出來工作，要給加班費：月薪 ÷ 30 = 每天 {money(result.overtimeDaily)}。
+            </p>
+            <Stepper
+              label="休假未休天數"
+              hint={
+                sundays !== null
+                  ? `本月有 ${sundays} 個星期日。整月沒休就填 ${sundays} 天。`
+                  : undefined
+              }
+              value={restDaysWorked}
+              min={0}
+              max={6}
+              onChange={setRestDaysWorked}
+            />
+            <Stepper
+              label="特休未休折現天數"
+              hint="特休沒休完、換成錢給他時填，沒有就 0。"
+              value={annualLeaveCashDays}
+              min={0}
+              max={14}
+              onChange={setAnnualLeaveCashDays}
+            />
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <div>
+                <label htmlFor="payslip-bonus-label" className={labelClass}>
+                  獎金/其他加項名稱
+                </label>
+                <input
+                  id="payslip-bonus-label"
+                  type="text"
+                  className={inputClass}
+                  value={bonusLabel}
+                  placeholder="例：年終獎金"
+                  onChange={(e) => setBonusLabel(e.target.value)}
+                />
+              </div>
+              <div>
+                <label htmlFor="payslip-bonus-amount" className={labelClass}>
+                  金額（元）
+                </label>
+                <input
+                  id="payslip-bonus-amount"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  className={inputClass}
+                  value={bonusAmount || ""}
+                  placeholder="0"
+                  onChange={(e) => setBonusAmount(parseMoney(e.target.value))}
+                />
+              </div>
+            </div>
+          </section>
+
+          <section aria-label="扣款" className="mt-10">
+            <h2 className="text-[18px] font-bold text-apple-gray-900 mb-1">3. 從薪資扣的</h2>
+            <p className="text-[14px] text-apple-gray-500 mb-2">
+              只能扣依法該扣的，不能無故扣減薪資。
+            </p>
+            <Toggle
+              label={`健保自付 ${money(WORKER_NHI_MONTHLY_COPAY)}`}
+              hint="移工自己負擔的那份健保費，每月固定從薪資扣。"
+              checked={nhiCopayEnabled}
+              onChange={setNhiCopayEnabled}
+            />
+            <div className="mt-4">
+              <label htmlFor="payslip-agency-fee" className={labelClass}>
+                仲介服務費（元，預設不扣）
+              </label>
+              <input
+                id="payslip-agency-fee"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                className={inputClass}
+                value={agencyFee || ""}
+                placeholder="0"
+                onChange={(e) => setAgencyFee(parseMoney(e.target.value))}
+              />
+              <p className="text-[13px] text-apple-gray-500 mt-2 leading-relaxed">
+                移工付給仲介的服務費有法定上限：第 1 年每月 {money(AGENCY_FEE_CAPS.firstYear)}、
+                第 2 年 {money(AGENCY_FEE_CAPS.secondYear)}、第 3 年起{" "}
+                {money(AGENCY_FEE_CAPS.thirdYearOnward)}。超過上限就是超收，不要幫仲介扣。
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <div>
+                <label htmlFor="payslip-deduction-label" className={labelClass}>
+                  其他扣款名稱
+                </label>
+                <input
+                  id="payslip-deduction-label"
+                  type="text"
+                  className={inputClass}
+                  value={otherDeductionLabel}
+                  placeholder="例：預支"
+                  onChange={(e) => setOtherDeductionLabel(e.target.value)}
+                />
+              </div>
+              <div>
+                <label htmlFor="payslip-deduction-amount" className={labelClass}>
+                  金額（元）
+                </label>
+                <input
+                  id="payslip-deduction-amount"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  className={inputClass}
+                  value={otherDeductionAmount || ""}
+                  placeholder="0"
+                  onChange={(e) => setOtherDeductionAmount(parseMoney(e.target.value))}
+                />
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* ===== 薪資單預覽＋動作 ===== */}
+        <div className="lg:sticky lg:top-24">
+          <div
+            id="payslip-doc"
+            className="bg-white text-black border border-apple-gray-300 rounded-md p-5 sm:p-7 print:border-black print:rounded-none"
+          >
+            <div className="text-center pb-4 border-b-2 border-black">
+              <div className="text-[22px] font-bold tracking-wide">
+                {labels.title.zh}
+                <span className="ml-2 text-[16px] font-semibold text-apple-gray-600 print:text-black">
+                  {labels.title[language]}
+                </span>
+              </div>
+              <div className="text-[14px] mt-1.5" suppressHydrationWarning>
+                {labels.month.zh} {labels.month[language]}：{formatMonthLabel(month)}
+                {name.trim() && (
+                  <>
+                    <span className="mx-2 text-apple-gray-400">|</span>
+                    {labels.name.zh} {labels.name[language]}：{name.trim()}
+                  </>
+                )}
+              </div>
+            </div>
+
+            <table className="w-full text-[15px] mt-2">
+              <tbody>
+                {result.earnings.map((l) => (
+                  <tr key={l.key} className="border-b border-apple-gray-200 print:border-gray-300">
+                    <td className="py-2.5 pr-2">
+                      {l.labelZh}
+                      <span className="block text-[13px] text-apple-gray-500 print:text-black">
+                        {l.labelForeign}
+                        {l.detail && <span className="ml-1.5">（{l.detail}）</span>}
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-right font-semibold tabular-nums whitespace-nowrap">
+                      {money(l.amount)}
+                    </td>
+                  </tr>
+                ))}
+                <tr className="border-b border-apple-gray-200 print:border-gray-300">
+                  <td className="py-2.5 pr-2 font-semibold">
+                    {labels.grossPay.zh}
+                    <span className="block text-[13px] font-normal text-apple-gray-500 print:text-black">
+                      {labels.grossPay[language]}
+                    </span>
+                  </td>
+                  <td className="py-2.5 text-right font-bold tabular-nums whitespace-nowrap">
+                    {money(result.grossPay)}
+                  </td>
+                </tr>
+                {result.deductions.map((l) => (
+                  <tr key={l.key} className="border-b border-apple-gray-200 print:border-gray-300">
+                    <td className="py-2.5 pr-2">
+                      {l.labelZh}
+                      <span className="block text-[13px] text-apple-gray-500 print:text-black">
+                        {l.labelForeign}
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-right font-semibold tabular-nums whitespace-nowrap">
+                      −{money(l.amount)}
+                    </td>
+                  </tr>
+                ))}
+                {result.deductions.length > 0 && (
+                  <tr className="border-b border-apple-gray-200 print:border-gray-300">
+                    <td className="py-2.5 pr-2 font-semibold">
+                      {labels.totalDeductions.zh}
+                      <span className="block text-[13px] font-normal text-apple-gray-500 print:text-black">
+                        {labels.totalDeductions[language]}
+                      </span>
+                    </td>
+                    <td className="py-2.5 text-right font-bold tabular-nums whitespace-nowrap">
+                      −{money(result.totalDeductions)}
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+
+            <div className="flex items-end justify-between gap-3 pt-4">
+              <div>
+                <div className="text-[16px] font-bold">
+                  {labels.netPay.zh}
+                  <span className="block text-[13px] font-normal text-apple-gray-500 print:text-black">
+                    {labels.netPay[language]}
+                  </span>
+              </div>
+              </div>
+              <div className="text-[44px] leading-none font-bold text-teal-700 print:text-black tabular-nums">
+                {money(result.netPay)}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 mt-10 text-[14px]">
+              <div>
+                {labels.signature.zh} {labels.signature[language]}：
+                <div className="border-b border-black h-10" />
+              </div>
+              <div>
+                {labels.date.zh} {labels.date[language]}：
+                <div className="border-b border-black h-10" />
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2 mt-4 print:hidden">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="min-h-[52px] rounded-md bg-teal-700 hover:bg-teal-800 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2"
+            >
+              <Icon name="printer" size={18} />
+              列印簽收
+            </button>
+            <button
+              type="button"
+              onClick={handleCopy}
+              className="min-h-[52px] rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2 active:bg-teal-50"
+            >
+              <Icon name="clipboard" size={18} />
+              {copyState === "copied" ? "已複製" : "複製文字"}
+            </button>
+            <a
+              href={lineShareUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackGenerate("line")}
+              className="min-h-[52px] rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2 active:bg-teal-50"
+            >
+              <Icon name="chat" size={18} />
+              傳到 LINE
+            </a>
+          </div>
+          {copyState === "failed" && (
+            <p className="text-[14px] text-red-700 mt-2 print:hidden">
+              複製被瀏覽器擋下了，改用「列印簽收」存成 PDF，或截圖傳給家人。
+            </p>
+          )}
+          <p className="text-[13px] text-apple-gray-500 mt-3 leading-relaxed print:hidden">
+            設定會記在這台裝置，下個月打開自動帶入月薪、姓名和扣款習慣，改天數就能印。
+          </p>
+        </div>
+      </div>
+
+      {/* ===== 雇主本月總支出（不印在薪資單上） ===== */}
+      <section aria-label="雇主本月總支出" className="mt-12 print:hidden">
+        <h2 className="text-[18px] font-bold text-apple-gray-900 mb-1">
+          你這個月總共要出多少
+        </h2>
+        <p className="text-[14px] text-apple-gray-500 mb-3">
+          下面這幾筆是雇主另外繳給政府的，不從看護薪資扣，也不會印在上面的薪資單。
+        </p>
+        <div className="max-w-xl">
+          <dl className="text-[15px]">
+            <div className="flex justify-between py-2.5 border-b border-hairline">
+              <dt className="text-apple-gray-700">付給看護（實領金額）</dt>
+              <dd className="font-semibold tabular-nums">{money(employerCost.netPay)}</dd>
+            </div>
+            <div className="flex justify-between py-2.5 border-b border-hairline">
+              <dt className="text-apple-gray-700">
+                就業安定費
+                <span className="block text-[13px] text-apple-gray-500">
+                  每 3 個月寄一次繳費單
+                </span>
+              </dt>
+              <dd className="font-semibold tabular-nums">
+                {employerCost.employmentStabilityFee > 0
+                  ? money(employerCost.employmentStabilityFee)
+                  : "免繳"}
+              </dd>
+            </div>
+            <div className="flex justify-between py-2.5 border-b border-hairline">
+              <dt className="text-apple-gray-700">
+                雇主健保費
+                <span className="block text-[13px] text-apple-gray-500">
+                  每 2 個月寄一次繳費單
+                </span>
+              </dt>
+              <dd className="font-semibold tabular-nums">{money(employerCost.employerNhi)}</dd>
+            </div>
+            <div className="flex justify-between py-2.5 border-b border-hairline">
+              <dt className="text-apple-gray-700">
+                職災保險費（估算）
+                <span className="block text-[13px] text-apple-gray-500">
+                  勞保局每 3 個月寄一次繳費單
+                </span>
+              </dt>
+              <dd className="font-semibold tabular-nums">
+                約 {money(employerCost.occupationalInsurance)}
+              </dd>
+            </div>
+            <div className="flex justify-between items-baseline py-3">
+              <dt className="font-bold text-apple-gray-900">本月總支出</dt>
+              <dd className="text-[24px] font-bold text-teal-700 tabular-nums">
+                {money(employerCost.total)}
+              </dd>
+            </div>
+          </dl>
+          <Toggle
+            label="低收入戶／中低收入戶，免繳就業安定費"
+            checked={stabilityFeeExempt}
+            onChange={setStabilityFeeExempt}
+          />
+          <p className="text-[13px] text-apple-gray-500 mt-2 leading-relaxed">
+            健保與職災是估算金額，實際以繳費單為準。繳費單沒收到或金額對不上，打 1955 問。
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

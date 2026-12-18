@@ -47,6 +47,12 @@ const TOOL_GROUPS = [
         title: "住宿式機構補助試算器",
         desc: "選資格、月費和月數，算每年補助與每月實付",
       },
+      {
+        href: "/tools/caregiver-payslip",
+        icon: "receipt" as IconName,
+        title: "外籍看護薪資單產生器",
+        desc: "每月發薪填天數，雙語明細自動算、印出來簽收",
+      },
     ],
   },
   {
