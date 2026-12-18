@@ -137,6 +137,14 @@ function renderBlock(block: ContentBlock, i: number) {
           </p>
         </div>
       );
+    case "link":
+      return (
+        <p key={i} className="mb-4">
+          <Link href={block.href} className="text-[15px] sm:text-[16px] font-semibold text-teal-700 underline underline-offset-4 leading-[1.8]">
+            {block.text} →
+          </Link>
+        </p>
+      );
   }
 }
 
@@ -238,12 +246,15 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         {/* 首段前試算入口：熱門文章多數人看不到文末，入口先給 */}
         {(post.relatedToolHref === "/" ||
           post.relatedToolHref.startsWith("/?") ||
+          post.relatedToolHref.startsWith("/tools/") ||
           post.relatedToolHref.startsWith("https://taicalc.com/care/")) && (
           <BlogCalculatorCta
             slug={post.slug}
             href={post.relatedToolHref}
             label={post.relatedToolLabel}
             position="top"
+            heading={post.ctaHeading}
+            body={post.ctaBody}
           />
         )}
 
@@ -288,6 +299,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           href={post.relatedToolHref}
           label={post.relatedToolLabel}
           position="bottom"
+          heading={post.ctaHeading}
+          body={post.ctaBody}
         />
 
         {/* Related articles */}
