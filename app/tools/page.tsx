@@ -53,6 +53,12 @@ const TOOL_GROUPS = [
         title: "外籍看護薪資單產生器",
         desc: "每月發薪填天數，雙語明細自動算、印出來簽收",
       },
+      {
+        href: "/tools/family-split",
+        icon: "users" as IconName,
+        title: "照顧費家人分攤",
+        desc: "兄弟姊妹先講好比例，結算表傳家族 LINE 群組",
+      },
     ],
   },
   {

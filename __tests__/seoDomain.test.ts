@@ -12,13 +12,13 @@ describe("SEO 正式網域", () => {
     });
   });
 
-  test("sitemap 的 46 個網址全部使用正式網域且不重複", () => {
+  test("sitemap 的 47 個網址全部使用正式網域且不重複", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
     // 計數組成（2026-12-14 核心搬 TaiCalc 後）：6 主頁＋2 工具子頁
     // （照顧報告書＋外籍看護薪資單）＋1 日記＋8 CMS 等級頁＋22 縣市頁＋7 篇 blog
-    expect(urls).toHaveLength(46);
+    expect(urls).toHaveLength(47);
     expect(new Set(urls).size).toBe(urls.length);
     urls.forEach((url) => {
       expect(url === SITE_URL || url.startsWith(`${SITE_URL}/`)).toBe(true);

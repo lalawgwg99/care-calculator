@@ -1,4 +1,5 @@
 import Icon from "@/components/Icon";
+import Link from "next/link";
 import CaregiverPayslip from "@/components/CaregiverPayslip";
 import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
@@ -149,6 +150,17 @@ export default function CaregiverPayslipPage() {
           <li>職災保險費為估算值（約 $56/月），實際以勞保局繳費單為準。</li>
         </ul>
       </section>
+
+      <p className="mt-12 print:hidden text-[15px] text-apple-gray-600">
+        薪資誰出？兄弟姊妹分攤算這裡：
+        <Link
+          href="/tools/family-split"
+          className="text-teal-700 font-semibold underline underline-offset-4 mx-1"
+        >
+          照顧費家人分攤
+        </Link>
+        ，先講好比例、結算表傳家族群組。
+      </p>
     </main>
   );
 }

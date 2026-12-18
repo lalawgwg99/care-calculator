@@ -1,0 +1,137 @@
+import Icon from "@/components/Icon";
+import FamilySplit from "@/components/FamilySplit";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { absoluteUrl, pageAlternates } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "照顧費家人分攤｜兄弟姊妹分攤長輩照顧費，結算表傳 LINE",
+  description:
+    "外籍看護薪資、機構月費、輔具醫療，兄弟姊妹怎麼分？填家人和比例、記下誰先付，自動算每人應出多少、誰轉給誰，結算表一鍵傳到家族 LINE 群組。免費，不用註冊。",
+  alternates: pageAlternates("/tools/family-split"),
+  openGraph: {
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "CarePilot 長照領航員" }],
+    title: "照顧費家人分攤 | CarePilot 長照領航員",
+    description: "先講好比例、記下誰先付，結算表傳到家族群組，錢的事寫下來才不吵架。",
+    type: "website",
+    url: absoluteUrl("/tools/family-split"),
+  },
+};
+
+const FAQS = [
+  {
+    q: "比例一定要平均嗎？有人顧比較多天怎麼辦？",
+    a: "不用平均，比例你們自己講好就好。常見分法有三種：平均分、依收入分（賺多的多出一點）、出力多的少出錢（住家裡照顧的人少分一點）。照顧天數可以填在名字旁邊給大家看，但工具不會把天數折算成錢——出力是心意，先講好比例、寫下來，比事後秤斤論兩好。",
+  },
+  {
+    q: "家人打開連結，看到的跟我一樣嗎？他改了怎麼辦？",
+    a: "一樣。連結裡帶著完整明細，不用註冊、不用登入，家人打開就是同一份。他如果改了數字（例如補上一筆他先付的醫療費），請他按「複製連結」把新連結傳回群組，大家以最新連結為準。舊連結不會自己更新，所以群組裡留最新那條就好。",
+  },
+  {
+    q: "資料會不會被別人看到？",
+    a: "明細只存在連結本身和你這台裝置裡，沒有上傳到任何伺服器。換句話說，拿到連結的人就看得到內容，所以只傳給家人、不要公開貼。金額和姓名也不會送進統計工具。",
+  },
+];
+
+export default function FamilySplitPage() {
+  return (
+    <main className="max-w-4xl lg:max-w-6xl mx-auto px-4 py-10">
+      <div className="mb-8">
+        <div className="inline-flex items-center gap-2 bg-teal-100 rounded-full px-4 py-2 mb-4">
+          <Icon name="users" size={18} />
+          <span className="text-[13px] font-semibold text-teal-800">家人一起算</span>
+        </div>
+        <h1 className="text-[30px] font-bold text-apple-gray-900 mb-3">
+          照顧費家人分攤
+        </h1>
+        <p className="text-[15px] text-apple-gray-500 max-w-2xl leading-relaxed">
+          照顧長輩的錢，兄弟姊妹最容易因為「誰出得多」吵架。
+          先講好比例、記下誰先付了什麼，這裡自動算每人應出多少、誰轉給誰，
+          結算表傳到家族 LINE 群組，全家看同一份。免費、不用註冊。
+        </p>
+      </div>
+
+      <FamilySplit />
+
+      {/* 白話說明 */}
+      <section className="mt-14">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-4">
+          分錢不吵架，先講好三件事
+        </h2>
+        <div className="grid md:grid-cols-2 gap-x-10 gap-y-6 max-w-4xl">
+          <div>
+            <h3 className="font-bold text-[16px] text-apple-gray-900 mb-1.5">
+              比例先講，再花錢
+            </h3>
+            <p className="text-[14px] text-apple-gray-600 leading-relaxed">
+              最常見的吵架不是錢多錢少，是「當初沒講好」。
+              開始照顧前先把比例定下來：平均、依收入、還是出力多的少出錢，
+              講好寫進這張表，之後每月照表結算，不用每筆重新談。
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-[16px] text-apple-gray-900 mb-1.5">
+              誰先付，就記誰
+            </h3>
+            <p className="text-[14px] text-apple-gray-600 leading-relaxed">
+              住得近的人常常先墊錢：看護薪資、醫療、輔具，
+              墊久了沒人記得，委屈就累積。每筆記下誰先付，
+              月底結算自動算誰該補給誰，墊錢的人不用開口討。
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-[16px] text-apple-gray-900 mb-1.5">
+              出力寫出來，不折錢
+            </h3>
+            <p className="text-[14px] text-apple-gray-600 leading-relaxed">
+              陪診、顧夜、跑醫院，這些沒辦法用錢算，
+              但可以寫在結算表上讓大家看見。出力的人被看見、
+              出錢的人出得明白，兩邊都不委屈。
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold text-[16px] text-apple-gray-900 mb-1.5">
+              每月固定一天結算
+            </h3>
+            <p className="text-[14px] text-apple-gray-600 leading-relaxed">
+              例如每月 5 號把結算表傳到家族群組，大家照表轉帳。
+              固定節奏比「想到再算」好——拖越久，帳越亂、話越難開口。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="mt-12">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-4">常見問題</h2>
+        <div className="space-y-3 max-w-4xl">
+          {FAQS.map((f) => (
+            <details
+              key={f.q}
+              className="bg-white rounded-[14px] shadow-apple border border-apple-gray-200/60 px-5 py-4 group"
+            >
+              <summary className="font-semibold text-[15px] text-apple-gray-900 cursor-pointer list-none flex items-center justify-between gap-3 min-h-[44px]">
+                {f.q}
+                <span className="text-teal-600 transition-transform group-open:rotate-45 text-lg leading-none">
+                  ＋
+                </span>
+              </summary>
+              <p className="mt-3 text-[14px] text-apple-gray-600 leading-relaxed">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <p className="mt-12 text-[15px] text-apple-gray-600">
+        請外籍看護的家庭，發薪明細用
+        <Link
+          href="/tools/caregiver-payslip"
+          className="text-teal-700 font-semibold underline underline-offset-4 mx-1"
+        >
+          外籍看護薪資單產生器
+        </Link>
+        ，薪資總額再拿回來這裡分。
+      </p>
+    </main>
+  );
+}
