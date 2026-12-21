@@ -21,13 +21,10 @@ const BASE: PayslipInput = {
   bonusAmount: 0,
   bonusLabel: "",
   nhiCopayEnabled: true,
-  agencyFee: 0,
-  otherDeductionAmount: 0,
-  otherDeductionLabel: "",
 };
 
 describe("computePayslip", () => {
-  test("範例驗算：月薪 20000、未休 4 天、健保開、仲介 0 → 實領 22210", () => {
+  test("範例驗算：月薪 20000、未休 4 天、健保開 → 實領 22210", () => {
     const r = computePayslip({ ...BASE, restDaysWorked: 4 });
     expect(r.overtimeDaily).toBe(667);
     expect(r.overtimePay).toBe(2668);
@@ -55,20 +52,18 @@ describe("computePayslip", () => {
     expect(r.netPay).toBe(20000 + 4669 - 458);
   });
 
-  test("獎金與其他扣款自訂名稱，金額進合計", () => {
+  test("獎金自訂名稱進合計；扣款只有健保自付（仲介費不可代扣）", () => {
     const r = computePayslip({
       ...BASE,
       bonusAmount: 1000,
       bonusLabel: "年終獎金",
-      agencyFee: 1800,
-      otherDeductionAmount: 300,
-      otherDeductionLabel: "預支",
     });
     expect(r.grossPay).toBe(21000);
-    expect(r.totalDeductions).toBe(458 + 1800 + 300);
-    expect(r.netPay).toBe(21000 - 2558);
+    expect(r.totalDeductions).toBe(458);
+    expect(r.netPay).toBe(21000 - 458);
     expect(r.earnings.some((l) => l.labelZh === "年終獎金")).toBe(true);
-    expect(r.deductions.some((l) => l.labelZh === "預支")).toBe(true);
+    expect(r.deductions).toHaveLength(1);
+    expect(r.deductions[0].labelZh).toBe("健保自付");
   });
 
   test("月薪高於下限：加班費跟著月薪走", () => {
@@ -83,7 +78,6 @@ describe("computePayslip", () => {
       monthlyWage: -5000,
       restDaysWorked: Number.NaN,
       bonusAmount: -100,
-      agencyFee: -1800,
     });
     expect(r.grossPay).toBe(0);
     expect(r.netPay).toBe(-458);
@@ -95,11 +89,9 @@ describe("computePayslip", () => {
     expect(id.earnings[1].labelForeign).toBe("Uang lembur");
     expect(id.deductions[0].labelForeign).toBe("Iuran asuransi kesehatan");
 
-    const vi = computePayslip({ ...BASE, agencyFee: 1500 }, "vi");
+    const vi = computePayslip(BASE, "vi");
     expect(vi.earnings[0].labelForeign).toBe("Lương cơ bản");
-    expect(
-      vi.deductions.some((l) => l.labelForeign === "Phí dịch vụ môi giới"),
-    ).toBe(true);
+    expect(vi.deductions[0].labelForeign).toBe("Phí bảo hiểm y tế");
 
     const en = computePayslip(BASE, "en");
     expect(en.earnings[0].labelForeign).toBe("Basic salary");
@@ -108,18 +100,22 @@ describe("computePayslip", () => {
 });
 
 describe("computeEmployerCost", () => {
-  test("一般雇主：實領＋就安費 2000＋健保 1428＋職災 56", () => {
+  test("一般雇主：實領＋代扣健保 458＋就安費 2000＋雇主健保 1428＋職災 56＝26152", () => {
     const c = computeEmployerCost(22210, { stabilityFeeExempt: false });
+    expect(c.workerNhiCopay).toBe(458);
     expect(c.employmentStabilityFee).toBe(2000);
     expect(c.employerNhi).toBe(1428);
     expect(c.occupationalInsurance).toBe(56);
-    expect(c.total).toBe(22210 + 2000 + 1428 + 56);
+    expect(c.total).toBe(22210 + 458 + 2000 + 1428 + 56);
+    expect(c.total).toBe(26152);
+    // 加意外險月攤 33＋雇主仲介月攤 167＝站上 26,352 情境口徑
+    expect(c.total + 33 + 167).toBe(26352);
   });
 
   test("低收/中低收免就安費", () => {
     const c = computeEmployerCost(22210, { stabilityFeeExempt: true });
     expect(c.employmentStabilityFee).toBe(0);
-    expect(c.total).toBe(22210 + 1428 + 56);
+    expect(c.total).toBe(22210 + 458 + 1428 + 56);
   });
 });
 

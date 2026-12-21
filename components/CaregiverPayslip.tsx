@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "@/components/Icon";
 import {
-  AGENCY_FEE_CAPS,
   PAYSLIP_LABELS,
   WORKER_NHI_MONTHLY_COPAY,
   buildPayslipText,
@@ -43,9 +42,7 @@ interface SavedSettings {
   monthlyWage?: number;
   language?: PayslipLanguage;
   nhiCopayEnabled?: boolean;
-  agencyFee?: number;
   bonusLabel?: string;
-  otherDeductionLabel?: string;
   stabilityFeeExempt?: boolean;
 }
 
@@ -150,9 +147,6 @@ export default function CaregiverPayslip() {
   const [bonusAmount, setBonusAmount] = useState(0);
   const [bonusLabel, setBonusLabel] = useState("");
   const [nhiCopayEnabled, setNhiCopayEnabled] = useState(true);
-  const [agencyFee, setAgencyFee] = useState(0);
-  const [otherDeductionAmount, setOtherDeductionAmount] = useState(0);
-  const [otherDeductionLabel, setOtherDeductionLabel] = useState("");
   const [stabilityFeeExempt, setStabilityFeeExempt] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const hydrated = useRef(false);
@@ -170,11 +164,7 @@ export default function CaregiverPayslip() {
           setLanguage(saved.language);
         if (typeof saved.nhiCopayEnabled === "boolean")
           setNhiCopayEnabled(saved.nhiCopayEnabled);
-        if (typeof saved.agencyFee === "number" && saved.agencyFee >= 0)
-          setAgencyFee(saved.agencyFee);
         if (typeof saved.bonusLabel === "string") setBonusLabel(saved.bonusLabel);
-        if (typeof saved.otherDeductionLabel === "string")
-          setOtherDeductionLabel(saved.otherDeductionLabel);
         if (typeof saved.stabilityFeeExempt === "boolean")
           setStabilityFeeExempt(saved.stabilityFeeExempt);
       }
@@ -192,9 +182,7 @@ export default function CaregiverPayslip() {
         monthlyWage,
         language,
         nhiCopayEnabled,
-        agencyFee,
         bonusLabel,
-        otherDeductionLabel,
         stabilityFeeExempt,
       };
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
@@ -206,9 +194,7 @@ export default function CaregiverPayslip() {
     monthlyWage,
     language,
     nhiCopayEnabled,
-    agencyFee,
     bonusLabel,
-    otherDeductionLabel,
     stabilityFeeExempt,
   ]);
 
@@ -222,9 +208,6 @@ export default function CaregiverPayslip() {
           bonusAmount,
           bonusLabel,
           nhiCopayEnabled,
-          agencyFee,
-          otherDeductionAmount,
-          otherDeductionLabel,
         },
         language,
       ),
@@ -235,16 +218,17 @@ export default function CaregiverPayslip() {
       bonusAmount,
       bonusLabel,
       nhiCopayEnabled,
-      agencyFee,
-      otherDeductionAmount,
-      otherDeductionLabel,
       language,
     ],
   );
 
   const employerCost = useMemo(
-    () => computeEmployerCost(result.netPay, { stabilityFeeExempt }),
-    [result.netPay, stabilityFeeExempt],
+    () =>
+      computeEmployerCost(result.netPay, {
+        stabilityFeeExempt,
+        workerNhiCopay: nhiCopayEnabled ? WORKER_NHI_MONTHLY_COPAY : 0,
+      }),
+    [result.netPay, stabilityFeeExempt, nhiCopayEnabled],
   );
 
   const sundays = useMemo(() => {
@@ -439,56 +423,12 @@ export default function CaregiverPayslip() {
               checked={nhiCopayEnabled}
               onChange={setNhiCopayEnabled}
             />
-            <div className="mt-4">
-              <label htmlFor="payslip-agency-fee" className={labelClass}>
-                仲介服務費（元，預設不扣）
-              </label>
-              <input
-                id="payslip-agency-fee"
-                type="number"
-                inputMode="numeric"
-                min={0}
-                className={inputClass}
-                value={agencyFee || ""}
-                placeholder="0"
-                onChange={(e) => setAgencyFee(parseMoney(e.target.value))}
-              />
-              <p className="text-[13px] text-apple-gray-500 mt-2 leading-relaxed">
-                移工付給仲介的服務費有法定上限：第 1 年每月 {money(AGENCY_FEE_CAPS.firstYear)}、
-                第 2 年 {money(AGENCY_FEE_CAPS.secondYear)}、第 3 年起{" "}
-                {money(AGENCY_FEE_CAPS.thirdYearOnward)}。超過上限就是超收，不要幫仲介扣。
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3 mt-4">
-              <div>
-                <label htmlFor="payslip-deduction-label" className={labelClass}>
-                  其他扣款名稱
-                </label>
-                <input
-                  id="payslip-deduction-label"
-                  type="text"
-                  className={inputClass}
-                  value={otherDeductionLabel}
-                  placeholder="例：預支"
-                  onChange={(e) => setOtherDeductionLabel(e.target.value)}
-                />
-              </div>
-              <div>
-                <label htmlFor="payslip-deduction-amount" className={labelClass}>
-                  金額（元）
-                </label>
-                <input
-                  id="payslip-deduction-amount"
-                  type="number"
-                  inputMode="numeric"
-                  min={0}
-                  className={inputClass}
-                  value={otherDeductionAmount || ""}
-                  placeholder="0"
-                  onChange={(e) => setOtherDeductionAmount(parseMoney(e.target.value))}
-                />
-              </div>
-            </div>
+            <p className="text-[13px] text-apple-gray-500 mt-3 leading-relaxed">
+              仲介服務費、貸款、體檢費都不能從看護薪水代扣——勞動部明定不可代扣，
+              扣了算未全額給付工資，可罰 6–30 萬元並廢止聘僱許可。看護付給仲介的
+              服務費有法定上限（第 1 年每月 $1,800、第 2 年 $1,700、第 3 年起 $1,500），
+              由看護自己繳；仲介要求你代扣，打 1955 問清楚再處理。
+            </p>
           </section>
         </div>
 
@@ -651,6 +591,17 @@ export default function CaregiverPayslip() {
               <dt className="text-apple-gray-700">付給看護（實領金額）</dt>
               <dd className="font-semibold tabular-nums">{money(employerCost.netPay)}</dd>
             </div>
+            {employerCost.workerNhiCopay > 0 && (
+              <div className="flex justify-between py-2.5 border-b border-hairline">
+                <dt className="text-apple-gray-700">
+                  代扣健保自付（隨健保繳款單繳出）
+                  <span className="block text-[13px] text-apple-gray-500">
+                    從薪資扣下後仍要繳給健保署，不是雇主省下的錢
+                  </span>
+                </dt>
+                <dd className="font-semibold tabular-nums">{money(employerCost.workerNhiCopay)}</dd>
+              </div>
+            )}
             <div className="flex justify-between py-2.5 border-b border-hairline">
               <dt className="text-apple-gray-700">
                 就業安定費
@@ -697,7 +648,7 @@ export default function CaregiverPayslip() {
             onChange={setStabilityFeeExempt}
           />
           <p className="text-[13px] text-apple-gray-500 mt-2 leading-relaxed">
-            健保與職災是估算金額，實際以繳費單為準。繳費單沒收到或金額對不上，打 1955 問。
+            健保與職災是估算金額，實際以繳費單為準。總支出不含意外險月攤（約 33 元）與雇主仲介服務費月攤（約 167 元），加上這兩筆約 200 元，就是站上 26,352 元情境的口徑。繳費單沒收到或金額對不上，打 1955 問。
           </p>
         </div>
       </section>

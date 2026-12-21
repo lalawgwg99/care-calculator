@@ -9,9 +9,10 @@
  *   見 policyData FOREIGN_CAREGIVER_2026 註解，2026-10-12 雙重核實）。
  * - 雇主健保 $1,428、就業安定費 $2,000/月（低收/中低收免繳）、
  *   職災約 $56/月——雇主成本，不從移工薪資扣。
- * - 移工付仲介服務費上限：第 1 年每月 $1,800、第 2 年 $1,700、
- *   第 3 年起 $1,500（私立就業服務機構收費項目及金額標準）。
- *   本工具預設不扣，雇主自行填寫。
+ * - 仲介服務費／貸款／體檢費等不得由雇主從薪資代扣（勞動力發展署明定，
+ *   違者未全額給付工資罰 6–30 萬並廢止聘僱許可）；移工付仲介服務費上限
+ *   第 1 年每月 $1,800、第 2 年 $1,700、第 3 年起 $1,500，由移工自行繳付。
+ *   本工具不設代扣欄位，薪資只扣依法該扣的健保自付。
  * - 雇主須提供雙語薪資明細供移工簽收；薪資不得由仲介代領、
  *   不得無故扣減。
  */
@@ -47,12 +48,6 @@ export interface PayslipInput {
   bonusLabel: string;
   /** 是否扣健保自付 $458 */
   nhiCopayEnabled: boolean;
-  /** 仲介服務費（移工負擔，預設 0） */
-  agencyFee: number;
-  /** 其他扣款金額 */
-  otherDeductionAmount: number;
-  /** 其他扣款名稱 */
-  otherDeductionLabel: string;
 }
 
 export interface PayslipLine {
@@ -116,18 +111,6 @@ export const PAYSLIP_LABELS: Record<
     vi: "Phí bảo hiểm y tế",
     en: "Health insurance",
   },
-  agencyFee: {
-    zh: "仲介服務費",
-    id: "Biaya layanan agensi",
-    vi: "Phí dịch vụ môi giới",
-    en: "Agency service fee",
-  },
-  otherDeduction: {
-    zh: "其他扣款",
-    id: "Potongan lainnya",
-    vi: "Khấu trừ khác",
-    en: "Other deduction",
-  },
   grossPay: {
     zh: "應領合計",
     id: "Total penghasilan",
@@ -173,8 +156,6 @@ export function computePayslip(
   const restDaysWorked = clampDays(input.restDaysWorked, 31);
   const annualLeaveCashDays = clampDays(input.annualLeaveCashDays, 31);
   const bonusAmount = clampNonNegative(input.bonusAmount);
-  const agencyFee = clampNonNegative(input.agencyFee);
-  const otherDeductionAmount = clampNonNegative(input.otherDeductionAmount);
 
   const overtimeDaily = caregiverOvertimeDailyWage(monthlyWage);
   const overtimePay = overtimeDaily * restDaysWorked;
@@ -216,14 +197,6 @@ export function computePayslip(
   if (input.nhiCopayEnabled) {
     deductions.push(line("nhi", WORKER_NHI_MONTHLY_COPAY));
   }
-  if (agencyFee > 0) {
-    deductions.push(line("agencyFee", agencyFee));
-  }
-  if (otherDeductionAmount > 0) {
-    deductions.push(
-      line("otherDeduction", otherDeductionAmount, "", input.otherDeductionLabel),
-    );
-  }
 
   const grossPay = earnings.reduce((sum, l) => sum + l.amount, 0);
   const totalDeductions = deductions.reduce((sum, l) => sum + l.amount, 0);
@@ -242,6 +215,8 @@ export function computePayslip(
 
 export interface EmployerCost {
   netPay: number;
+  /** 代扣的健保自付，雇主仍須隨健保繳款單繳出（458＋1,428＝1,886） */
+  workerNhiCopay: number;
   employmentStabilityFee: number;
   employerNhi: number;
   occupationalInsurance: number;
@@ -254,8 +229,9 @@ export interface EmployerCost {
  */
 export function computeEmployerCost(
   netPay: number,
-  options: { stabilityFeeExempt: boolean },
+  options: { stabilityFeeExempt: boolean; workerNhiCopay?: number },
 ): EmployerCost {
+  const workerNhiCopay = options.workerNhiCopay ?? WORKER_NHI_MONTHLY_COPAY;
   const employmentStabilityFee = options.stabilityFeeExempt
     ? 0
     : FOREIGN_CAREGIVER_2026.employmentStabilityFee;
@@ -264,10 +240,12 @@ export function computeEmployerCost(
     FOREIGN_CAREGIVER_ESTIMATES.occupationalInsuranceMonthly;
   return {
     netPay,
+    workerNhiCopay,
     employmentStabilityFee,
     employerNhi,
     occupationalInsurance,
-    total: netPay + employmentStabilityFee + employerNhi + occupationalInsurance,
+    total:
+      netPay + workerNhiCopay + employmentStabilityFee + employerNhi + occupationalInsurance,
   };
 }
 
