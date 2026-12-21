@@ -439,6 +439,18 @@ export default function FamilySplit() {
             <p className="text-[48px] leading-tight font-bold text-teal-700 tabular-nums">
               {money(result.total)}
             </p>
+            {result.percentValid && result.total > 0 && (
+              <>
+                <p className="text-[16px] font-medium text-apple-gray-900 leading-relaxed mt-1" data-testid="split-judgment">
+                  {result.members.every((m) => m.share === result.members[0].share)
+                    ? `每人每月出 ${money(result.members[0].share)}，傳到家族群組講好就好。`
+                    : `照比例分，每人出 ${money(Math.min(...result.members.map((m) => m.share)))}–${money(Math.max(...result.members.map((m) => m.share)))}，傳到家族群組講好就好。`}
+                </p>
+                <p className="text-[13px] text-apple-gray-500 leading-relaxed mt-1" data-testid="split-assumption">
+                  以 {result.members.length} 人分攤、比例 {result.members.map((m) => `${Math.round(m.percent * 10) / 10}%`).join("／")} 試算。
+                </p>
+              </>
+            )}
 
             {!result.percentValid ? (
               <p className="text-[15px] text-red-700 leading-relaxed mt-2" role="alert">

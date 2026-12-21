@@ -295,5 +295,6 @@ export function buildPayslipText(args: {
   lines.push(
     `${PAYSLIP_LABELS.netPay.zh} ${PAYSLIP_LABELS.netPay[language]}：${money(result.netPay)}`,
   );
+  lines.push(`這個月實領 ${money(result.netPay)}，簽收後這個月就結清了。`);
   return lines.join("\n");
 }

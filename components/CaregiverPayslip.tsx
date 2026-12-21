@@ -526,6 +526,19 @@ export default function CaregiverPayslip() {
               </div>
             </div>
 
+            <div className="mt-4 print:hidden">
+              <p className="text-[16px] font-medium text-apple-gray-900 leading-relaxed" data-testid="payslip-judgment">
+                這個月實領 {money(result.netPay)}，印出來兩邊簽名，這個月就結清了。
+              </p>
+              <p className="text-[13px] text-apple-gray-500 leading-relaxed mt-1" data-testid="payslip-assumption">
+                以月薪 {money(monthlyWage)}、休假未休 {restDaysWorked} 天
+                {annualLeaveCashDays > 0 && `、特休折現 ${annualLeaveCashDays} 天`}
+                {nhiCopayEnabled ? `、扣健保自付 ${money(WORKER_NHI_MONTHLY_COPAY)}` : "、未扣健保自付"}
+                {agencyFee > 0 && `、扣仲介服務費 ${money(agencyFee)}`}
+                試算。
+              </p>
+            </div>
+
             <div className="grid grid-cols-2 gap-6 mt-10 text-[14px]">
               <div>
                 {labels.signature.zh} {labels.signature[language]}：

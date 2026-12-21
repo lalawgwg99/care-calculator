@@ -288,6 +288,13 @@ export function buildSplitText(args: {
   const lines: string[] = [
     `照顧費分攤結算（${formatSplitMonth(state.month)}）`,
     `本月總照顧費：${money(result.total)}`,
+    ...(result.percentValid && result.total > 0
+      ? [
+          result.members.every((m) => m.share === result.members[0].share)
+            ? `每人每月出 ${money(result.members[0].share)}，講好就好。`
+            : `照比例分，每人出 ${money(Math.min(...result.members.map((m) => m.share)))}–${money(Math.max(...result.members.map((m) => m.share)))}，講好就好。`,
+        ]
+      : []),
     "—",
   ];
   for (const e of state.expenses) {

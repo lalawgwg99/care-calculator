@@ -560,6 +560,15 @@ export default function Home() {
                 <span className="text-[14px] text-ink2">（這就是常說的「部分負擔」，不用想太複雜，就是自己要出的那份）</span>
               )}
             </p>
+            <p className="text-[16px] font-medium text-ink leading-relaxed mb-1" data-testid="result-judgment">
+              每月自己出約 {formatMoney(bandResult.outOfPocketMonthly)}，其餘 {formatMoney(bandResult.totalSubsidyMonthly)} 政府出。
+            </p>
+            <p className="text-[13px] text-ink2 leading-relaxed mb-5" data-testid="result-assumption">
+              以 CMS {cmsLevel} 級、{INCOME_LABELS[incomeStatus]}、{pathwayLabel[bandPathway]}試算
+              {bandPathway === "institution"
+                ? "，住機構是每月固定補助一筆。"
+                : "，含照顧＋交通＋喘息＋輔具四包，喘息和輔具已攤到每月。"}
+            </p>
             {bandPathway === "institution" ? (
               <InstitutionBar subsidy={bandResult.totalSubsidyMonthly} copay={bandResult.outOfPocketMonthly} />
             ) : (

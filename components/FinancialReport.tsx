@@ -653,6 +653,7 @@ export default function FinancialReport({
           onClick={() => {
             const summary = [
               `長照財務試算摘要`,
+              `每月自己出約 ${formatMoney(totalMonthlyBurden)}，其餘 ${formatMoney(monthlyGovSubsidy)} 政府出。`,
               `方案：${getCareTypeName(careType)}`,
               ``,
               `每月費用`,
