@@ -259,11 +259,12 @@ export default function Home() {
           台灣長照 3.0 · 資料核對至 {POLICY_VERSION}
         </p>
         <h1 className="text-[36px] sm:text-[48px] font-bold tracking-tight text-ink leading-[1.15] mb-4 animation-fade-in">
-          長照一個月，<br />到底要花多少錢？
+          發薪那天、看護休假、<br />家人分錢，先算清楚就不吵
         </h1>
         <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-7 animation-fade-in">
-          回答 3 個問題，30 秒算給你看：政府每月補助多少，你家要自己貼多少。
-          在家顧、白天去日照、住機構、請外看，四種方式一次比清楚。
+          照顧長輩最容易吵的，就是錢沒先算清楚。回答 3 個問題，30 秒算給你看：
+          政府每月補助多少、你家要自己貼多少，在家顧、白天去日照、住機構、請外看，
+          四種方式一次比清楚。
         </p>
         <button
           onClick={scrollToCalculator}
@@ -424,7 +425,7 @@ export default function Home() {
             { href: "/insurance", icon: "shield", label: "保險補充計算", desc: "長照保險補不補得起缺口" },
             { href: "https://taicalc.com/care/foreign-caregiver", icon: "users", label: "外籍看護費用與資格", desc: "先測資格，再算每月要付多少" },
             { href: "/tools/caregiver-payslip", icon: "receipt", label: "外籍看護薪資單產生器", desc: "每月發薪填天數，雙語明細印出來簽收" },
-            { href: "/tools/family-split", icon: "users", label: "照顧費家人分攤", desc: "兄弟姊妹分攤照顧費，結算表傳家族群組" },
+            { href: "/tools/family-split", icon: "users", label: "照顧費家人分攤", desc: "過年聚齊先講好比例，結算表傳家族群組" },
             { href: "https://taicalc.com/care/institution-subsidy", icon: "coins", label: "住宿機構補助試算", desc: "選資格、月費和月數，算每年補助" },
             { href: "https://taicalc.com/care/home-vs-institution", icon: "scale", label: "在宅 vs 機構總成本比較", desc: "兩邊每月實付並排比" },
           ] as { href: string; icon: IconName; label: string; desc: string }[]).map((tool) => (

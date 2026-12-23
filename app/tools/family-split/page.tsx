@@ -62,6 +62,19 @@ export default function FamilySplitPage() {
         </p>
       </div>
 
+      <section className="mb-10 max-w-2xl">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">
+          過年回家，照顧費怎麼談
+        </h2>
+        <p className="text-[15px] text-apple-gray-600 leading-relaxed">
+          一年到頭，兄弟姊妹難得聚齊，照顧費最適合這時候談——
+          先講感情，再講錢。先謝謝這一年出力最多的人，
+          再把每月花多少、誰先墊的，一筆一筆寫進下面的表，
+          算好傳到家族群組，全家看同一份。過完年各自回去，
+          比例講好了，就不用每個月在群組裡重新吵一次。
+        </p>
+      </section>
+
       <FamilySplit />
 
       {/* 白話說明 */}
