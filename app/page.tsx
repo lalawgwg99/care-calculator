@@ -672,7 +672,7 @@ export default function Home() {
     <main className="min-h-screen">
       {currentStep !== 'landing' && renderProgressHeader()}
 
-      <div className={currentStep === 'landing' ? '' : 'pt-5 pb-20'}>
+      <div className={currentStep === 'landing' ? 'pb-24' : 'pt-5 pb-20'}>
         {currentStep === 'landing' && renderLandingPage()}
         {currentStep === 'pathway' && renderPathwayStep()}
         {currentStep === 'cart' && renderCartStep()}

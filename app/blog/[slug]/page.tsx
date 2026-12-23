@@ -313,7 +313,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                 href={MOVED_BLOG_TO_TAICALC[related.slug] ?? `/blog/${related.slug}`}
                 className="bg-white rounded-[14px] p-5 border border-apple-gray-200/60 shadow-sm hover:shadow-apple-warm hover:border-orange-200/60 transition-all group"
               >
-                <span className="text-[11px] font-semibold bg-orange-50 text-orange-600 px-2 py-0.5 rounded-md">
+                <span className="text-[11px] font-semibold bg-orange-50 text-orange-700 px-2 py-0.5 rounded-md">
                   {related.category}
                 </span>
                 <p className="text-[14px] font-semibold text-apple-gray-800 mt-2 mb-1 leading-snug line-clamp-2 group-hover:text-amber-800 transition-colors">

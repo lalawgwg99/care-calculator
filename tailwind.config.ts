@@ -8,7 +8,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        subsidy: "#1F9D66",
+        subsidy: "#177A4E",
         outOfPocket: "#C4493B",
         /* 少框語意色（CSS 變數，深淺模式自動切換） */
         ink: "var(--ink)",
@@ -27,20 +27,20 @@ const config: Config = {
         headerbg: "var(--header-bg)",
         apple: {
           blue: "#1D6FB8",
-          green: "#1F9D66",
+          green: "#177A4E",
           indigo: "#5561C8",
-          orange: "#D97722",
+          orange: "#B05A10", // 原 #D97722 小字對比 3.0 不合格
           pink: "#D95173",
           purple: "#8F53C7",
           red: "#C4493B",
           teal: "#3FA9C8",
-          yellow: "#B38A10",
+          yellow: "#8F6D0B",
           gray: {
             50: "#FAF8F4", // Warm grouped background
             100: "#F3EFE8",
             200: "#E6DFD3",
             300: "#D3C7B5",
-            400: "#B8A995",
+            400: "#756A5C", // 2026-12-23 稽核：原 #B8A995 對比 2.3 不合格
             500: "#71685D", // Better contrast for muted text
             600: "#4E463E",
             700: "#39332D",

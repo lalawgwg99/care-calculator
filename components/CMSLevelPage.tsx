@@ -106,7 +106,7 @@ export default function CMSLevelPage({ params }: PageProps) {
                 <div className="text-[24px] font-bold text-green-900">
                   {info.monthly > 0 ? `$${info.monthly.toLocaleString()}` : '$0'}
                 </div>
-                <div className="text-[11px] text-green-600 mt-1">/月</div>
+                <div className="text-[11px] text-green-700 mt-1">/月</div>
               </div>
               <div className={`${info.transport ? 'bg-blue-50 border-blue-200' : 'bg-gray-50 border-gray-200'} rounded-[14px] p-4 sm:p-5 border text-center`}>
                 <div className={`text-[13px] ${info.transport ? 'text-blue-700' : 'text-gray-500'} font-medium mb-2`}>交通接送</div><div className="text-[12px] text-blue-700/80 mb-2">去醫院、去日照的接送車</div>
@@ -127,7 +127,7 @@ export default function CMSLevelPage({ params }: PageProps) {
                 <div className="text-[24px] font-bold text-amber-900">
                   {info.respite}
                 </div>
-                <div className="text-[11px] text-amber-600 mt-1">/年</div>
+                <div className="text-[11px] text-amber-700 mt-1">/年</div>
               </div>
             </div>
           </div>

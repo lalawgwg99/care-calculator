@@ -299,7 +299,7 @@ export default function FamilySplit() {
           <section aria-label="費用清單" className="mt-10">
             <div className="flex items-end justify-between gap-3 mb-1">
               <h2 className="text-[18px] font-bold text-apple-gray-900">2. 這個月花了什麼</h2>
-              <div className="w-[150px] shrink-0">
+              <div className="w-[172px] shrink-0">
                 <label htmlFor="split-month" className={labelClass}>
                   結算月份
                 </label>
@@ -389,7 +389,7 @@ export default function FamilySplit() {
                         ))}
                       </select>
                     </div>
-                    <div className="w-[150px] shrink-0">
+                    <div className="w-[172px] shrink-0">
                       <label htmlFor={`expense-month-${i}`} className={labelClass}>
                         費用月份
                       </label>

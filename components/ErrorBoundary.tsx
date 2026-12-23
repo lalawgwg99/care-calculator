@@ -66,7 +66,7 @@ export class ErrorBoundary extends Component<Props, State> {
             <div className="flex justify-center mb-6">
               <div className="w-20 h-20 bg-red-100 rounded-full flex items-center justify-center">
                 <svg
-                  className="w-10 h-10 text-red-600"
+                  className="w-10 h-10 text-red-700"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"

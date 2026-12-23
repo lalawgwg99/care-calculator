@@ -146,7 +146,7 @@ function ResourceCard({ resource, onCall }: { resource: Resource; onCall: (phone
             {resource.description.length > 80 && (
               <button
                 onClick={() => setExpanded(!expanded)}
-                className="text-[12px] text-amber-600 mt-1 hover:text-amber-700"
+                className="text-[12px] text-amber-700 mt-1 hover:text-amber-700"
               >
                 {expanded ? "收起" : "展開更多"}
               </button>

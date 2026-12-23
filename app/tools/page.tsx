@@ -144,7 +144,7 @@ export default function ToolsPage() {
         </div>
         <Link
           href="/search"
-          className="shrink-0 bg-amber-500 hover:bg-amber-600 text-white font-semibold text-[14px] px-5 min-h-[44px] inline-flex items-center rounded-full transition-colors"
+          className="shrink-0 bg-amber-700 hover:bg-amber-800 text-white font-semibold text-[14px] px-5 min-h-[44px] inline-flex items-center rounded-full transition-colors"
         >
           去搜尋 →
         </Link>

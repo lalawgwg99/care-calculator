@@ -94,7 +94,7 @@ export default function BlogListPage() {
                       </span>
                     ))}
                   </div>
-                  <span className="text-[13px] font-semibold text-apple-orange group-hover:text-amber-600 transition-colors whitespace-nowrap">
+                  <span className="text-[13px] font-semibold text-apple-orange group-hover:text-amber-700 transition-colors whitespace-nowrap">
                     閱讀 →
                   </span>
                 </div>

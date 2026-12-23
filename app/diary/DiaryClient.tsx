@@ -153,7 +153,7 @@ export default function DiaryClient() {
         {/* Header */}
         <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 overflow-hidden mb-5">
           <div className="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 p-6 sm:p-8 text-center">
-            <div className="mb-3 flex justify-center text-amber-600"><Icon name="note" size={52} /></div>
+            <div className="mb-3 flex justify-center text-amber-700"><Icon name="note" size={52} /></div>
             <h1 className="text-[28px] font-bold text-apple-gray-900 mb-3">照顧日記</h1>
             <p className="text-[15px] text-apple-gray-600 leading-relaxed">
               每天睡前點一下：今天食慾、精神好不好，有沒有跌倒。
@@ -205,7 +205,7 @@ export default function DiaryClient() {
         ) : isEmptyWeek ? (
           /* Empty state */
           <div className="bg-white rounded-[14px] shadow-apple-warm border border-apple-gray-200/60 p-6 sm:p-8 text-center mb-5">
-            <div className="mb-3 flex justify-center text-green-600"><Icon name="sprout" size={48} /></div>
+            <div className="mb-3 flex justify-center text-green-700"><Icon name="sprout" size={48} /></div>
             <h2 className="text-[19px] font-bold text-apple-gray-900 mb-2">還沒開始記錄，沒關係</h2>
             <p className="text-[15px] text-apple-gray-500 leading-relaxed">
 從今天開始就好。

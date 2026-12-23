@@ -289,7 +289,7 @@ export default function ReablementCards() {
             </div>
           </div>
           <div className="text-right">
-            <div className="text-[22px] font-bold text-amber-600">{weeklyRate}%</div>
+            <div className="text-[22px] font-bold text-amber-700">{weeklyRate}%</div>
             <div className="text-[11px] text-amber-700">本週進度</div>
           </div>
         </div>

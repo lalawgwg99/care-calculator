@@ -215,7 +215,7 @@ export default function CaregiverComm() {
               className={`w-full py-2.5 rounded-full font-semibold text-[14px] transition-all ${
                 copied === selectedTemplate
                   ? "bg-emerald-100 text-emerald-700"
-                  : "bg-green-500 hover:bg-green-600 text-white shadow-sm"
+                  : "bg-green-700 hover:bg-green-800 text-white shadow-sm"
               }`}
             >
               {copied === selectedTemplate ? <span className="inline-flex items-center gap-1.5"><Icon name="check" size={14} />已複製到剪貼板</span> : <span className="inline-flex items-center gap-1.5"><Icon name="clipboard" size={14} />複製訊息</span>}

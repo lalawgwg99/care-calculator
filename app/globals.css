@@ -6,8 +6,8 @@
 
 @layer base {
   :root {
-    --brand-primary: #d97722;
-    --brand-primary-strong: #b85f14;
+    --brand-primary: #b05a10;
+    --brand-primary-strong: #8f470c;
     --surface-tint: #fdf9f3;
     --surface-cool: #eef6ff;
     --surface-deep: #101828;
@@ -50,6 +50,30 @@
 
   * {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 手機版面守門（2026-12-23 全站稽核）：iOS 的 month/date input 有內建最小寬，
+     grid 欄位預設 min-width:auto 會被撐破、跟隔壁欄重疊。 */
+  .grid > * {
+    min-width: 0;
+  }
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* 觸控目標 ≥44px（手機鐵律）：全站按鈕與欄位保底，勾選框除外 */
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="hidden"] {
+    min-height: 0;
   }
   
   html {

@@ -20,7 +20,7 @@ export default function CMSCareTypeTabs({ level }: { level: CMSLevel }) {
         role="tablist"
         aria-label="照顧方式"
       >
-        <div className="flex gap-2 overflow-x-auto max-w-4xl lg:max-w-6xl mx-auto">
+        <div className="flex gap-2 max-w-4xl lg:max-w-6xl mx-auto">
           {CARE_TYPES.map((type) => {
             const info = CARE_TYPE_INFO[type];
             const selected = active === type;
@@ -31,7 +31,7 @@ export default function CMSCareTypeTabs({ level }: { level: CMSLevel }) {
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(type)}
-                className={`shrink-0 min-h-[44px] px-4 rounded-full text-[15px] font-semibold transition-colors ${
+                className={`flex-1 min-w-0 min-h-[44px] px-1 rounded-full text-[14px] sm:text-[15px] whitespace-nowrap font-semibold transition-colors ${
                   selected
                     ? "bg-apple-orange text-white"
                     : "bg-white text-apple-gray-700 border border-apple-gray-200"

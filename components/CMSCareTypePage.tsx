@@ -162,14 +162,14 @@ export function CMSCareTypeBody({ level, careType }: { level: CMSLevel; careType
                     <div className="text-[32px] font-bold text-green-900">
                       ${calculateSubsidy(level, careType, 'general')?.actualSubsidy.toLocaleString() || '0'}
                     </div>
-                    <div className="text-[12px] text-green-600 mt-1">照顧服務</div>
+                    <div className="text-[12px] text-green-700 mt-1">照顧服務</div>
                   </div>
                   <div className="bg-red-50 rounded-[14px] p-4 sm:p-5 border border-red-200 text-center">
                     <div className="text-[13px] text-red-700 font-medium mb-2">你每月自付</div>
                     <div className="text-[32px] font-bold text-red-900">
                       ${calculateSubsidy(level, careType, 'general')?.copay.toLocaleString() || '0'}
                     </div>
-                    <div className="text-[12px] text-red-600 mt-1">自負額16%</div>
+                    <div className="text-[12px] text-red-700 mt-1">自負額16%</div>
                   </div>
                 </div>
 
