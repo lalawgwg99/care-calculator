@@ -323,3 +323,123 @@ export function buildSplitText(args: {
   }
   return lines.join("\n");
 }
+
+/* ===== 每月摘要模板（貼家族群組） ===== */
+
+export function buildMonthlySummary(args: {
+  state: FamilySplitState;
+  result: SplitResult;
+}): string {
+  const { state, result } = args;
+  const money = (n: number) => `$${n.toLocaleString()}`;
+  const lines = [
+    `【${formatSplitMonth(state.month)}照顧費摘要】`,
+    `本月總共 ${money(result.total)}`,
+  ];
+  for (const m of result.members) {
+    lines.push(`${m.name}應攤 ${money(m.share)}（已先付 ${money(m.paid)}）`);
+  }
+  if (result.transfers.length > 0) {
+    lines.push("轉帳結清：");
+    for (const t of result.transfers) {
+      lines.push(`・${t.fromName} 給 ${t.toName} ${money(t.amount)}`);
+    }
+  } else if (result.percentValid && result.total > 0) {
+    lines.push("大家都付清了，不用再轉帳。");
+  }
+  lines.push("謝謝大家這個月的照顧與分擔。");
+  return lines.join("\n");
+}
+
+/* ===== 持續餘額：每月結算歷史（localStorage，免帳號） ===== */
+
+export interface SplitHistoryEntry {
+  month: string;
+  total: number;
+  members: { name: string; share: number; paid: number; balance: number }[];
+  transfers: { fromName: string; toName: string; amount: number }[];
+  /** 原始狀態快照，供「複製上月設定」帶入家人比例與費用列 */
+  state: FamilySplitState;
+  savedAt: string;
+}
+
+export function makeHistoryEntry(
+  state: FamilySplitState,
+  result: SplitResult,
+  savedAt: string,
+): SplitHistoryEntry {
+  return {
+    month: state.month,
+    total: result.total,
+    members: result.members.map((m) => ({
+      name: m.name,
+      share: m.share,
+      paid: m.paid,
+      balance: m.balance,
+    })),
+    transfers: result.transfers.map((t) => ({
+      fromName: t.fromName,
+      toName: t.toName,
+      amount: t.amount,
+    })),
+    state: JSON.parse(JSON.stringify(state)) as FamilySplitState,
+    savedAt,
+  };
+}
+
+/** 同月份覆蓋、依月份新到舊排序，最多留 24 個月 */
+export function upsertHistory(
+  history: SplitHistoryEntry[],
+  entry: SplitHistoryEntry,
+): SplitHistoryEntry[] {
+  const rest = history.filter((h) => h.month !== entry.month);
+  return [...rest, entry]
+    .sort((a, b) => b.month.localeCompare(a.month))
+    .slice(0, 24);
+}
+
+export function parseHistory(raw: string | null): SplitHistoryEntry[] {
+  if (!raw) return [];
+  try {
+    const data = JSON.parse(raw) as unknown;
+    if (!Array.isArray(data)) return [];
+    return data.filter(
+      (h): h is SplitHistoryEntry =>
+        !!h &&
+        typeof h === "object" &&
+        typeof (h as SplitHistoryEntry).month === "string" &&
+        MONTH_RE.test((h as SplitHistoryEntry).month) &&
+        Array.isArray((h as SplitHistoryEntry).members) &&
+        !!(h as SplitHistoryEntry).state,
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** 累計誰欠誰：各月 balance 加總（正＝累計多付、應退回；負＝累計少付） */
+export function cumulativeBalances(
+  history: SplitHistoryEntry[],
+): { name: string; balance: number }[] {
+  const map = new Map<string, number>();
+  for (const h of history) {
+    for (const m of h.members) {
+      map.set(m.name, (map.get(m.name) ?? 0) + m.balance);
+    }
+  }
+  return [...map.entries()]
+    .map(([name, balance]) => ({ name, balance }))
+    .sort((a, b) => b.balance - a.balance);
+}
+
+/** 複製上月設定：家人比例與費用列帶入新月份（費用月份同步更新） */
+export function copyPreviousMonth(
+  entry: SplitHistoryEntry,
+  newMonth: string,
+): FamilySplitState {
+  return {
+    month: newMonth,
+    members: entry.state.members.map((m) => ({ ...m })),
+    expenses: entry.state.expenses.map((e) => ({ ...e, month: newMonth })),
+  };
+}

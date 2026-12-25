@@ -258,6 +258,23 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
           />
         )}
 
+        {/* 30 秒重點（學 clause：先給答案再展開） */}
+        {post.keyPoints && post.keyPoints.length > 0 && (
+          <section aria-label="30 秒重點" className="max-w-3xl mx-auto px-4 pt-6">
+            <div className="border-t-2 border-teal-700 pt-4">
+              <h2 className="text-[15px] font-bold text-teal-800 mb-2">30 秒重點</h2>
+              <ul className="space-y-1.5">
+                {post.keyPoints.map((point) => (
+                  <li key={point} className="flex items-start gap-2 text-[15px] text-apple-gray-800 leading-relaxed">
+                    <span className="text-teal-700 font-bold shrink-0" aria-hidden="true">・</span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         {/* Article Body */}
         <article className="max-w-3xl mx-auto px-4 py-6">
           {post.content.map((block, i) => renderBlock(block, i))}
@@ -268,6 +285,13 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
               <a href={POLICY_SOURCES.longTermCare} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">衛福部長照額度表</a>
               <a href={POLICY_SOURCES.longTermCareAmendment} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">長照 3.0 修正說明</a>
               <a href={POLICY_SOURCES.longTermCareTax} target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">財政部長照扣除額</a>
+              {post.category === "外籍看護雇主" && (
+                <>
+                  <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=N0090027&flno=66" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">管理辦法第 66 條（薪資明細）</a>
+                  <a href="https://fw.wda.gov.tw/" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">勞動力發展署外國人勞動權益網</a>
+                  <a href="https://www.nhi.gov.tw/" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-2">健保署負擔金額表</a>
+                </>
+              )}
             </div>
           </aside>
         </article>

@@ -303,6 +303,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ====== 痛點原話＋三步驟（學 CareCash 入口） ====== */}
+      <section aria-label="雇主常見煩惱" className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-8">
+        <h2 className="text-[24px] font-bold tracking-tight text-ink mb-3">這些話，你是不是也講過</h2>
+        <div className="grid sm:grid-cols-3 gap-x-8">
+          {[
+            { quote: "「發薪那天最怕算錯，少給怕被申訴，多給又心疼。」", href: "/tools/caregiver-payslip", cta: "雙語薪資單，30 秒出 PDF" },
+            { quote: "「菜錢給了多少、還剩多少，兄弟姊妹各說各話。」", href: "/tools/family-split", cta: "分攤結算表，傳家族群組" },
+            { quote: "「看護星期日到底休了沒？沒記下來，月底吵不清。」", href: "/tools/caregiver-payslip/rest-record", cta: "休假紀錄表，雙方簽名" },
+          ].map((item) => (
+            <div key={item.href} className="border-t border-hairline py-4">
+              <p className="text-[16px] leading-relaxed text-ink">{item.quote}</p>
+              <Link href={item.href} className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-brand hover:underline underline-offset-4">
+                {item.cta} →
+              </Link>
+            </div>
+          ))}
+        </div>
+        <p className="text-[15px] text-ink2 leading-relaxed">
+          三步驟開始：填月薪和天數 → 金額自動算好 → 下載雙語 PDF 簽收。
+          <span className="font-semibold text-ink">免費・免註冊・30 秒出 PDF</span>，資料只存在你的手機。
+        </p>
+      </section>
+
       {/* ====== RESUME BANNER：色塊帶，無邊框 ====== */}
       {showResumeBanner && cmsLevel && incomeStatus && (
         <section className="bg-blockwarm">

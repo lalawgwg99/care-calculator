@@ -315,3 +315,128 @@ export async function downloadPayslipPdf(data: PayslipPdfData): Promise<void> {
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
+
+/* ===== 雇主文件包通用 PDF（休假紀錄／結算單／年度紀錄） ===== */
+
+import type { EmployerDoc } from "@/lib/employerDocs";
+import { PAYSLIP_LABELS as DOC_SIGN_LABELS } from "@/lib/caregiverPayslip";
+
+export function drawEmployerDocCanvas(
+  canvas: HTMLCanvasElement,
+  doc: EmployerDoc,
+  language: PayslipLanguage,
+): void {
+  const W = 1240;
+  const rowH = 92;
+  const H = 230 + doc.rows.length * rowH + (doc.totalValue ? 150 : 40) + 190 + 170 + 120;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) throw new Error("canvas 2d context unavailable");
+  const pad = 90;
+  const right = W - pad;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "#111111";
+  ctx.textBaseline = "alphabetic";
+  ctx.textAlign = "center";
+  let titleSize = 52;
+  ctx.font = `700 ${titleSize}px ${FONT_STACK}`;
+  const title = `${doc.titleZh}  ${doc.titleForeign}`;
+  while (ctx.measureText(title).width > W - pad * 2 && titleSize > 30) {
+    titleSize -= 2;
+    ctx.font = `700 ${titleSize}px ${FONT_STACK}`;
+  }
+  ctx.fillText(title, W / 2, pad + 52);
+  if (doc.meta) {
+    let metaSize = 32;
+    ctx.font = `400 ${metaSize}px ${FONT_STACK}`;
+    while (ctx.measureText(doc.meta).width > W - pad * 2 && metaSize > 20) {
+      metaSize -= 2;
+      ctx.font = `400 ${metaSize}px ${FONT_STACK}`;
+    }
+    ctx.fillText(doc.meta, W / 2, pad + 112);
+  }
+  ctx.fillRect(pad, pad + 140, W - pad * 2, 4);
+  let y = pad + 140;
+  for (const r of doc.rows) {
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#111111";
+    ctx.font = `${r.bold ? 700 : 400} 34px ${FONT_STACK}`;
+    ctx.fillText(r.zh, pad, y + 48);
+    ctx.fillStyle = "#555555";
+    let subSize = 27;
+    ctx.font = `400 ${subSize}px ${FONT_STACK}`;
+    while (ctx.measureText(r.foreign).width > W - pad * 2 - 320 && subSize > 18) {
+      subSize -= 1;
+      ctx.font = `400 ${subSize}px ${FONT_STACK}`;
+    }
+    ctx.fillText(r.foreign, pad, y + 84);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#111111";
+    ctx.font = `${r.bold ? 700 : 600} 34px ${FONT_STACK}`;
+    ctx.fillText(r.value, right, y + 58);
+    y += rowH;
+    ctx.fillStyle = "#dddddd";
+    ctx.fillRect(pad, y, W - pad * 2, 2);
+  }
+  if (doc.totalValue) {
+    y += 30;
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#111111";
+    ctx.font = `700 38px ${FONT_STACK}`;
+    ctx.fillText(doc.totalLabelZh, pad, y + 52);
+    ctx.fillStyle = "#555555";
+    ctx.font = `400 28px ${FONT_STACK}`;
+    ctx.fillText(doc.totalLabelForeign, pad, y + 92);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#0f766e";
+    ctx.font = `700 80px ${FONT_STACK}`;
+    ctx.fillText(doc.totalValue, right, y + 88);
+    y += 150;
+  } else {
+    y += 40;
+  }
+  y += 40;
+  const colW = (W - pad * 2 - 60) / 2;
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#111111";
+  ctx.font = `400 32px ${FONT_STACK}`;
+  ctx.fillText(`${DOC_SIGN_LABELS.signature.zh} ${DOC_SIGN_LABELS.signature[language]}：`, pad, y + 36);
+  ctx.fillText(`${DOC_SIGN_LABELS.date.zh} ${DOC_SIGN_LABELS.date[language]}：`, pad + colW + 60, y + 36);
+  ctx.fillRect(pad, y + 130, colW, 3);
+  ctx.fillRect(pad + colW + 60, y + 130, colW, 3);
+  y += 190;
+  ctx.fillStyle = "#555555";
+  ctx.font = `400 26px ${FONT_STACK}`;
+  const noteLines = [
+    ...wrapText(ctx, doc.noteZh, W - pad * 2),
+    ...wrapText(ctx, doc.noteForeign, W - pad * 2),
+  ];
+  noteLines.forEach((line, i) => ctx.fillText(line, pad, y + 40 + i * 38));
+}
+
+export async function downloadEmployerDocPdf(
+  doc: EmployerDoc,
+  language: PayslipLanguage,
+  filename: string,
+): Promise<void> {
+  const canvas = document.createElement("canvas");
+  drawEmployerDocCanvas(canvas, doc, language);
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, "image/jpeg", 0.92),
+  );
+  if (!blob) throw new Error("canvas toBlob failed");
+  const jpeg = new Uint8Array(await blob.arrayBuffer());
+  const pdf = buildPdfFromJpeg(jpeg, canvas.width, canvas.height);
+  const url = URL.createObjectURL(
+    new Blob([pdf.buffer as ArrayBuffer], { type: "application/pdf" }),
+  );
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}

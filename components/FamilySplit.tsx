@@ -5,14 +5,21 @@ import Icon from "@/components/Icon";
 import {
   MAX_MEMBERS,
   MIN_MEMBERS,
+  buildMonthlySummary,
   buildSplitText,
   computeFamilySplit,
+  copyPreviousMonth,
+  cumulativeBalances,
   decodeFamilySplit,
   defaultFamilySplit,
   encodeFamilySplit,
   equalSplitPercents,
   formatSplitMonth,
+  makeHistoryEntry,
+  parseHistory,
+  upsertHistory,
   type FamilySplitState,
+  type SplitHistoryEntry,
 } from "@/lib/familySplit";
 
 declare global {
@@ -22,6 +29,7 @@ declare global {
 }
 
 const STORAGE_KEY = "carepilot_family_split";
+const HISTORY_KEY = "carepilot_family_split_history";
 const QUICK_EXPENSES = ["機構月費", "輔具", "醫療", "交通", "營養品"];
 
 function currentMonthValue(): string {
@@ -43,7 +51,10 @@ export default function FamilySplit() {
   const [state, setState] = useState<FamilySplitState>(() =>
     defaultFamilySplit(currentMonthValue()),
   );
-  const [copyState, setCopyState] = useState<"idle" | "link" | "text" | "failed">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "link" | "text" | "summary" | "failed">("idle");
+  const [history, setHistory] = useState<SplitHistoryEntry[]>([]);
+  const [savedNote, setSavedNote] = useState(false);
+  const [exampleLoaded, setExampleLoaded] = useState(false);
   const hydrated = useRef(false);
 
   // 進站還原：分享連結 hash 優先，其次上次存在這台裝置的資料
@@ -60,6 +71,11 @@ export default function FamilySplit() {
       } catch {
         // localStorage 不可用就用預設範例
       }
+    }
+    try {
+      setHistory(parseHistory(window.localStorage.getItem(HISTORY_KEY)));
+    } catch {
+      // 歷史讀不到不影響使用
     }
     hydrated.current = true;
   }, []);
@@ -84,12 +100,12 @@ export default function FamilySplit() {
   const splitText = buildSplitText({ state, result, url: shareUrl });
   const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(splitText)}`;
 
-  const trackShare = (action: "link" | "line" | "copy") => {
+  const trackShare = (action: "link" | "line" | "copy" | "summary") => {
     window.gtag?.("event", "family_split_share", { action });
   };
 
-  const copyText = async (text: string, kind: "link" | "text") => {
-    trackShare(kind === "link" ? "link" : "copy");
+  const copyText = async (text: string, kind: "link" | "text" | "summary") => {
+    trackShare(kind === "link" ? "link" : kind === "summary" ? "summary" : "copy");
     try {
       await navigator.clipboard.writeText(text);
       setCopyState(kind);
@@ -178,12 +194,68 @@ export default function FamilySplit() {
   };
 
   const percentDiff = Math.round((100 - result.percentSum) * 10) / 10;
+  const monthlySummary = buildMonthlySummary({ state, result });
+  const cumulative = cumulativeBalances(history);
+  const latestHistory = history[0];
+
+  const saveToHistory = () => {
+    const entry = makeHistoryEntry(state, result, new Date().toISOString());
+    const next = upsertHistory(history, entry);
+    setHistory(next);
+    try {
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(next));
+    } catch {
+      // 存不進去不影響使用
+    }
+    setSavedNote(true);
+    setTimeout(() => setSavedNote(false), 3000);
+  };
+
+  const loadExample = () => {
+    setState(defaultFamilySplit(state.month));
+    setExampleLoaded(true);
+  };
+  const clearExample = () => {
+    setState({
+      month: state.month,
+      members: state.members.map((m) => ({ ...m, careDays: 0 })),
+      expenses: [{ label: "", amount: 0, payerIndex: 0, month: state.month }],
+    });
+    setExampleLoaded(false);
+  };
 
   return (
     <div>
       <div className="grid lg:grid-cols-2 gap-10 items-start">
         {/* ===== 輸入區 ===== */}
         <div>
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <button
+              type="button"
+              onClick={loadExample}
+              className="min-h-[48px] px-4 rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold active:bg-teal-50"
+            >
+              看範例（三人每人 $8,784）
+            </button>
+            {exampleLoaded && (
+              <button
+                type="button"
+                onClick={clearExample}
+                className="min-h-[48px] px-4 rounded-md text-apple-gray-600 text-[15px] font-medium active:bg-apple-gray-100"
+              >
+                清除範例
+              </button>
+            )}
+            {latestHistory && latestHistory.month !== state.month && (
+              <button
+                type="button"
+                onClick={() => setState(copyPreviousMonth(latestHistory, state.month))}
+                className="min-h-[48px] px-4 rounded-md border border-apple-gray-300 text-apple-gray-700 bg-white text-[15px] font-semibold active:bg-teal-50"
+              >
+                複製上月設定（{formatSplitMonth(latestHistory.month)}）
+              </button>
+            )}
+          </div>
           <section aria-label="家人與分攤比例">
             <div className="flex items-baseline justify-between gap-3 mb-1">
               <h2 className="text-[18px] font-bold text-apple-gray-900">1. 誰一起分、怎麼分</h2>
@@ -558,12 +630,65 @@ export default function FamilySplit() {
               複製被瀏覽器擋下了，改用「傳到 LINE」，或直接複製網址列的連結。
             </p>
           )}
+          <div className="grid grid-cols-2 gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => copyText(monthlySummary, "summary")}
+              className="min-h-[52px] rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2 active:bg-teal-50"
+            >
+              <Icon name="clipboard" size={18} />
+              {copyState === "summary" ? "已複製" : "複製本月摘要"}
+            </button>
+            <button
+              type="button"
+              onClick={saveToHistory}
+              disabled={!result.percentValid || result.total <= 0}
+              className="min-h-[52px] rounded-md border border-apple-gray-300 text-apple-gray-700 bg-white text-[15px] font-semibold px-2 active:bg-teal-50 disabled:opacity-40"
+            >
+              {savedNote ? "已存入歷史" : "存入每月歷史"}
+            </button>
+          </div>
           <p className="text-[13px] text-apple-gray-500 mt-3 leading-relaxed">
             連結裡帶著完整明細，家人打開就看到同一份；誰改了就再傳新連結回群組，
             以最新連結為準。資料只存在連結和這台裝置，沒有上傳、不用註冊。
           </p>
         </div>
       </div>
+
+      {/* ===== 持續餘額：每月歷史 ===== */}
+      {history.length > 0 && (
+        <section aria-label="每月結算歷史" className="mt-14">
+          <h2 className="text-[18px] font-bold text-apple-gray-900 mb-1">每月歷史與累計餘額</h2>
+          <p className="text-[14px] text-apple-gray-500 mb-3">
+            存過的月份都在這台裝置裡。累計多付的人，下個月少出一點就平衡了。
+          </p>
+          <div className="max-w-xl">
+            {cumulative.map((c) => (
+              <div key={c.name} className="flex items-baseline justify-between gap-3 py-2.5 border-b border-hairline">
+                <span className="text-[15px] font-semibold text-apple-gray-900">{c.name}</span>
+                <span className={`text-[15px] font-bold tabular-nums ${c.balance > 0 ? "text-teal-700" : c.balance < 0 ? "text-red-700" : "text-apple-gray-500"}`}>
+                  {c.balance > 0 ? `累計多付 ${money(c.balance)}` : c.balance < 0 ? `累計少付 ${money(-c.balance)}` : "累計剛好平衡"}
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="max-w-xl mt-4">
+            {history.map((h) => (
+              <div key={h.month} className="py-3 border-b border-hairline">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[15px] font-semibold text-apple-gray-900">{formatSplitMonth(h.month)}</span>
+                  <span className="text-[15px] font-bold tabular-nums">總共 {money(h.total)}</span>
+                </div>
+                <p className="text-[13px] text-apple-gray-500 mt-0.5">
+                  {h.members.map((m) => `${m.name}應攤 ${money(m.share)}`).join("・")}
+                  {h.transfers.length > 0 &&
+                    `；${h.transfers.map((tr) => `${tr.fromName}給${tr.toName} ${money(tr.amount)}`).join("、")}`}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

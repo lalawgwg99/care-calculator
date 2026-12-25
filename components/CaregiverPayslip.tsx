@@ -18,6 +18,7 @@ import {
 } from "@/lib/caregiverPayslip";
 import { downloadPayslipPdf } from "@/lib/payslipPdf";
 import { FOREIGN_CAREGIVER_2026 } from "@/lib/policyData";
+import Link from "next/link";
 
 declare global {
   interface Window {
@@ -166,6 +167,25 @@ export default function CaregiverPayslip() {
   const [nhiCopayEnabled, setNhiCopayEnabled] = useState(true);
   const [stabilityFeeExempt, setStabilityFeeExempt] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [exampleLoaded, setExampleLoaded] = useState(false);
+
+  // 試用範例：月薪 20,000、休假未休 4 天、扣健保 458 → 實領 22,210
+  const loadExample = () => {
+    setMonthlyWage(20000);
+    setRestDaysWorked(4);
+    setAnnualLeaveCashDays(0);
+    setBonusAmount(0);
+    setBonusLabel("");
+    setNhiCopayEnabled(true);
+    setRoomBoardFee(0);
+    setExampleLoaded(true);
+  };
+  const clearExample = () => {
+    setRestDaysWorked(0);
+    setAnnualLeaveCashDays(0);
+    setBonusAmount(0);
+    setExampleLoaded(false);
+  };
   const hydrated = useRef(false);
 
   // 帶入上次設定（月薪、姓名、語言、扣款習慣）；月份永遠預設當月
@@ -342,6 +362,25 @@ export default function CaregiverPayslip() {
       <div className="grid lg:grid-cols-2 gap-10 items-start">
         {/* ===== 輸入區（不列印） ===== */}
         <div className="print:hidden">
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+            <button
+              type="button"
+              onClick={loadExample}
+              className="min-h-[48px] px-4 rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold active:bg-teal-50"
+            >
+              看範例（實領 $22,210）
+            </button>
+            {exampleLoaded && (
+              <button
+                type="button"
+                onClick={clearExample}
+                className="min-h-[48px] px-4 rounded-md text-apple-gray-600 text-[15px] font-medium active:bg-apple-gray-100"
+              >
+                清除範例
+              </button>
+            )}
+            <span className="text-[13px] text-apple-gray-500">免費・免註冊・30 秒出 PDF</span>
+          </div>
           <section aria-label="基本資料">
             <h2 className="text-[18px] font-bold text-apple-gray-900 mb-4">1. 基本資料</h2>
             <div className="grid grid-cols-2 gap-3">
@@ -812,6 +851,33 @@ export default function CaregiverPayslip() {
           <p className="text-[13px] text-apple-gray-500 mt-2 leading-relaxed">
             健保與職災是估算金額，實際以繳費單為準。總支出不含意外險月攤（約 33 元）與雇主仲介服務費月攤（約 167 元），加上這兩筆約 200 元，就是站上 26,352 元情境的口徑。繳費單沒收到或金額對不上，打 1955 問。
           </p>
+        </div>
+      </section>
+
+      {/* ===== 雇主文件包 ===== */}
+      <section aria-label="雇主文件包" className="mt-12 print:hidden">
+        <h2 className="text-[18px] font-bold text-apple-gray-900 mb-1">雇主文件包</h2>
+        <p className="text-[14px] text-apple-gray-500 mb-3">
+          跟薪資單同一套設定與語言，雙語 PDF 直接下載保存。
+        </p>
+        <div className="max-w-xl">
+          {[
+            { href: "/tools/caregiver-payslip/rest-record", label: "休假紀錄表", desc: "每月星期日休了沒、未休加班費多少，雙方簽名確認" },
+            { href: "/tools/caregiver-payslip/settlement", label: "期滿／離職結算單", desc: "最後月薪、未休假與特休折現、扣健保，實領一次結清" },
+            { href: "/tools/caregiver-payslip/annual-record", label: "12 個月年度薪資紀錄", desc: "一整年每月實領一頁看完，保存五年不用翻十二張" },
+          ].map((d) => (
+            <Link
+              key={d.href}
+              href={d.href}
+              className="flex items-center gap-4 min-h-[64px] border-b border-hairline group"
+            >
+              <span className="flex-1 min-w-0">
+                <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">{d.label}</span>
+                <span className="block text-[13px] text-apple-gray-500">{d.desc}</span>
+              </span>
+              <span className="text-apple-gray-400 text-[20px] shrink-0" aria-hidden="true">›</span>
+            </Link>
+          ))}
         </div>
       </section>
     </div>

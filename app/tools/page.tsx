@@ -55,6 +55,24 @@ const TOOL_GROUPS = [
         desc: "每月發薪填天數，雙語明細自動算、印出來簽收",
       },
       {
+        href: "/tools/caregiver-payslip/rest-record",
+        icon: "receipt" as IconName,
+        title: "外籍看護休假紀錄表",
+        desc: "每月星期日休了沒，雙語 PDF 簽名確認",
+      },
+      {
+        href: "/tools/caregiver-payslip/settlement",
+        icon: "receipt" as IconName,
+        title: "期滿／離職結算單",
+        desc: "最後月薪與特休折現，雙語簽收結清",
+      },
+      {
+        href: "/tools/caregiver-payslip/annual-record",
+        icon: "receipt" as IconName,
+        title: "12 個月年度薪資紀錄",
+        desc: "一整年實領一頁看完，保存五年",
+      },
+      {
         href: "/tools/family-split",
         icon: "users" as IconName,
         title: "照顧費家人分攤",

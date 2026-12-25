@@ -1,6 +1,7 @@
 import Icon from "@/components/Icon";
 import Link from "next/link";
 import CaregiverPayslip from "@/components/CaregiverPayslip";
+import SourceList from "@/components/SourceList";
 import type { Metadata } from "next";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
 import { POLICY_SOURCES } from "@/lib/policyData";
@@ -172,6 +173,7 @@ export default function CaregiverPayslipPage() {
         </Link>
         ，先講好比例、結算表傳家族群組。
       </p>
+      <SourceList />
     </main>
   );
 }

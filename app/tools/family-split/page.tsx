@@ -1,5 +1,6 @@
 import Icon from "@/components/Icon";
 import FamilySplit from "@/components/FamilySplit";
+import SourceList from "@/components/SourceList";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { absoluteUrl, pageAlternates } from "@/lib/site";
@@ -156,6 +157,7 @@ export default function FamilySplitPage() {
         </Link>
         ，薪資總額再拿回來這裡分。
       </p>
+      <SourceList />
     </main>
   );
 }
