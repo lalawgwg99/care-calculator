@@ -35,6 +35,10 @@ const FAQS = [
     a: "不可以。仲介服務費、貸款、體檢費都不能由雇主從看護薪水代扣，勞動部明定不可代扣，扣了算未全額給付工資，可罰 6–30 萬元並廢止聘僱許可。看護付給仲介的服務費有法定上限：第 1 年每月 1,800 元、第 2 年 1,700 元、第 3 年起 1,500 元，由看護自己繳付。仲介要求你代扣，打 1955 問清楚再處理。",
   },
   {
+    q: "薪資單要保存多久？匯款可以嗎？",
+    a: "雇主聘僱外國人許可及管理辦法第 66 條規定，雙語薪資明細交移工收存、雇主自己保存五年。給付方式以現金為原則；用匯款要匯到看護本人名義帳戶，並把匯款證明交他收存、自己也留一份。本工具的明細已含工資給付方式欄位，印出來簽收留底最穩妥。",
+  },
+  {
     q: "就業安定費和雇主健保為什麼不在薪資單上？",
     a: "那兩筆是雇主繳給政府的錢，不是看護的薪資，所以不能從他的薪水扣，也不用印在給他的明細上。本頁下方有雇主總支出摘要，幫你算這個月全部要出多少；繳費單寄送頻率是健保每 2 個月、就業安定費每 3 個月，金額以繳費單為準。",
   },
@@ -111,6 +115,36 @@ export default function CaregiverPayslipPage() {
             </p>
           </div>
         </div>
+      </section>
+
+      {/* 靜態範例表（可索引） */}
+      <section className="mt-14 print:hidden max-w-4xl">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">範例：一個月實領怎麼算出來</h2>
+        <p className="text-[14px] text-apple-gray-600 leading-relaxed mb-4">
+          月薪 20,000 元、這個月 4 個星期日都沒休、扣看護自己付的健保 458 元，
+          實領 22,210 元。算法攤開如下，數字校對日期 2026-12-25，依據見下方資料來源。
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[14px] border-collapse">
+            <thead>
+              <tr className="border-b-2 border-apple-gray-300 text-left">
+                <th className="py-2 pr-4 font-bold text-apple-gray-900">項目</th>
+                <th className="py-2 pr-4 font-bold text-apple-gray-900">算法</th>
+                <th className="py-2 font-bold text-apple-gray-900 text-right">金額</th>
+              </tr>
+            </thead>
+            <tbody className="text-apple-gray-700">
+              <tr className="border-b border-apple-gray-200"><td className="py-2 pr-4">約定月薪</td><td className="py-2 pr-4">家事移工月薪下限</td><td className="py-2 text-right">20,000</td></tr>
+              <tr className="border-b border-apple-gray-200"><td className="py-2 pr-4">休假未休加班費</td><td className="py-2 pr-4">20,000 ÷ 30 ＝ 667／天 × 4 天</td><td className="py-2 text-right">＋2,668</td></tr>
+              <tr className="border-b border-apple-gray-200"><td className="py-2 pr-4">健保自付</td><td className="py-2 pr-4">投保金額 29,500 級距自付額</td><td className="py-2 text-right">−458</td></tr>
+              <tr><td className="py-2 pr-4 font-bold text-apple-gray-900">實領</td><td className="py-2 pr-4">20,000 ＋ 2,668 − 458</td><td className="py-2 text-right font-bold text-apple-gray-900">22,210</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[13px] text-apple-gray-500 mt-3">
+          雇主這個月另外繳給政府：就業安定費 2,000、雇主健保 1,428、職災保險約 56，
+          連同實領總支出 25,694 元，這三筆不能從看護薪水扣。
+        </p>
       </section>
 
       {/* FAQ */}

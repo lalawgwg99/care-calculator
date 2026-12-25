@@ -12,13 +12,13 @@ describe("SEO 正式網域", () => {
     });
   });
 
-  test("sitemap 的 62 個網址全部使用正式網域且不重複", () => {
+  test("sitemap 的 63 個網址全部使用正式網域且不重複", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
     // 計數組成：6 主頁＋3 工具子頁（照顧報告書＋外籍看護薪資單＋家人分攤）
     // ＋1 日記＋8 CMS 等級頁＋22 縣市頁＋10 篇 blog（2026-12-18 新增雇主長尾 3 篇）
-    expect(urls).toHaveLength(62);
+    expect(urls).toHaveLength(63);
     expect(new Set(urls).size).toBe(urls.length);
     urls.forEach((url) => {
       expect(url === SITE_URL || url.startsWith(`${SITE_URL}/`)).toBe(true);

@@ -74,7 +74,7 @@ export default function AboutPage() {
         <p className="text-[15px] text-apple-gray-600 leading-relaxed mb-4">
           補助金額、給付額度、自付比例，都依以下主管機關公開資料整理。
           政策數字最後核對：<strong className="text-apple-gray-800">{POLICY_VERSION}</strong>。
-          政策會調整，重大決定前請再確認（見下方免責聲明）。
+          政策會調整，重大決定前請再確認（見下方免責聲明）。算法細節見<Link href="/method" className="text-apple-orange hover:underline underline-offset-4 mx-1">計算方法與資料來源</Link>。
         </p>
         <ul className="space-y-2.5">
           {SOURCES.map((s) => (

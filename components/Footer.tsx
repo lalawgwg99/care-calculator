@@ -38,6 +38,7 @@ export default function Footer() {
                 { href: "/search", label: "資源搜尋" },
                 { href: "/insurance", label: "保險缺口試算" },
                 { href: "/about", label: "關於我們" },
+                { href: "/method", label: "計算方法與來源" },
                 { href: "/privacy", label: "隱私政策" },
               ].map((link) => (
                 <li key={link.href} className="border-b border-hairline last:border-b-0">
@@ -79,20 +80,6 @@ export default function Footer() {
                   </div>
                   <div className="text-[12px] text-ink2 mt-0.5">
                     前 5 分鐘免費 · 週一至五 8:30–12:00、13:30–17:30
-                  </div>
-                </div>
-              </a>
-              <a
-                href="tel:1925"
-                className="flex items-center gap-3 min-h-[56px] group"
-              >
-                <span className="text-apple-blue"><Icon name="heart" size={20} /></span>
-                <div>
-                  <div className="text-[16px] font-bold text-apple-blue group-hover:underline underline-offset-4">
-                    安心專線 1925
-                  </div>
-                  <div className="text-[12px] text-ink2 mt-0.5">
-                    24 小時 · 照顧者心理支援
                   </div>
                 </div>
               </a>

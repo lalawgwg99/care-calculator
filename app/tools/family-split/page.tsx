@@ -30,6 +30,14 @@ const FAQS = [
     a: "一樣。連結裡帶著完整明細，不用註冊、不用登入，家人打開就是同一份。他如果改了數字（例如補上一筆他先付的醫療費），請他按「複製連結」把新連結傳回群組，大家以最新連結為準。舊連結不會自己更新，所以群組裡留最新那條就好。",
   },
   {
+    q: "爸媽自己的錢要先用，還是子女先分攤？",
+    a: "常見做法是先用爸媽自己的退休金、存款和長照補助，不夠的部分子女再分攤。民法扶養義務是依經濟能力分擔，不是強制平分，所以比例講好、寫下來最重要。這張表把補助和爸媽自付先扣掉、剩下的再分，帳會清楚很多。",
+  },
+  {
+    q: "有人住國外或不出錢，怎麼辦？",
+    a: "先把帳攤開給他看：每月固定多少、誰先墊、每人應出多少，結算表傳過去比口頭講有力。出力也可以折算談，例如陪診顧夜參考喘息給付每小時約 385 元。真的談不攏，家事調解或法律扶助可以幫忙，先把紀錄留好。",
+  },
+  {
     q: "資料會不會被別人看到？",
     a: "明細只存在連結本身和你這台裝置裡，沒有上傳到任何伺服器。換句話說，拿到連結的人就看得到內容，所以只傳給家人、不要公開貼。金額和姓名也不會送進統計工具。",
   },
@@ -123,6 +131,33 @@ export default function FamilySplitPage() {
               固定節奏比「想到再算」好——拖越久，帳越亂、話越難開口。
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* 靜態範例表（可索引） */}
+      <section className="mt-14 max-w-4xl">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">範例：三位家人平均分攤</h2>
+        <p className="text-[14px] text-apple-gray-600 leading-relaxed mb-4">
+          每月照顧費總額 26,352 元（外籍看護總費用範例），大哥、二姊、我三人平均分，
+          每人每月出 8,784 元。大哥先墊全額，二姊和我各轉 8,784 元給大哥就結清。
+          數字校對日期 2026-12-25。
+        </p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-[14px] border-collapse">
+            <thead>
+              <tr className="border-b-2 border-apple-gray-300 text-left">
+                <th className="py-2 pr-4 font-bold text-apple-gray-900">家人</th>
+                <th className="py-2 pr-4 font-bold text-apple-gray-900">比例</th>
+                <th className="py-2 pr-4 font-bold text-apple-gray-900 text-right">應出</th>
+                <th className="py-2 font-bold text-apple-gray-900 text-right">已先付</th>
+              </tr>
+            </thead>
+            <tbody className="text-apple-gray-700">
+              <tr className="border-b border-apple-gray-200"><td className="py-2 pr-4">大哥</td><td className="py-2 pr-4">33.3%</td><td className="py-2 pr-4 text-right">8,784</td><td className="py-2 text-right">26,352</td></tr>
+              <tr className="border-b border-apple-gray-200"><td className="py-2 pr-4">二姊</td><td className="py-2 pr-4">33.3%</td><td className="py-2 pr-4 text-right">8,784</td><td className="py-2 text-right">0</td></tr>
+              <tr><td className="py-2 pr-4">我</td><td className="py-2 pr-4">33.3%</td><td className="py-2 pr-4 text-right">8,784</td><td className="py-2 text-right">0</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
