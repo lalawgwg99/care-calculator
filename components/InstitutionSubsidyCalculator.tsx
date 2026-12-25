@@ -102,12 +102,12 @@ export function calcInstitutionSubsidy(input: SubsidyInput): SubsidyResult {
   if (input.transition && input.qualify !== "existing") {
     // 115 年度過渡保障：114 年度曾核定 12 萬元、且 115 年 1–8 月期間實際入住
     // 累計達 180 日者，該期間補助保障核給 12 萬元；9 月起按月認列。
-    // 保障 12 萬元是「住滿 1–8 月」的期間總額，不是一勾就領 12 萬：
-    // 認列月數未滿 8 個月時按實際月數計（每月 15,000 元），否則月數 3 個月
-    // 也會算出 12 萬元、高估 75,000 元（2026-11-09 稽核 BUG-1）。
-    // 月數 ≤8 時等同月數×15,000；月數 ＞8 時為 120,000＋(月數−8)×15,000。
+    // 官方口徑（衛福部 115-09-10 公告，2026-12-25 複查）：1–8 月累計入住
+    // 達 180 日者，該期間「一律核給 12 萬元」，不是按認列月數×15,000。
+    // 舊公式恆等於 months×15,000，勾選無作用且低估（認列 7 個月少算 15,000）。
+    // 9 月起（月數超過 8 的部分）按月認列 15,000，全年上限 18 萬、補到自付為止。
     annualSubsidy = Math.min(
-      Math.min(months, 8) * MONTHLY_SEVERE + Math.max(0, months - 8) * MONTHLY_SEVERE,
+      TRANSITION_GUARANTEE + Math.max(0, months - 8) * MONTHLY_SEVERE,
       annualCap,
       selfPayTotal
     );
@@ -312,7 +312,7 @@ export default function InstitutionSubsidyCalculator() {
         )}
         {transition && qualify !== "existing" && monthsNum < 8 && (
           <p className="mt-3 rounded-[10px] bg-amber-50 border border-amber-200 px-3 py-2 text-[13px] text-amber-900 leading-relaxed">
-            提醒：過渡保障要 115 年 1–8 月累計入住達 180 日才適用。認列未滿 8 個月時按實際月數計（每月 15,000 元），不直接算 12 萬元。
+            提醒：過渡保障要 115 年 1–8 月累計入住達 180 日才適用，符合者該期間一律核給 12 萬元。月數請填全年認列月數；若全年不到 6 個月，與 180 日條件矛盾，請確認是否符合。
           </p>
         )}
       </section>

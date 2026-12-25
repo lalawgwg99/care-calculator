@@ -48,3 +48,33 @@ export const REMOTE_TOWNSHIPS: Record<string, string> = {
   'yilan': '大同鄉、南澳鄉',
 };
 
+
+/**
+ * 各縣市長期照顧管理中心電話：2026-12-25 逐縣市對縣市官網核實
+ * （底表：衛福部長照專區各縣市聯繫窗口，更新 115-09-29）。
+ * 苗栗縣官網明示申請請撥 1966，故不列本地號碼。
+ * 南投、新竹市以縣官網專線為準（中央底表為衛生局總機）。
+ */
+export const CITY_CARE_CENTER_PHONE: Record<string, { phone: string; note?: string }> = {
+  'taipei': { phone: '02-2537-1099' },
+  'new-taipei': { phone: '02-2968-3331', note: '板橋分站，其他行政區分站見新北官網' },
+  'taoyuan': { phone: '03-334-0935', note: '衛生局總站，各區分站另有號碼' },
+  'hsinchu-city': { phone: '03-535-5283', note: '申請專線' },
+  'hsinchu-county': { phone: '03-551-8101' },
+  'taichung': { phone: '04-2515-2888', note: '豐原辦公室' },
+  'changhua': { phone: '04-727-8503' },
+  'nantou': { phone: '049-220-9595', note: '照管中心專線' },
+  'yunlin': { phone: '05-535-2880', note: '斗六中心' },
+  'chiayi-county': { phone: '05-362-5750' },
+  'chiayi-city': { phone: '05-233-6889' },
+  'tainan': { phone: '06-293-1232' },
+  'kaohsiung': { phone: '07-713-1500', note: '或撥 1966' },
+  'pingtung': { phone: '08-766-2900' },
+  'keelung': { phone: '02-2425-1527', note: '信義辦公室；安樂辦公室 02-2434-0234' },
+  'yilan': { phone: '03-935-9990' },
+  'hualien': { phone: '03-822-6889' },
+  'taitung': { phone: '089-330-068' },
+  'penghu': { phone: '06-926-7242', note: '或撥 1966' },
+  'kinmen': { phone: '082-334-228' },
+  'lienchiang': { phone: '0836-22095', note: '轉 8830–8838' },
+};

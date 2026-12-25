@@ -21,7 +21,7 @@ export default function Footer() {
               資料依據：衛生福利部公開資訊｜最後核對 {POLICY_VERSION}
             </p>
             <p className="text-[12px] text-ink3 leading-relaxed mt-2">
-              聯絡我們：<a href="mailto:mumu9988@muse.ai" className="hover:underline underline-offset-4">mumu9988@muse.ai</a>
+              <a href="mailto:mumu9988@muse.ai" className="hover:underline underline-offset-4">聯絡信箱</a>
             </p>
           </div>
 
@@ -38,6 +38,7 @@ export default function Footer() {
                 { href: "/search", label: "資源搜尋" },
                 { href: "/insurance", label: "保險缺口試算" },
                 { href: "/about", label: "關於我們" },
+                { href: "/privacy", label: "隱私政策" },
               ].map((link) => (
                 <li key={link.href} className="border-b border-hairline last:border-b-0">
                   <Link
@@ -49,6 +50,16 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* 姊妹站：文意相關才連 */}
+          <div className="sm:col-span-3 border-t border-hairline pt-4 -mt-2">
+            <p className="text-[13px] text-ink3 leading-relaxed">
+              相關工具：
+              <a href="https://taicalc.com/care" className="text-ink2 hover:underline underline-offset-4 mx-1">TaiCalc 長照專區（補助試算）</a>·
+              <a href="https://home365.taicalc.com" className="text-ink2 hover:underline underline-offset-4 mx-1">Home365 家電補助</a>·
+              <a href="https://health.carepilot1966.com" className="text-ink2 hover:underline underline-offset-4 mx-1">保健品查核</a>
+            </p>
           </div>
 
           {/* 右欄：緊急聯絡 */}

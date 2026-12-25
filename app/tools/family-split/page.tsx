@@ -157,6 +157,36 @@ export default function FamilySplitPage() {
         </Link>
         ，薪資總額再拿回來這裡分。
       </p>
+      <section aria-label="出力分工" className="mt-12 max-w-3xl">
+        <h2 className="text-[22px] font-bold text-apple-gray-900 mb-3">錢之外，出力怎麼分？</h2>
+        <p className="text-[15px] leading-relaxed text-apple-gray-700">
+          公平很少等於平均。住得近的陪診、接送、臨時跑一趟；住得遠的管帳單、文件和申請；出錢多的，比例就多一點。
+          先把分工講好，再談比例，吵架少一半。
+        </p>
+        <div className="mt-4 space-y-0">
+          {[
+            ["住得近", "陪診、接送、看護休假時接手"],
+            ["住得遠", "管帳單、補助申請、文件保存"],
+            ["主要照顧者", "出力最多，比例可以少一點，或由其他人補貼"],
+          ].map(([who, what]) => (
+            <div key={who} className="flex gap-4 border-t border-hairline py-3 text-[15px]">
+              <span className="font-semibold text-ink w-24 shrink-0">{who}</span>
+              <span className="text-apple-gray-700">{what}</span>
+            </div>
+          ))}
+        </div>
+        <p className="text-[15px] leading-relaxed text-apple-gray-700 mt-4">
+          出力想折算成錢談，可以參考居家喘息服務的給付價格：每 2 小時 770 元、約每小時 385 元（衛福部長照給付基準，查證 2026-12-25）。
+          這只是家人協議的參考尺，不是誰欠誰的帳，講好就好。
+        </p>
+        <h3 className="text-[17px] font-bold text-apple-gray-900 mt-6 mb-2">家庭會議三步驟</h3>
+        <ol className="list-decimal pl-5 space-y-1.5 text-[15px] leading-relaxed text-apple-gray-700">
+          <li>先謝謝出力最多的人，把這一年誰做了什麼講出來。</li>
+          <li>把每月固定花多少攤開，用上面的表算比例與結算。</li>
+          <li>講好就寫下來，結算表傳家族群組，下個月照表走。</li>
+        </ol>
+      </section>
+
       <SourceList />
     </main>
   );

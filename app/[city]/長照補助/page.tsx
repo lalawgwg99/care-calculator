@@ -11,7 +11,7 @@ import {
   copayAmount,
 } from '@/lib/policyData';
 import { faqPageSchema } from '@/lib/structuredData';
-import { CITY_TRANSPORT_REGION, REMOTE_TOWNSHIPS } from '@/lib/cityTransport';
+import { CITY_CARE_CENTER_PHONE, CITY_TRANSPORT_REGION, REMOTE_TOWNSHIPS } from '@/lib/cityTransport';
 
 interface PageProps {
   params: { city: string };
@@ -65,6 +65,7 @@ export default function CityLTCPage({ params }: PageProps) {
   if (!data) return <div className="p-8 text-center">無效的縣市參數</div>;
   const { city, regionKey, transport } = data;
   const remote = REMOTE_TOWNSHIPS[params.city];
+  const centerPhone = CITY_CARE_CENTER_PHONE[params.city];
   const copayGeneralPct = Math.round(transport.copayGeneral * 100);
   const transportCopay = copayAmount(transport.monthlyQuota, transport.copayGeneral);
   const sameRegionCities = TAIWAN_CITIES.filter(
@@ -159,7 +160,7 @@ export default function CityLTCPage({ params }: PageProps) {
       <section className="max-w-3xl mx-auto px-4 pt-10">
         <h2 className="text-[24px] font-bold text-apple-gray-900 mb-3">在{city.name}申請，三步就好</h2>
         <ol className="text-[16px] leading-relaxed text-apple-gray-700 space-y-2 list-decimal pl-6">
-          <li>撥 <strong>1966</strong>，或向{city.name}長期照顧管理中心提出申請，說清楚家人狀況。</li>
+          <li>撥 <strong>1966</strong>{centerPhone ? <>，或打{city.name}長期照顧管理中心 <a href={`tel:${centerPhone.phone.replace(/-/g, '')}`} className="underline font-semibold">{centerPhone.phone}</a>{centerPhone.note ? `（${centerPhone.note}）` : ''}（查證 2026-12-25）</> : <>，或向{city.name}長期照顧管理中心提出申請</>}，說清楚家人狀況。</li>
           <li>照管專員到家裡評估，判定 CMS 等級（2 到 8 級才有給付額度）。</li>
           <li>一起排照顧計畫：居家服務、日照、交通接送、輔具、喘息，照計畫使用、按自付比率繳費。</li>
         </ol>

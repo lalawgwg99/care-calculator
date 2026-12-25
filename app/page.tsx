@@ -287,6 +287,21 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ====== 雇主每月要用：雙工具大入口（首屏主角） ====== */}
+      <section aria-label="雇主每月要用" className="max-w-3xl lg:max-w-6xl mx-auto px-4 pb-2">
+        <h2 className="text-[24px] font-bold tracking-tight text-ink mb-1">雇主每月要用</h2>
+        <div className="grid sm:grid-cols-2 gap-x-10">
+          <Link href="/tools/caregiver-payslip" className="block border-t-2 border-ink py-5 group">
+            <span className="block text-[22px] font-bold text-ink group-hover:text-brand transition-colors">雙語薪資單 PDF →</span>
+            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">選國籍自動出印尼、越南、菲律賓、泰文對照，實領自動算，30 秒下載簽收。免費、免註冊。</span>
+          </Link>
+          <Link href="/tools/family-split" className="block border-t-2 border-ink py-5 group">
+            <span className="block text-[22px] font-bold text-ink group-hover:text-brand transition-colors">照顧費家人分攤 →</span>
+            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">兄弟姊妹比例先講好，結算表傳家族群組，誰給誰多少一清二楚。免費、免註冊。</span>
+          </Link>
+        </div>
+      </section>
+
       {/* ====== 本週大事熱點條：細列無框，內容改 constants/hotTopics.ts ====== */}
       <section aria-label="本週大事" className="max-w-3xl lg:max-w-6xl mx-auto px-4">
         <div className="border-t border-hairline py-1 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-8">

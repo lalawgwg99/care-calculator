@@ -17,6 +17,7 @@ import {
   type PayslipLanguage,
 } from "@/lib/caregiverPayslip";
 import { downloadPayslipPdf } from "@/lib/payslipPdf";
+import { buildPaydayIcs, decodePayslipConfirm, encodePayslipConfirm, type PayslipConfirmPayload } from "@/lib/payslipConfirm";
 import { FOREIGN_CAREGIVER_2026 } from "@/lib/policyData";
 import Link from "next/link";
 
@@ -168,6 +169,10 @@ export default function CaregiverPayslip() {
   const [stabilityFeeExempt, setStabilityFeeExempt] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [exampleLoaded, setExampleLoaded] = useState(false);
+  const [payday, setPayday] = useState(5);
+  const [confirmState, setConfirmState] = useState<"idle" | "copied">("idle");
+  const [incomingConfirm, setIncomingConfirm] = useState<PayslipConfirmPayload | null>(null);
+  const [doneLink, setDoneLink] = useState("");
 
   // 試用範例：月薪 20,000、休假未休 4 天、扣健保 458 → 實領 22,210
   const loadExample = () => {
@@ -298,7 +303,12 @@ export default function CaregiverPayslip() {
   });
   const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(payslipText)}`;
 
-  const trackGenerate = (action: "print" | "copy" | "line" | "pdf") => {
+  useEffect(() => {
+    const match = /#confirm=([A-Za-z0-9_.-]+)/.exec(window.location.hash);
+    if (match) setIncomingConfirm(decodePayslipConfirm(match[1]));
+  }, []);
+
+  const trackGenerate = (action: "print" | "copy" | "line" | "pdf" | "ics" | "confirm_link" | "confirm_done") => {
     window.gtag?.("event", "payslip_generate", { action });
   };
 
@@ -324,6 +334,37 @@ export default function CaregiverPayslip() {
   const handlePrint = () => {
     trackGenerate("print");
     window.print();
+  };
+
+  const handleIcs = () => {
+    trackGenerate("ics");
+    const blob = new Blob([buildPaydayIcs(payday)], { type: "text/calendar" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "carepilot-payday.ics";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleConfirmLink = async () => {
+    trackGenerate("confirm_link");
+    const code = encodePayslipConfirm({ month, net: result.netPay, lang: language, name: name.trim() || undefined });
+    const url = `${window.location.origin}/tools/caregiver-payslip#confirm=${code}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setConfirmState("copied");
+      setTimeout(() => setConfirmState("idle"), 3000);
+    } catch {
+      window.prompt("複製這個確認連結傳給看護", url);
+    }
+  };
+
+  const handleConfirmDone = () => {
+    if (!incomingConfirm) return;
+    trackGenerate("confirm_done");
+    const code = encodePayslipConfirm({ ...incomingConfirm, done: true });
+    setDoneLink(`${window.location.origin}/tools/caregiver-payslip#confirm=${code}`);
   };
 
   const handleCopy = async () => {
@@ -359,6 +400,33 @@ export default function CaregiverPayslip() {
 
   return (
     <div>
+      {incomingConfirm && (
+        <section aria-label="薪資確認" className="print:hidden mb-8 border-t-2 border-ink pt-5">
+          {incomingConfirm.done ? (
+            <p className="text-[17px] font-semibold text-ink">
+              已確認收到：{incomingConfirm.month} 薪資實領 {money(incomingConfirm.net)}
+              {incomingConfirm.name ? `（${incomingConfirm.name}）` : ""}。這個月結清了。
+            </p>
+          ) : (
+            <div>
+              <p className="text-[17px] font-semibold text-ink">
+                薪資確認 Salary confirmation：{incomingConfirm.month} 實領 Net pay {money(incomingConfirm.net)}
+                {incomingConfirm.name ? `（${incomingConfirm.name}）` : ""}
+              </p>
+              <p className="text-[14px] text-apple-gray-600 mt-1">金額正確就點「已收到」，把回傳連結傳回給雇主。Sudah terima gaji, tekan tombol di bawah.</p>
+              {!doneLink ? (
+                <button type="button" onClick={handleConfirmDone} className="mt-3 min-h-[52px] px-6 rounded-md bg-teal-700 text-white text-[16px] font-semibold">
+                  已收到 Received
+                </button>
+              ) : (
+                <p className="mt-3 text-[14px] break-all">
+                  把這個連結傳回給雇主：<a className="text-teal-800 underline" href={doneLink}>{doneLink}</a>
+                </p>
+              )}
+            </div>
+          )}
+        </section>
+      )}
       <div className="grid lg:grid-cols-2 gap-10 items-start">
         {/* ===== 輸入區（不列印） ===== */}
         <div className="print:hidden">
@@ -761,6 +829,23 @@ export default function CaregiverPayslip() {
               <Icon name="chat" size={18} />
               傳到 LINE
             </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 mt-2 print:hidden">
+            <button type="button" onClick={handleConfirmLink} className="min-h-[52px] px-4 rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold active:bg-teal-50">
+              {confirmState === "copied" ? "確認連結已複製" : "產生確認連結給看護"}
+            </button>
+            <label className="inline-flex items-center gap-2 text-[14px] text-apple-gray-700">
+              每月
+              <select aria-label="發薪日" value={payday} onChange={(e) => setPayday(Number(e.target.value))} className="min-h-[52px] rounded-md border border-apple-gray-300 bg-white px-2 text-[15px]">
+                {[1, 5, 10, 15, 20, 25].map((d) => (
+                  <option key={d} value={d}>{d} 日</option>
+                ))}
+              </select>
+              發薪
+            </label>
+            <button type="button" onClick={handleIcs} className="min-h-[52px] px-4 rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold active:bg-teal-50">
+              加入手機行事曆提醒
+            </button>
           </div>
           {pdfState === "failed" && (
             <p className="text-[14px] text-red-700 mt-2 print:hidden">
