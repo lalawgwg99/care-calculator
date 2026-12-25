@@ -10,8 +10,13 @@ import {
   computePayslip,
   countSundays,
   formatMonthLabel,
+  NATIONALITY_LANGUAGE,
+  resolveNationality,
+  type CaregiverNationality,
+  type PaymentMethod,
   type PayslipLanguage,
 } from "@/lib/caregiverPayslip";
+import { downloadPayslipPdf } from "@/lib/payslipPdf";
 import { FOREIGN_CAREGIVER_2026 } from "@/lib/policyData";
 
 declare global {
@@ -22,10 +27,12 @@ declare global {
 
 const STORAGE_KEY = "carepilot_payslip_settings";
 
-const LANGUAGES: { value: PayslipLanguage; label: string }[] = [
-  { value: "id", label: "印尼文" },
-  { value: "vi", label: "越南文" },
-  { value: "en", label: "英文" },
+const NATIONALITIES: { value: CaregiverNationality; label: string }[] = [
+  { value: "id", label: "印尼" },
+  { value: "vn", label: "越南" },
+  { value: "ph", label: "菲律賓" },
+  { value: "th", label: "泰國" },
+  { value: "other", label: "其他（英文）" },
 ];
 
 function currentMonthValue(): string {
@@ -39,7 +46,12 @@ function money(n: number): string {
 
 interface SavedSettings {
   name?: string;
+  employerName?: string;
+  paymentMethod?: PaymentMethod;
+  roomBoardFee?: number;
   monthlyWage?: number;
+  nationality?: CaregiverNationality;
+  /** 舊版設定只存 language，讀取時對應回國籍 */
   language?: PayslipLanguage;
   nhiCopayEnabled?: boolean;
   bonusLabel?: string;
@@ -138,10 +150,15 @@ const labelClass = "block text-[14px] font-medium text-apple-gray-700 mb-1.5";
 export default function CaregiverPayslip() {
   const [month, setMonth] = useState(currentMonthValue);
   const [name, setName] = useState("");
+  const [employerName, setEmployerName] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("cash");
+  const [roomBoardFee, setRoomBoardFee] = useState(0);
+  const [pdfState, setPdfState] = useState<"idle" | "working" | "failed">("idle");
   const [monthlyWage, setMonthlyWage] = useState<number>(
     FOREIGN_CAREGIVER_2026.contractMonthlyWage,
   );
-  const [language, setLanguage] = useState<PayslipLanguage>("id");
+  const [nationality, setNationality] = useState<CaregiverNationality>("id");
+  const language: PayslipLanguage = NATIONALITY_LANGUAGE[nationality];
   const [restDaysWorked, setRestDaysWorked] = useState(0);
   const [annualLeaveCashDays, setAnnualLeaveCashDays] = useState(0);
   const [bonusAmount, setBonusAmount] = useState(0);
@@ -158,10 +175,14 @@ export default function CaregiverPayslip() {
       if (raw) {
         const saved = JSON.parse(raw) as SavedSettings;
         if (typeof saved.name === "string") setName(saved.name);
+        if (typeof saved.employerName === "string") setEmployerName(saved.employerName);
+        if (saved.paymentMethod === "cash" || saved.paymentMethod === "bank")
+          setPaymentMethod(saved.paymentMethod);
+        if (typeof saved.roomBoardFee === "number" && saved.roomBoardFee >= 0)
+          setRoomBoardFee(saved.roomBoardFee);
         if (typeof saved.monthlyWage === "number" && saved.monthlyWage > 0)
           setMonthlyWage(saved.monthlyWage);
-        if (saved.language === "id" || saved.language === "vi" || saved.language === "en")
-          setLanguage(saved.language);
+        setNationality(resolveNationality(saved));
         if (typeof saved.nhiCopayEnabled === "boolean")
           setNhiCopayEnabled(saved.nhiCopayEnabled);
         if (typeof saved.bonusLabel === "string") setBonusLabel(saved.bonusLabel);
@@ -179,7 +200,11 @@ export default function CaregiverPayslip() {
     try {
       const settings: SavedSettings = {
         name,
+        employerName,
+        paymentMethod,
+        roomBoardFee,
         monthlyWage,
+        nationality,
         language,
         nhiCopayEnabled,
         bonusLabel,
@@ -191,7 +216,11 @@ export default function CaregiverPayslip() {
     }
   }, [
     name,
+    employerName,
+    paymentMethod,
+    roomBoardFee,
     monthlyWage,
+    nationality,
     language,
     nhiCopayEnabled,
     bonusLabel,
@@ -208,6 +237,7 @@ export default function CaregiverPayslip() {
           bonusAmount,
           bonusLabel,
           nhiCopayEnabled,
+          roomBoardFee,
         },
         language,
       ),
@@ -218,6 +248,7 @@ export default function CaregiverPayslip() {
       bonusAmount,
       bonusLabel,
       nhiCopayEnabled,
+      roomBoardFee,
       language,
     ],
   );
@@ -237,11 +268,37 @@ export default function CaregiverPayslip() {
     return countSundays(Number(match[1]), Number(match[2]));
   }, [month]);
 
-  const payslipText = buildPayslipText({ monthValue: month, name, language, result });
+  const payslipText = buildPayslipText({
+    monthValue: month,
+    name,
+    language,
+    result,
+    paymentMethod,
+    employerName,
+  });
   const lineShareUrl = `https://line.me/R/msg/text/?${encodeURIComponent(payslipText)}`;
 
-  const trackGenerate = (action: "print" | "copy" | "line") => {
+  const trackGenerate = (action: "print" | "copy" | "line" | "pdf") => {
     window.gtag?.("event", "payslip_generate", { action });
+  };
+
+  const handlePdf = async () => {
+    trackGenerate("pdf");
+    setPdfState("working");
+    try {
+      await downloadPayslipPdf({
+        monthValue: month,
+        name,
+        employerName,
+        language,
+        paymentMethod,
+        result,
+      });
+      setPdfState("idle");
+    } catch {
+      setPdfState("failed");
+      setTimeout(() => setPdfState("idle"), 4000);
+    }
   };
 
   const handlePrint = () => {
@@ -334,16 +391,57 @@ export default function CaregiverPayslip() {
               />
             </div>
             <div className="mt-4">
-              <span className={labelClass}>薪資單語言（中文＋一種外文）</span>
-              <div className="grid grid-cols-3 gap-2" role="group" aria-label="薪資單語言">
-                {LANGUAGES.map((l) => (
+              <label htmlFor="payslip-employer" className={labelClass}>
+                雇主名稱（選填）
+              </label>
+              <input
+                id="payslip-employer"
+                type="text"
+                className={inputClass}
+                value={employerName}
+                placeholder="例：陳小明"
+                onChange={(e) => setEmployerName(e.target.value)}
+              />
+            </div>
+            <div className="mt-4">
+              <span className={labelClass}>工資給付方式</span>
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label="工資給付方式">
+                {(
+                  [
+                    { value: "cash", label: "現金" },
+                    { value: "bank", label: "匯款" },
+                  ] as { value: PaymentMethod; label: string }[]
+                ).map((m) => (
+                  <button
+                    key={m.value}
+                    type="button"
+                    aria-pressed={paymentMethod === m.value}
+                    onClick={() => setPaymentMethod(m.value)}
+                    className={`min-h-[48px] rounded-md border text-[15px] font-semibold transition-colors ${
+                      paymentMethod === m.value
+                        ? "bg-teal-700 border-teal-700 text-white"
+                        : "bg-white border-apple-gray-300 text-apple-gray-700 active:bg-teal-50"
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-[13px] text-apple-gray-500 mt-2">
+                法規預設現金直接給付；改匯款要另外留匯款證明給看護、自己保存一份。
+              </p>
+            </div>
+            <div className="mt-4">
+              <span className={labelClass}>看護國籍（薪資單自動中文＋母語）</span>
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label="看護國籍">
+                {NATIONALITIES.map((l) => (
                   <button
                     key={l.value}
                     type="button"
-                    aria-pressed={language === l.value}
-                    onClick={() => setLanguage(l.value)}
+                    aria-pressed={nationality === l.value}
+                    onClick={() => setNationality(l.value)}
                     className={`min-h-[48px] rounded-md border text-[15px] font-semibold transition-colors ${
-                      language === l.value
+                      nationality === l.value
                         ? "bg-teal-700 border-teal-700 text-white"
                         : "bg-white border-apple-gray-300 text-apple-gray-700 active:bg-teal-50"
                     }`}
@@ -423,6 +521,24 @@ export default function CaregiverPayslip() {
               checked={nhiCopayEnabled}
               onChange={setNhiCopayEnabled}
             />
+            <div className="mt-4">
+              <label htmlFor="payslip-room-board" className={labelClass}>
+                膳宿費（元，選填）
+              </label>
+              <input
+                id="payslip-room-board"
+                type="number"
+                inputMode="numeric"
+                min={0}
+                className={inputClass}
+                value={roomBoardFee || ""}
+                placeholder="0"
+                onChange={(e) => setRoomBoardFee(parseMoney(e.target.value))}
+              />
+              <p className="text-[13px] text-apple-gray-500 mt-2">
+                家庭看護實務上不宜扣膳宿費，勞動契約有約定才填，沒有就留 0。
+              </p>
+            </div>
             <p className="text-[13px] text-apple-gray-500 mt-3 leading-relaxed">
               仲介服務費、貸款、體檢費都不能從看護薪水代扣——勞動部明定不可代扣，
               扣了算未全額給付工資，可罰 6–30 萬元並廢止聘僱許可。看護付給仲介的
@@ -526,9 +642,24 @@ export default function CaregiverPayslip() {
               </div>
             </div>
 
+            <div className="mt-4 text-[14px]">
+              {labels.paymentMethod.zh} {labels.paymentMethod[language]}：
+              <span className="font-semibold">
+                {paymentMethod === "bank"
+                  ? `${labels.bankTransfer.zh} ${labels.bankTransfer[language]}`
+                  : `${labels.cash.zh} ${labels.cash[language]}`}
+              </span>
+              {employerName.trim() && (
+                <span className="block mt-1">
+                  {labels.employer.zh} {labels.employer[language]}：
+                  <span className="font-semibold">{employerName.trim()}</span>
+                </span>
+              )}
+            </div>
+
             <div className="mt-4 print:hidden">
               <p className="text-[16px] font-medium text-apple-gray-900 leading-relaxed" data-testid="payslip-judgment">
-                這個月實領 {money(result.netPay)}，印出來兩邊簽名，這個月就結清了。
+                這個月實領 {money(result.netPay)}，下載 PDF 或印出來兩邊簽名，這個月就結清了。
               </p>
               <p className="text-[13px] text-apple-gray-500 leading-relaxed mt-1" data-testid="payslip-assumption">
                 以月薪 {money(monthlyWage)}、休假未休 {restDaysWorked} 天
@@ -548,13 +679,27 @@ export default function CaregiverPayslip() {
                 <div className="border-b border-black h-10" />
               </div>
             </div>
+
+            <p className="mt-6 text-[12px] leading-relaxed text-apple-gray-500 print:text-black">
+              {labels.retentionNote.zh}
+              <span className="block">{labels.retentionNote[language]}</span>
+            </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 mt-4 print:hidden">
+          <div className="grid grid-cols-2 gap-2 mt-4 print:hidden">
+            <button
+              type="button"
+              onClick={handlePdf}
+              disabled={pdfState === "working"}
+              className="min-h-[52px] rounded-md bg-teal-700 hover:bg-teal-800 disabled:opacity-60 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2"
+            >
+              <Icon name="download" size={18} />
+              {pdfState === "working" ? "產生中…" : "下載 PDF"}
+            </button>
             <button
               type="button"
               onClick={handlePrint}
-              className="min-h-[52px] rounded-md bg-teal-700 hover:bg-teal-800 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2"
+              className="min-h-[52px] rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5 px-2 active:bg-teal-50"
             >
               <Icon name="printer" size={18} />
               列印簽收
@@ -578,6 +723,11 @@ export default function CaregiverPayslip() {
               傳到 LINE
             </a>
           </div>
+          {pdfState === "failed" && (
+            <p className="text-[14px] text-red-700 mt-2 print:hidden">
+              PDF 產生失敗，改用「列印簽收」存成 PDF。
+            </p>
+          )}
           {copyState === "failed" && (
             <p className="text-[14px] text-red-700 mt-2 print:hidden">
               複製被瀏覽器擋下了，改用「列印簽收」存成 PDF，或截圖傳給家人。

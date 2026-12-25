@@ -52,6 +52,13 @@ const PATHS: Record<string, React.ReactNode> = {
       <path d="M9.5 11h5M9.5 14.5h5M9.5 18h3" />
     </>
   ),
+  download: (
+    <>
+      <path d="M12 3v12" />
+      <path d="M6.5 10.5 12 16l5.5-5.5" />
+      <path d="M4 20h16" />
+    </>
+  ),
   check: <path d="M4.5 12.5l5 5 10-11" />,
   info: (
     <>

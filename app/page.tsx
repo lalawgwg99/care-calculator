@@ -42,6 +42,7 @@ import FAQ from "@/components/FAQ";
 import QuickWizard, { type WizardProgress } from "@/components/QuickWizard";
 import CaregiverTips from "@/components/CaregiverTips";
 import HeroAmbientVideo from "@/components/HeroAmbientVideo";
+import { HOT_TOPICS } from "@/constants/hotTopics";
 import EmergencyAccordion from "@/components/EmergencyAccordion";
 
 type WizardStep = 'landing' | 'pathway' | 'cart' | 'report';
@@ -283,6 +284,22 @@ export default function Home() {
         </div>
         <div className="mt-8 lg:mt-0 lg:col-span-5">
           <HeroAmbientVideo />
+        </div>
+      </section>
+
+      {/* ====== 本週大事熱點條：細列無框，內容改 constants/hotTopics.ts ====== */}
+      <section aria-label="本週大事" className="max-w-3xl lg:max-w-6xl mx-auto px-4">
+        <div className="border-t border-hairline py-1 flex flex-col sm:flex-row sm:flex-wrap sm:gap-x-8">
+          {HOT_TOPICS.map((topic) => (
+            <Link
+              key={topic.href}
+              href={topic.href}
+              className="inline-flex items-center gap-2 min-h-[44px] text-[15px] font-medium text-ink hover:text-brand transition-colors"
+            >
+              <span className="text-[13px] text-ink2 tabular-nums">{topic.date}</span>
+              <span>{topic.title} →</span>
+            </Link>
+          ))}
         </div>
       </section>
 

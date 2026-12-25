@@ -33,7 +33,45 @@ export const AGENCY_FEE_CAPS = {
   thirdYearOnward: 1500,
 } as const;
 
-export type PayslipLanguage = "id" | "vi" | "en";
+export type PayslipLanguage = "id" | "vi" | "tl" | "th" | "en";
+
+/** 看護國籍選項（介面選國籍，薪資單語言自動對應） */
+export type CaregiverNationality = "id" | "vn" | "ph" | "th" | "other";
+
+export const NATIONALITY_LANGUAGE: Record<CaregiverNationality, PayslipLanguage> = {
+  id: "id", // 印尼 → 印尼文
+  vn: "vi", // 越南 → 越南文
+  ph: "tl", // 菲律賓 → 菲律賓文（Tagalog）
+  th: "th", // 泰國 → 泰文
+  other: "en", // 其他 → 英文
+};
+
+/**
+ * 從儲存設定還原國籍：新版存 nationality，舊版只存 language（id/vi/en）。
+ * 舊值對應回國籍選項，不讓使用者設定消失；無法辨識回印尼（最大宗）。
+ */
+export function resolveNationality(saved: {
+  nationality?: string;
+  language?: string;
+}): CaregiverNationality {
+  if (
+    saved.nationality === "id" ||
+    saved.nationality === "vn" ||
+    saved.nationality === "ph" ||
+    saved.nationality === "th" ||
+    saved.nationality === "other"
+  ) {
+    return saved.nationality;
+  }
+  if (saved.language === "vi") return "vn";
+  if (saved.language === "tl") return "ph";
+  if (saved.language === "th") return "th";
+  if (saved.language === "en") return "other";
+  return "id";
+}
+
+/** 工資給付方式（第 66 條明細表法定欄位） */
+export type PaymentMethod = "cash" | "bank";
 
 export interface PayslipInput {
   /** 約定月薪 */
@@ -48,6 +86,11 @@ export interface PayslipInput {
   bonusLabel: string;
   /** 是否扣健保自付 $458 */
   nhiCopayEnabled: boolean;
+  /**
+   * 膳宿費（第 66 條應負擔項目之一），預設 0。
+   * 家庭看護實務上不宜扣膳宿費，契約有約定才填。
+   */
+  roomBoardFee?: number;
 }
 
 export interface PayslipLine {
@@ -73,69 +116,165 @@ export interface PayslipResult {
   netPay: number;
 }
 
-/** 雙語項目名稱：中文固定，外文依移工母語三選一 */
+/** 雙語項目名稱：中文固定，外文依國籍五選一（印尼/越南/菲律賓/泰文/英文）
+ * 泰文比照勞動力發展署中泰對照範本用詞（健保列加註ประกันสุขภาพ求清楚）；
+ * 菲律賓文無官方範本，用正式書面 Tagalog。 */
 export const PAYSLIP_LABELS: Record<
   string,
-  { zh: string; id: string; vi: string; en: string }
+  { zh: string; id: string; vi: string; tl: string; th: string; en: string }
 > = {
   title: {
     zh: "薪資明細",
     id: "Rincian gaji",
     vi: "Bảng lương",
+    tl: "Detalye ng Sahod",
+    th: "รายละเอียดเงินเดือน",
     en: "Payslip",
   },
-  month: { zh: "薪資月份", id: "Bulan gaji", vi: "Tháng lương", en: "Pay month" },
-  name: { zh: "姓名", id: "Nama", vi: "Họ tên", en: "Name" },
+  month: {
+    zh: "薪資月份",
+    id: "Bulan gaji",
+    vi: "Tháng lương",
+    tl: "Buwan ng sahod",
+    th: "เดือนที่จ่ายเงินเดือน",
+    en: "Pay month",
+  },
+  name: {
+    zh: "姓名",
+    id: "Nama",
+    vi: "Họ tên",
+    tl: "Pangalan",
+    th: "ชื่อ",
+    en: "Name",
+  },
   basicSalary: {
     zh: "基本薪資",
     id: "Gaji pokok",
     vi: "Lương cơ bản",
+    tl: "Batayang sahod",
+    th: "เงินเดือนพื้นฐาน",
     en: "Basic salary",
   },
   overtime: {
     zh: "加班費（休假未休）",
     id: "Uang lembur",
     vi: "Tiền tăng ca",
+    tl: "Bayad sa overtime",
+    th: "ค่าล่วงเวลา",
     en: "Overtime pay",
   },
   annualLeave: {
     zh: "特休未休折現",
     id: "Uang cuti tahunan",
     vi: "Tiền phép năm chưa nghỉ",
+    tl: "Bayad sa hindi nagamit na taunang bakasyon",
+    th: "ค่าวันลาพักร้อนที่ไม่ได้ใช้",
     en: "Unused annual leave pay",
   },
-  bonus: { zh: "獎金/其他加項", id: "Bonus/lainnya", vi: "Thưởng/khác", en: "Bonus/other" },
+  bonus: {
+    zh: "獎金/其他加項",
+    id: "Bonus/lainnya",
+    vi: "Thưởng/khác",
+    tl: "Bonus/iba pa",
+    th: "โบนัส/อื่น ๆ",
+    en: "Bonus/other",
+  },
   nhi: {
     zh: "健保自付",
     id: "Iuran asuransi kesehatan",
     vi: "Phí bảo hiểm y tế",
+    tl: "Kontribusyon sa health insurance",
+    th: "ค่าประกันสุขภาพ",
     en: "Health insurance",
   },
   grossPay: {
     zh: "應領合計",
     id: "Total penghasilan",
     vi: "Tổng thu nhập",
+    tl: "Kabuuang kita",
+    th: "รายได้รวม",
     en: "Gross pay",
   },
   totalDeductions: {
     zh: "扣款合計",
     id: "Total potongan",
     vi: "Tổng khấu trừ",
+    tl: "Kabuuang bawas",
+    th: "รายการหักรวม",
     en: "Total deductions",
   },
   netPay: {
     zh: "實領金額",
     id: "Jumlah diterima",
     vi: "Số tiền thực nhận",
+    tl: "Netong sahod na natanggap",
+    th: "เงินเดือนสุทธิที่ได้รับ",
     en: "Net pay",
+  },
+  roomBoard: {
+    zh: "膳宿費",
+    id: "Biaya makan & tempat tinggal",
+    vi: "Tiền ăn ở",
+    tl: "Bayad sa pagkain at tirahan",
+    th: "ค่าอาหารและที่พัก",
+    en: "Room & board",
+  },
+  paymentMethod: {
+    zh: "工資給付方式",
+    id: "Cara pembayaran gaji",
+    vi: "Hình thức trả lương",
+    tl: "Paraan ng pagbabayad ng sahod",
+    th: "วิธีการจ่ายเงินเดือน",
+    en: "Payment method",
+  },
+  cash: {
+    zh: "現金",
+    id: "Tunai",
+    vi: "Tiền mặt",
+    tl: "Cash",
+    th: "เงินสด",
+    en: "Cash",
+  },
+  bankTransfer: {
+    zh: "匯款",
+    id: "Transfer bank",
+    vi: "Chuyển khoản",
+    tl: "Paglilipat sa bangko",
+    th: "โอนผ่านธนาคาร",
+    en: "Bank transfer",
+  },
+  employer: {
+    zh: "雇主名稱",
+    id: "Nama majikan",
+    vi: "Tên chủ sử dụng",
+    tl: "Pangalan ng employer",
+    th: "ชื่อนายจ้าง",
+    en: "Employer",
+  },
+  retentionNote: {
+    zh: "本明細表交移工收存，雇主自行保存五年。",
+    id: "Rincian gaji ini diberikan kepada pekerja untuk disimpan; majikan menyimpan salinannya selama 5 tahun.",
+    vi: "Bảng lương này giao cho người lao động lưu giữ; chủ sử dụng lưu một bản trong 5 năm.",
+    tl: "Ang detalye ng sahod na ito ay ibinibigay sa manggagawa upang itago; magtatago ang employer ng kopya sa loob ng 5 taon.",
+    th: "รายละเอียดเงินเดือนนี้มอบให้ลูกจ้างเก็บไว้ นายจ้างเก็บสำเนาไว้ 5 ปี",
+    en: "This payslip is given to the worker to keep; the employer keeps a copy for 5 years.",
   },
   signature: {
     zh: "簽收",
     id: "Tanda tangan",
     vi: "Chữ ký",
+    tl: "Lagda",
+    th: "ลายเซ็น",
     en: "Signature",
   },
-  date: { zh: "日期", id: "Tanggal", vi: "Ngày", en: "Date" },
+  date: {
+    zh: "日期",
+    id: "Tanggal",
+    vi: "Ngày",
+    tl: "Petsa",
+    th: "วันที่",
+    en: "Date",
+  },
 };
 
 function clampNonNegative(value: number): number {
@@ -196,6 +335,10 @@ export function computePayslip(
   const deductions: PayslipLine[] = [];
   if (input.nhiCopayEnabled) {
     deductions.push(line("nhi", WORKER_NHI_MONTHLY_COPAY));
+  }
+  const roomBoardFee = clampNonNegative(input.roomBoardFee ?? 0);
+  if (roomBoardFee > 0) {
+    deductions.push(line("roomBoard", roomBoardFee));
   }
 
   const grossPay = earnings.reduce((sum, l) => sum + l.amount, 0);
@@ -272,8 +415,11 @@ export function buildPayslipText(args: {
   name: string;
   language: PayslipLanguage;
   result: PayslipResult;
+  paymentMethod?: PaymentMethod;
+  employerName?: string;
 }): string {
   const { monthValue, name, language, result } = args;
+  const paymentMethod = args.paymentMethod ?? "cash";
   const money = (n: number) => `$${n.toLocaleString()}`;
   const lines: string[] = [
     `${PAYSLIP_LABELS.title.zh} ${PAYSLIP_LABELS.title[language]}`,
@@ -281,6 +427,11 @@ export function buildPayslipText(args: {
   ];
   if (name.trim()) {
     lines.push(`${PAYSLIP_LABELS.name.zh} ${PAYSLIP_LABELS.name[language]}：${name.trim()}`);
+  }
+  if (args.employerName?.trim()) {
+    lines.push(
+      `${PAYSLIP_LABELS.employer.zh} ${PAYSLIP_LABELS.employer[language]}：${args.employerName.trim()}`,
+    );
   }
   lines.push("—");
   for (const l of result.earnings) {
@@ -294,6 +445,13 @@ export function buildPayslipText(args: {
   lines.push("—");
   lines.push(
     `${PAYSLIP_LABELS.netPay.zh} ${PAYSLIP_LABELS.netPay[language]}：${money(result.netPay)}`,
+  );
+  const methodKey = paymentMethod === "bank" ? "bankTransfer" : "cash";
+  lines.push(
+    `${PAYSLIP_LABELS.paymentMethod.zh} ${PAYSLIP_LABELS.paymentMethod[language]}：${PAYSLIP_LABELS[methodKey].zh} ${PAYSLIP_LABELS[methodKey][language]}`,
+  );
+  lines.push(
+    `${PAYSLIP_LABELS.retentionNote.zh} ${PAYSLIP_LABELS.retentionNote[language]}`,
   );
   lines.push(`這個月實領 ${money(result.netPay)}，簽收後這個月就結清了。`);
   return lines.join("\n");
