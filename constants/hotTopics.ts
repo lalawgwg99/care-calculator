@@ -11,8 +11,8 @@ export interface HotTopic {
 
 export const HOT_TOPICS: HotTopic[] = [
   {
-    date: "12/25",
-    title: "本週大事：空窗期修法草案將出爐，替代人力 1 月試辦",
+    date: "12/27",
+    title: "本週大事：衛福部研議放寬外看家庭長照給付，未定案先看懂",
     href: "/blog/foreign-caregiver-gap-period",
   },
   {
