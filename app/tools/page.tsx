@@ -86,6 +86,12 @@ const TOOL_GROUPS = [
     iconBg: "bg-teal-100",
     tools: [
       {
+        href: "/tools/institution-fees",
+        icon: "coins" as IconName,
+        title: "機構月費行情",
+        desc: "縣市收費標準對照、問價清單，補助扣完自付先算",
+      },
+      {
         href: "/tools/care-report",
         icon: "doc" as IconName,
         title: "免費照顧報告書",

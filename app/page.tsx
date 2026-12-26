@@ -482,6 +482,7 @@ export default function Home() {
             { href: "/tools/caregiver-payslip", icon: "receipt", label: "外籍看護薪資單產生器", desc: "每月發薪填天數，雙語明細印出來簽收" },
             { href: "/tools/family-split", icon: "users", label: "照顧費家人分攤", desc: "過年聚齊先講好比例，結算表傳家族群組" },
             { href: "https://taicalc.com/care/institution-subsidy", icon: "coins", label: "住宿機構補助試算", desc: "選資格、月費和月數，算每年補助" },
+            { href: "/tools/institution-fees", icon: "coins", label: "機構月費行情", desc: "縣市收費標準對照、問價清單先抓預算" },
             { href: "https://taicalc.com/care/home-vs-institution", icon: "scale", label: "在宅 vs 機構總成本比較", desc: "兩邊每月實付並排比" },
           ] as { href: string; icon: IconName; label: string; desc: string }[]).map((tool) => (
             <Link
