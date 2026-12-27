@@ -16,6 +16,16 @@ export const metadata: Metadata = {
   },
   description: "台灣長照 3.0 補助試算：輸入 CMS 1-8 級和收入身分，算出政府補助和每月自付，比較居家、日照、外看、機構四種照顧方式。",
   keywords: ["長照", "長照補助", "長照2.0", "長照3.0", "CMS等級", "居家照顧", "外籍看護", "住宿式機構", "日間照顧", "長照試算", "政府補助", "1966", "長照四包錢", "喘息服務", "輔具補助"],
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   authors: [{ name: "CarePilot 團隊" }],
   creator: "CarePilot 長照領航員",
   publisher: "CarePilot 長照領航員",
@@ -123,9 +133,6 @@ export default function RootLayout({
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
 
-        {/* Favicon and app icons */}
-        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
         {/* Primary structured data */}
         <script
