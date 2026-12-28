@@ -67,7 +67,7 @@ export default function InstitutionFeesPage() {
       <InstitutionFees />
 
       <section className="mt-14 max-w-3xl" aria-label="下一步">
-        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">算完預算，接著做兩件事</h2>
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">算完預算，接著做這幾件事</h2>
         <Link href="https://taicalc.com/care/institution-subsidy" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
           <span className="flex-1 min-w-0">
             <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">住宿機構補助試算</span>
@@ -79,6 +79,27 @@ export default function InstitutionFeesPage() {
           <span className="flex-1 min-w-0">
             <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">照顧費家人分攤</span>
             <span className="block text-[13px] text-apple-gray-500">機構月費兄弟姊妹怎麼分，結算表傳家族群組</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/daycare-cost-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">日照每月自付多少</span>
+            <span className="block text-[13px] text-apple-gray-500">不住機構，白天去日照中心一個月多少</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/ltc-tax-deduction-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">機構費用報稅怎麼扣</span>
+            <span className="block text-[13px] text-apple-gray-500">長照扣除額申報文件與常見錯誤</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/tools/care-report" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">出院前先做一份照顧報告書</span>
+            <span className="block text-[13px] text-apple-gray-500">把照顧需求整理成一份，給機構與家人看</span>
           </span>
           <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
         </Link>

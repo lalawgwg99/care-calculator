@@ -207,6 +207,30 @@ export default function CaregiverPayslipPage() {
         </Link>
         ，先講好比例、結算表傳家族群組。
       </p>
+            <section className="mt-12 print:hidden max-w-3xl" aria-label="延伸閱讀">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">發薪前，先看這三篇</h2>
+        <Link href="/blog/foreign-caregiver-payslip-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">薪資單必備欄位與範例</span>
+            <span className="block text-[13px] text-apple-gray-500">法定義務有哪些，範例照著寫</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/foreign-caregiver-salary-table" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">三種月薪實領對照表</span>
+            <span className="block text-[13px] text-apple-gray-500">月薪不同，實領與總支出差多少</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/foreign-caregiver-overtime-pay" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">加班費一天怎麼算</span>
+            <span className="block text-[13px] text-apple-gray-500">休假日加班的算法與常見錯誤</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+      </section>
       <SourceList />
     </main>
   );

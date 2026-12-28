@@ -222,6 +222,30 @@ export default function FamilySplitPage() {
         </ol>
       </section>
 
+            <section className="mt-12 max-w-3xl" aria-label="延伸閱讀">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">分攤前，先把總額算清楚</h2>
+        <Link href="/blog/foreign-caregiver-employer-costs" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">雇主每月總支出先算清楚</span>
+            <span className="block text-[13px] text-apple-gray-500">請外籍看護每月固定支出逐項拆</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/tools/institution-fees" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">住機構行情與問價清單</span>
+            <span className="block text-[13px] text-apple-gray-500">各縣市收費標準與問價十項清單</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/ltc-tax-deduction-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">分攤完，報稅誰申報</span>
+            <span className="block text-[13px] text-apple-gray-500">長照扣除額誰申報先講好</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+      </section>
       <SourceList />
     </main>
   );
