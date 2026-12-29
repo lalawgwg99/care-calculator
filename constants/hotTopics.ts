@@ -11,13 +11,13 @@ export interface HotTopic {
 
 export const HOT_TOPICS: HotTopic[] = [
   {
-    date: "12/27",
-    title: "本週大事：衛福部研議放寬外看家庭長照給付，未定案先看懂",
+    date: "12/29",
+    title: "本週大事：重症家庭增聘第 2 名看護預告修法，1 月中旬上路先算錢",
     href: "/blog/foreign-caregiver-gap-period",
   },
   {
-    date: "12/23",
-    title: "2027 最低工資，看護薪水要漲嗎",
-    href: "/blog/foreign-caregiver-minimum-wage-2027",
+    date: "12/27",
+    title: "衛福部研議放寬外看家庭長照給付，未定案先看懂",
+    href: "/blog/foreign-caregiver-gap-period",
   },
 ];
