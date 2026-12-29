@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import CareReport from "@/components/CareReport";
 import type { Metadata } from "next";
@@ -42,6 +43,30 @@ export default function CareReportPage() {
       </div>
 
       <CareReport />
+      <section className="mt-12 max-w-3xl print:hidden" aria-label="延伸閱讀">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">報告書填完，接著看這三件</h2>
+        <Link href="/tools/institution-fees" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">機構月費行情先看</span>
+            <span className="block text-[13px] text-apple-gray-500">各縣市收費標準與問價十項清單</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/blog/cms-level-assessment-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">CMS 等級怎麼判定</span>
+            <span className="block text-[13px] text-apple-gray-500">失能等級決定補助額度，評估看什麼</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+        <Link href="/tools/family-split" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">費用家人怎麼分</span>
+            <span className="block text-[13px] text-apple-gray-500">兄弟姊妹分攤比例與金額一次算清</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
+      </section>
     </main>
   );
 }

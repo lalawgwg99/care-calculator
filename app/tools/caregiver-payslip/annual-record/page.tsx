@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import EmployerDocTool from "@/components/EmployerDocTool";
 import SourceList from "@/components/SourceList";
@@ -58,6 +59,16 @@ export default function Page() {
             </details>
           ))}
         </div>
+      </section>
+      <section className="mt-12 max-w-3xl print:hidden" aria-label="延伸閱讀">
+        <h2 className="text-[20px] font-bold text-apple-gray-900 mb-2">紀錄保存的規定</h2>
+        <Link href="/blog/foreign-caregiver-payslip-guide" className="flex items-center gap-4 min-h-[64px] border-b border-apple-gray-200 group">
+          <span className="flex-1 min-w-0">
+            <span className="block text-[16px] font-semibold text-apple-gray-900 group-hover:text-teal-700">薪資明細保存五年的規定</span>
+            <span className="block text-[13px] text-apple-gray-500">薪資單必備欄位與範例</span>
+          </span>
+          <span className="text-apple-gray-400 text-[20px]" aria-hidden="true">›</span>
+        </Link>
       </section>
       <SourceList />
     </main>
