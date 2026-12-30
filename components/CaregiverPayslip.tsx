@@ -484,6 +484,11 @@ export default function CaregiverPayslip() {
             <p className="text-[13px] text-apple-gray-500 mt-2">
               家事移工月薪下限 $20,000（勞動力發展署）。契約約定更高就填契約金額。
             </p>
+            {monthlyWage > 0 && monthlyWage < 20000 && (
+              <p role="alert" className="text-[14px] font-medium text-red-700 mt-2">
+                你填的月薪低於法定下限 $20,000，低於下限的約定無效，實領會被認定未全額給付。請改填契約金額（至少 $20,000）。
+              </p>
+            )}
             <div className="mt-4">
               <label htmlFor="payslip-name" className={labelClass}>
                 看護姓名（選填）
@@ -577,6 +582,15 @@ export default function CaregiverPayslip() {
               max={6}
               onChange={setRestDaysWorked}
             />
+            {sundays !== null && sundays > 0 && restDaysWorked !== sundays && (
+              <button
+                type="button"
+                onClick={() => setRestDaysWorked(Math.min(6, sundays))}
+                className="min-h-[48px] px-4 mt-1 rounded-md border border-teal-700 text-teal-800 bg-white text-[15px] font-semibold active:bg-teal-50"
+              >
+                整月未休，一鍵帶入 {sundays} 天
+              </button>
+            )}
             <Stepper
               label="特休未休折現天數"
               hint="特休沒休完、換成錢給他時填，沒有就 0。"
@@ -938,6 +952,26 @@ export default function CaregiverPayslip() {
           </p>
         </div>
       </section>
+
+      {/* 手機底部固定列：填到哪都看得到實領、一鍵下載，不用捲回預覽 */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden print:hidden bg-white/95 backdrop-blur border-t border-apple-gray-300 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-3 max-w-xl mx-auto">
+          <div className="min-w-0">
+            <div className="text-[12px] text-apple-gray-500 leading-tight">這個月實領</div>
+            <div className="text-[24px] leading-tight font-bold text-teal-700 tabular-nums">{money(result.netPay)}</div>
+          </div>
+          <button
+            type="button"
+            onClick={handlePdf}
+            disabled={pdfState === "working"}
+            className="flex-1 min-h-[52px] rounded-md bg-teal-700 disabled:opacity-60 text-white text-[16px] font-semibold inline-flex items-center justify-center gap-1.5"
+          >
+            <Icon name="download" size={18} />
+            {pdfState === "working" ? "產生中…" : "下載 PDF"}
+          </button>
+        </div>
+      </div>
+      <div className="h-24 lg:hidden print:hidden" aria-hidden="true" />
 
       {/* ===== 雇主文件包 ===== */}
       <section aria-label="雇主文件包" className="mt-12 print:hidden">
