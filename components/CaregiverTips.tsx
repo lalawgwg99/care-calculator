@@ -31,9 +31,6 @@ export default function CaregiverTips() {
         <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
           <span className="text-brand"><Icon name="heart" size={26} /></span> 給照顧者的提醒
         </h2>
-        <p className="text-[15px] text-ink2 mb-5">
-          喘息、支持、記帳，挑你現在需要的看。
-        </p>
 
         {/* 1925 安心專線 */}
         <a

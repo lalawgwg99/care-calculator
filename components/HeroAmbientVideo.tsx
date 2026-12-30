@@ -55,9 +55,6 @@ export default function HeroAmbientVideo() {
           </>
         )}
       </video>
-      <figcaption className="mt-3 text-[14px] text-ink2">
-        照顧，是每天陪在身邊的小事。錢的部分，先算清楚，心裡就有底。
-      </figcaption>
     </figure>
   );
 }

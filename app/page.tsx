@@ -263,9 +263,7 @@ export default function Home() {
           發薪那天、看護休假、<br />家人分錢，先算清楚就不吵
         </h1>
         <p className="text-[17px] sm:text-[19px] text-ink2 leading-relaxed max-w-xl mb-7 animation-fade-in">
-          照顧長輩最容易吵的，就是錢沒先算清楚。回答 3 個問題，30 秒算給你看：
-          政府每月補助多少、你家要自己貼多少，在家顧、白天去日照、住機構、請外看，
-          四種方式一次比清楚。
+          回答 3 個問題，30 秒算出政府補助多少、你家要貼多少。
         </p>
         <button
           onClick={scrollToCalculator}
@@ -293,11 +291,11 @@ export default function Home() {
         <div className="grid sm:grid-cols-2 gap-x-10">
           <Link href="/tools/caregiver-payslip" className="block border-t-2 border-ink py-5 group">
             <span className="block text-[22px] font-bold text-ink group-hover:text-brand transition-colors">雙語薪資單 PDF →</span>
-            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">選國籍自動出印尼、越南、菲律賓、泰文對照，實領自動算，30 秒下載簽收。免費、免註冊。</span>
+            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">選國籍自動出印尼、越南、菲律賓、泰文對照，實領自動算，30 秒下載簽收。</span>
           </Link>
           <Link href="/tools/family-split" className="block border-t-2 border-ink py-5 group">
             <span className="block text-[22px] font-bold text-ink group-hover:text-brand transition-colors">照顧費家人分攤 →</span>
-            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">兄弟姊妹比例先講好，結算表傳家族群組，誰給誰多少一清二楚。免費、免註冊。</span>
+            <span className="block mt-1 text-[15px] leading-relaxed text-ink2">兄弟姊妹比例先講好，結算表傳家族群組，誰給誰多少一清二楚。</span>
           </Link>
         </div>
       </section>
@@ -318,26 +316,9 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ====== 痛點原話＋三步驟（學 CareCash 入口） ====== */}
-      <section aria-label="雇主常見煩惱" className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-8">
-        <h2 className="text-[24px] font-bold tracking-tight text-ink mb-3">這些話，你是不是也講過</h2>
-        <div className="grid sm:grid-cols-3 gap-x-8">
-          {[
-            { quote: "「發薪那天最怕算錯，少給怕被申訴，多給又心疼。」", href: "/tools/caregiver-payslip", cta: "雙語薪資單，30 秒出 PDF" },
-            { quote: "「菜錢給了多少、還剩多少，兄弟姊妹各說各話。」", href: "/tools/family-split", cta: "分攤結算表，傳家族群組" },
-            { quote: "「看護星期日到底休了沒？沒記下來，月底吵不清。」", href: "/tools/caregiver-payslip/rest-record", cta: "休假紀錄表，雙方簽名" },
-          ].map((item) => (
-            <div key={item.href} className="border-t border-hairline py-4">
-              <p className="text-[16px] leading-relaxed text-ink">{item.quote}</p>
-              <Link href={item.href} className="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-brand hover:underline underline-offset-4">
-                {item.cta} →
-              </Link>
-            </div>
-          ))}
-        </div>
+      <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-2 pb-2">
         <p className="text-[15px] text-ink2 leading-relaxed">
-          三步驟開始：填月薪和天數 → 金額自動算好 → 下載雙語 PDF 簽收。
-          <span className="font-semibold text-ink">免費・免註冊・30 秒出 PDF</span>，資料只存在你的手機。
+          填月薪和天數 → 金額自動算好 → 下載雙語 PDF 簽收。<span className="font-semibold text-ink">免費・免註冊</span>，資料只存在你的手機。看護休假怕吵不清，用<Link href="/tools/caregiver-payslip/rest-record" className="font-semibold text-brand hover:underline underline-offset-4">休假紀錄表</Link>雙方簽名。
         </p>
       </section>
 
@@ -371,7 +352,6 @@ export default function Home() {
       <section className="max-w-3xl lg:max-w-6xl mx-auto px-4 pt-10 pb-10" id="calculator">
         <p className="text-[13px] tracking-[0.14em] text-brand font-semibold mb-2">01</p>
         <h2 className="text-[28px] sm:text-[32px] font-bold tracking-tight text-ink mb-2">先回答 3 個問題</h2>
-        <p className="text-[15px] text-ink2 mb-6">答完直接看結果，不用先懂任何術語。等級和額度，我們幫你換算好。</p>
 
         <QuickWizard
           onComplete={handleQuickComplete}
@@ -514,7 +494,7 @@ export default function Home() {
             照顧日記：每天記一分鐘
           </h2>
           <p className="text-[16px] text-ink2 leading-relaxed max-w-xl mb-6">
-            每天花 1 分鐘記下長輩的食慾、精神和狀況。記一週，變化就看得出來，回診時也能講給醫生聽。
+            每天記一分鐘食慾、精神、狀況，回診講給醫生聽。
           </p>
           <Link
             href="/diary"

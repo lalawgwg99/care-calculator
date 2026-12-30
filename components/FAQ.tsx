@@ -52,9 +52,6 @@ export default function FAQ() {
       <h2 className="text-[26px] sm:text-[30px] font-bold text-ink tracking-tight mb-2 flex items-center gap-2.5">
         <span className="text-brand"><Icon name="chat" size={26} /></span> 常見問題
       </h2>
-      <p className="text-[15px] text-ink2 mb-5">
-        家屬最常問的，都在這裡。
-      </p>
 
       <div>
         {FAQ_ITEMS.map((item, idx) => (
