@@ -231,6 +231,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ["重度（MMSE ≤10）", "6～7 級", "NT$28,070～NT$32,090", "NT$4,491～NT$5,134"],
       ]},
       { type: "info", text: "CMS 評估結果不是固定的。失智症患者的功能隨時間下降，建議每 6-12 個月重新申請評估，可能獲得更高等級的補助。" },
+      { type: "link", text: "CMS 等級怎麼判定", href: "/blog/cms-level-assessment-guide" },
       { type: "h2", text: "失智症照顧者可申請哪些補助？" },
       { type: "ol", items: [
         "長照 3.0 四包錢（打 1966 申請）：照顧服務、交通接送、輔具、喘息服務",
@@ -239,6 +240,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "喘息服務（第四包）：一年最多 NT$32,340，讓照顧者休息充電",
         "家庭照顧者支持服務：電話諮詢、支持團體、照顧技巧訓練課程",
       ]},
+      { type: "link", text: "喘息服務讓照顧者喘口氣", href: "/blog/respite-care-application-guide" },
       { type: "h2", text: "失智症照顧的特殊注意事項" },
       { type: "ul", items: [
         "遊走防護：申請防遊走設備（部分費用可抵輔具補助）、登記地方「遊走協尋通報系統」",
@@ -247,6 +249,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "財務安全：盡早辦理「安養信託」或「監護宣告」，保護長輩財產",
       ]},
       { type: "warning", text: "失智症中晚期患者可能出現拒絕洗澡、攻擊照顧者等行為。這是疾病症狀，非故意。建議家屬參加照顧技巧課程（各縣市家庭照顧者關懷協會免費提供）。" },
+      { type: "link", text: "日照每月自付試算", href: "/blog/daycare-cost-guide" },
       { type: "h2", text: "失智照顧重要聯絡資源" },
       { type: "table", headers: ["機構名稱", "服務", "聯絡方式"], rows: [
         ["台灣失智症協會", "諮詢、支持團體、教育訓練", "02-2598-8580"],
@@ -254,6 +257,7 @@ export const BLOG_POSTS: BlogPost[] = [
         ["家庭照顧者關懷總會", "照顧者支持、喘息服務", "0800-507-272"],
         ["失智共同照護中心", "診斷諮詢（各縣市均有）", "洽各縣市衛生局"],
       ]},
+      { type: "link", text: "住機構行情與問價清單", href: "/tools/institution-fees" },
     ],
     faq: [
       { q: "輕度失智症可以申請長照補助嗎？", a: "可以。只要 CMS 評估達到 2 級以上即符合申請資格。輕度失智症患者通常可達 CMS 2-3 級，每月可獲 NT$10,020～NT$15,460 的服務補助。" },
@@ -287,6 +291,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ["7～8 級", "NT$48,510", "NT$7,762", "NT$2,426"],
         ["低收入戶（所有等級）", "NT$32,340～NT$48,510", "NT$0（全額補助）", "—"],
       ]},
+      { type: "link", text: "有外籍看護，喘息額度怎麼算", href: "/blog/foreign-caregiver-30-percent-rule" },
+      { type: "link", text: "喘息自付兄弟姊妹分", href: "/tools/family-split" },
       { type: "h2", text: "兩種喘息方式比較" },
       { type: "table", headers: ["類型", "居家喘息", "機構喘息"], rows: [
         ["地點", "長輩在家，由居服員到府", "長輩短住機構（1次最多14天）"],
@@ -303,6 +309,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "居服中心排定服務時間（通常 1-2 週內可安排）",
         "使用服務後由服務單位向政府核銷，家屬僅需支付自付額",
       ]},
+      { type: "link", text: "先確認 CMS 等級", href: "/blog/cms-level-assessment-guide" },
       { type: "h2", text: "喘息服務常見使用時機" },
       { type: "ul", items: [
         "主要照顧者需要住院或手術",
@@ -311,6 +318,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "年節期間需要補充照顧人力",
         "照顧者每月定期安排 1-2 次個人時間",
       ]},
+      { type: "link", text: "看護休假日就是喘息使用時機", href: "/blog/foreign-caregiver-rest-day" },
       { type: "tip", text: "建議「主動」規律使用喘息服務，不要等到崩潰才用。研究顯示定期喘息可以讓家庭照顧模式持續更久，長輩也能維持更長時間的居家照顧，延後進入機構的時間。" },
     ],
     faq: [
