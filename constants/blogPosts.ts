@@ -361,6 +361,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "小便控制（失禁頻率）",
         "認知功能（記憶、定向、理解溝通）",
       ]},
+      { type: "link", text: "失智症評估的特殊之處", href: "/blog/dementia-care-subsidy-guide" },
       { type: "h2", text: "CMS 1-8 級對應功能描述" },
       { type: "table", headers: ["CMS 等級", "功能描述", "典型情況"], rows: [
         ["1 級", "未失能", "身體或心智未失能，不納入長照給付範圍；可先用社區巷弄長照站（C 據點）預防延緩失能服務"],
@@ -372,6 +373,8 @@ export const BLOG_POSTS: BlogPost[] = [
         ["7 級", "極重度功能障礙", "幾乎全依賴，可能臥床"],
         ["8 級", "最重度", "完全依賴，臥床、需鼻胃管等"],
       ]},
+      { type: "link", text: "日照費用用哪一包錢", href: "/blog/daycare-cost-guide" },
+      { type: "link", text: "請了外籍看護補助怎麼變", href: "/blog/foreign-caregiver-30-percent-rule" },
       { type: "h2", text: "評估前的準備建議" },
       { type: "ol", items: [
         "記錄長輩「最困難」的一天的功能狀態，而非平均狀態",
@@ -380,6 +383,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "不需要刻意「表現好一點」；誠實呈現功能限制，才能獲得符合需求的補助等級",
         "評估員通常會安排在長輩熟悉的家中環境評估，有助於呈現真實功能",
       ]},
+      { type: "link", text: "喘息補助金額與申請", href: "/blog/respite-care-application-guide" },
       { type: "warning", text: "部分家屬擔心「說得太嚴重」，反而隱瞞了長輩的真實狀況。請放心：CMS 評估是為了「媒合適當的服務」，如實描述才能獲得足夠的補助額度。" },
       { type: "h2", text: "評估後對結果不滿意怎麼辦？" },
       { type: "p", text: "若認為評估結果未能反映長輩真實狀況，可在收到評估結果後 30 天內，向各縣市照顧管理中心申請「重新評估」。建議準備醫師診斷書、功能限制的具體描述，以及日常照顧照片/影片等佐證資料。" },
@@ -428,6 +432,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "長照機構費用（若有醫療性質）",
       ]},
       { type: "warning", text: "一般的居家服務員（照顧服務）費用、外籍看護薪資，不屬於「醫療費用」，不能用醫療費用名義申報，但可使用長照特別扣除額。另滿 80 歲免巴氏量表聘外看者，仍須符合衛福部公告的身心失能標準，才能列報長照特別扣除額 18 萬元。" },
+      { type: "link", text: "外籍看護費用哪些不能扣", href: "/blog/foreign-caregiver-employer-costs" },
       { type: "h2", text: "實際省稅試算（以中低收入戶為例）" },
       { type: "table", headers: ["所得稅率", "長照特別扣除 $180,000 的單純稅率估算", "備注"], rows: [
         ["5%", "$9,000", "仍須依完整申報結果計算"],
@@ -441,6 +446,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "若無上述文件，也可用身心障礙手冊（重度以上）替代",
         "同一被照顧者由多人分攤費用時，各申報戶可按比例申報",
       ]},
+      { type: "link", text: "機構月費行情，收據金額先有概念", href: "/tools/institution-fees" },
       { type: "h2", text: "常見申報錯誤" },
       { type: "ul", items: [
         "忘記申報：很多家庭不知道有這項扣除額，直接損失 $6,000-$24,000",
@@ -448,6 +454,7 @@ export const BLOG_POSTS: BlogPost[] = [
         "誤以為長照特別扣除與醫療費用扣除不能同時申報：兩者可以並用",
         "排富條款計算錯誤：建議申報前先確認所得級距",
       ]},
+      { type: "link", text: "費用兄弟姊妹分攤，誰申報先講好", href: "/tools/family-split" },
       { type: "tip", text: "如果家中長輩的 CMS 評估還沒做，抓緊時間：只要在當年度完成評估並收到認定結果，就可以在次年申報綜合所得稅時使用這項扣除額。打 1966 申請評估是免費的。" },
     ],
     faq: [
