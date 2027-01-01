@@ -655,6 +655,33 @@ export default function FamilySplit() {
         </div>
       </div>
 
+      {/* 手機底部固定列：金額和傳 LINE 隨時在手邊，不用捲回結算區 */}
+      <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden print:hidden bg-white/95 backdrop-blur border-t border-apple-gray-300 px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center gap-3 max-w-xl mx-auto">
+          <div className="min-w-0">
+            <div className="text-[12px] text-apple-gray-500 leading-tight">
+              {result.percentValid && result.members.length > 0 && result.members.every((m) => m.share === result.members[0].share)
+                ? "每人每月出"
+                : "這個月總共"}
+            </div>
+            <div className="text-[24px] leading-tight font-bold text-teal-700 tabular-nums">
+              {money(result.percentValid && result.members.length > 0 && result.members.every((m) => m.share === result.members[0].share) ? result.members[0].share : result.total)}
+            </div>
+          </div>
+          <a
+            href={lineShareUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackShare("line")}
+            className="flex-1 min-h-[52px] rounded-md bg-teal-700 text-white text-[16px] font-semibold inline-flex items-center justify-center gap-1.5"
+          >
+            <Icon name="chat" size={18} />
+            傳到 LINE
+          </a>
+        </div>
+      </div>
+      <div className="h-24 lg:hidden print:hidden" aria-hidden="true" />
+
       {/* ===== 持續餘額：每月歷史 ===== */}
       {history.length > 0 && (
         <section aria-label="每月結算歷史" className="mt-14">
