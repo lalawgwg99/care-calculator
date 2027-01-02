@@ -371,7 +371,7 @@ export default function FamilySplit() {
           <section aria-label="費用清單" className="mt-10">
             <div className="flex items-end justify-between gap-3 mb-1">
               <h2 className="text-[18px] font-bold text-apple-gray-900">2. 這個月花了什麼</h2>
-              <div className="w-[172px] shrink-0">
+              <div className="w-[150px] min-w-0 shrink-0">
                 <label htmlFor="split-month" className={labelClass}>
                   結算月份
                 </label>
@@ -664,7 +664,7 @@ export default function FamilySplit() {
                 ? "每人每月出"
                 : "這個月總共"}
             </div>
-            <div className="text-[24px] leading-tight font-bold text-teal-700 tabular-nums">
+            <div className="text-[20px] leading-tight font-bold text-teal-700 tabular-nums">
               {money(result.percentValid && result.members.length > 0 && result.members.every((m) => m.share === result.members[0].share) ? result.members[0].share : result.total)}
             </div>
           </div>
@@ -673,7 +673,7 @@ export default function FamilySplit() {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackShare("line")}
-            className="flex-1 min-h-[52px] rounded-md bg-teal-700 text-white text-[16px] font-semibold inline-flex items-center justify-center gap-1.5"
+            className="ml-auto shrink-0 min-h-[48px] px-5 rounded-md bg-teal-700 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5"
           >
             <Icon name="chat" size={18} />
             傳到 LINE
