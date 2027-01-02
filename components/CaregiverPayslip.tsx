@@ -958,13 +958,13 @@ export default function CaregiverPayslip() {
         <div className="flex items-center gap-3 max-w-xl mx-auto">
           <div className="min-w-0">
             <div className="text-[12px] text-apple-gray-500 leading-tight">這個月實領</div>
-            <div className="text-[24px] leading-tight font-bold text-teal-700 tabular-nums">{money(result.netPay)}</div>
+            <div className="text-[20px] leading-tight font-bold text-teal-700 tabular-nums">{money(result.netPay)}</div>
           </div>
           <button
             type="button"
             onClick={handlePdf}
             disabled={pdfState === "working"}
-            className="flex-1 min-h-[52px] rounded-md bg-teal-700 disabled:opacity-60 text-white text-[16px] font-semibold inline-flex items-center justify-center gap-1.5"
+            className="ml-auto shrink-0 min-h-[48px] px-5 rounded-md bg-teal-700 disabled:opacity-60 text-white text-[15px] font-semibold inline-flex items-center justify-center gap-1.5"
           >
             <Icon name="download" size={18} />
             {pdfState === "working" ? "產生中…" : "下載 PDF"}
